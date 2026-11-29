@@ -41,7 +41,7 @@
         ],
         ctaTitle: "¿Tienes un proyecto en mente?", ctaBtn: "Hablemos de tu proyecto",
         aboutTitle: "Sobre mí", aboutLead: "Desarrollador web y móvil en Estelí, Nicaragua.", traits: "Cualidades", photoCaption: "Hackathon Nicaragua",
-        projectsTitle: "Proyectos", projectsLead: "Trabajos publicados y en uso. Abre cada uno para verlo funcionando.", built: "Tecnologías",
+        projectsTitle: "Proyectos", projectsLead: "Trabajos publicados y en uso. Abre cada uno para verlo funcionando.", built: "Tecnologías", overview: "Vista general", screens: "Pantallas de ",
         skillsTitle: "Habilidades", skillsLead: "Las herramientas con las que construyo cada proyecto.",
         expTitle: "Experiencia", expLead: "Dónde he trabajado y qué he construido.",
         contactTitle: "Hablemos de tu proyecto", contactAlt: "Otras formas de contacto",
@@ -73,7 +73,7 @@
         ],
         ctaTitle: "Have a project in mind?", ctaBtn: "Let's talk about your project",
         aboutTitle: "About me", aboutLead: "Web and mobile developer in Estelí, Nicaragua.", traits: "Strengths", photoCaption: "Hackathon Nicaragua",
-        projectsTitle: "Projects", projectsLead: "Published work in real use. Open each one to see it running.", built: "Built with",
+        projectsTitle: "Projects", projectsLead: "Published work in real use. Open each one to see it running.", built: "Built with", overview: "Overview", screens: "Screens of ",
         skillsTitle: "Skills", skillsLead: "The tools I use to build each project.",
         expTitle: "Experience", expLead: "Where I've worked and what I've built.",
         contactTitle: "Let's talk about your project", contactAlt: "Other ways to reach me",
@@ -174,6 +174,16 @@
 
   // Capturas de la versión móvil que acompañan a la principal (opcionales, hasta dos).
   const phones = p => [p.phone, p.phone2].map(src).filter(Boolean);
+  // Más pantallas del proyecto (opcional): miniaturas que cambian la captura principal.
+  const gallery = p => (Array.isArray(p.gallery) ? p.gallery : []).filter(g => g && src(g.image));
+  const thumbs = p => {
+    const g = gallery(p); if (!g.length || !src(p.image)) return "";
+    const items = [{ image: p.image, cap: { es: ui().overview, en: ui().overview } }, ...g];
+    return `<ul class="shot-thumbs" aria-label="${esc(ui().screens + t(p.title))}">${items.map((x, k) => {
+      const u = src(x.image), cap = t(x.cap);
+      return `<li><button type="button" data-shot="${esc(u)}" data-cap="${esc(cap)}" aria-pressed="${k ? "false" : "true"}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"><span>${esc(cap)}</span></button></li>`;
+    }).join("")}</ul>`;
+  };
 
   /* ---------- piezas compartidas ---------- */
   const header = () => {
@@ -215,7 +225,7 @@
   const views = {
     inicio() {
       const u = ui(), shots = withImage();
-      const wide = shots.find(p => !isPortrait(src(p.image))), tall = shots.filter(p => p !== wide).slice(0, 2);
+      const wide = shots.find(p => !isPortrait(src(p.image))), tall = shots.filter(p => p !== wide && isPortrait(src(p.image))).slice(0, 2);
       // Con todas las capturas en vertical se muestran hasta tres teléfonos; el primero proyecto va al centro.
       const fan = ["c-mid", "c-left", "c-right"];
       const collage = !shots.length ? "" : wide
@@ -263,10 +273,10 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
         const demo = safeUrl(p.demo), repo = safeUrl(p.repo), cta = safeUrl(p.cta && p.cta.url);
         const stack = (p.stack || "").split(",").map(x => x.trim()).filter(Boolean);
         return `<article class="case${i % 2 ? " flip" : ""}" id="${slug(p)}">
-    <div class="case-media">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}</div>
+    <div class="case-media${gallery(p).length ? " has-thumbs" : ""}">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}${thumbs(p)}</div>
     <div class="case-body">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
-      <h2>${esc(t(p.title))}</h2>
+      ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
       ${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
@@ -408,6 +418,14 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       col.querySelectorAll(".is-front").forEach(d => d.classList.remove("is-front"));
       dev.classList.add("is-front");
     }
+  });
+  // Miniaturas de un proyecto: muestran esa pantalla en la captura principal.
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-shot]"), box = b && b.closest(".case-media"), img = box && box.querySelector(".browser-screen img");
+    if (!img) return;
+    img.src = b.dataset.shot;
+    img.alt = (lang === "es" ? "Captura de " : "Screenshot of ") + (box.closest(".case").querySelector("h2").textContent) + (b.dataset.cap ? ": " + b.dataset.cap : "");
+    box.querySelectorAll("[data-shot]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   });
   const preview = /[?&]preview=1/.test(location.search) && window.parent !== window;
   const boot = data => {

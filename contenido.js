@@ -87,6 +87,81 @@ window.SITE = {
     },
     {
       "title": {
+        "es": "SGC · Sistema de Gestión Comercial",
+        "en": "SGC · Business Management System"
+      },
+      "desc": {
+        "es": "Sistema para distribuidoras y pulperías que funciona en las PC del negocio, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
+        "en": "Software for wholesale distributors and corner stores that runs on the business's own PCs, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. Reports export to Excel, automatic backups go to Google Drive, several PCs share the same database and licenses are per PC."
+      },
+      "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
+      "icon": "img/subidas/sgc-icono.png",
+      "image": "img/subidas/sgc-inicio.jpg",
+      "phone": "",
+      "phone2": "",
+      "gallery": [
+        {
+          "image": "img/subidas/sgc-vender.jpg",
+          "cap": {
+            "es": "Venta en mostrador",
+            "en": "Counter sales"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-pedidos.jpg",
+          "cap": {
+            "es": "Pedidos",
+            "en": "Orders"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-cobros.jpg",
+          "cap": {
+            "es": "Cobros y crédito",
+            "en": "Payments and credit"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-caja.jpg",
+          "cap": {
+            "es": "Cierre de caja",
+            "en": "Cash count"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-reportes.jpg",
+          "cap": {
+            "es": "Reportes en Excel",
+            "en": "Excel reports"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-respaldos.jpg",
+          "cap": {
+            "es": "Respaldos en Drive",
+            "en": "Drive backups"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-varias-pcs.jpg",
+          "cap": {
+            "es": "Varias PC",
+            "en": "Multiple PCs"
+          }
+        }
+      ],
+      "cta": {
+        "label": {
+          "es": "Pedir demo por WhatsApp",
+          "en": "Request a demo on WhatsApp"
+        },
+        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGC%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
+      },
+      "demo": "",
+      "repo": ""
+    },
+    {
+      "title": {
         "es": "Claustro",
         "en": "Claustro"
       },

@@ -244,6 +244,17 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 .case-media .duo .duo-phone .phone-screen { border-radius: 15px; }
 .case-media .duo .duo-phone-1 { right: 0; z-index: 2; }
 .case-media .duo .duo-phone-2 { right: 24%; bottom: 3%; }
+.case-media.has-thumbs { gap: 16px; }
+.shot-thumbs { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+.shot-thumbs button { display: grid; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--muted); font: 500 .8rem/1.25 var(--font-body); text-align: center; cursor: pointer; }
+.shot-thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); transition: border-color .2s; }
+.shot-thumbs button:hover img { border-color: var(--muted); }
+.shot-thumbs button[aria-pressed="true"] { color: var(--ink); }
+.shot-thumbs button[aria-pressed="true"] img { border-color: var(--pine); }
+.shot-thumbs button:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; border-radius: 8px; }
+.case-head { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.case-head h2 { margin-top: 0; }
+.case-icon { flex: none; width: 56px; height: 56px; border-radius: 14px; }
 .case-live { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--live); font-size: .95rem; }
 .case-live > span { white-space: nowrap; }
 .case h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); letter-spacing: -.025em; margin-top: 14px; }
