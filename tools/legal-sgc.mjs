@@ -29,6 +29,8 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const urlDe = md => { const d = DOCS.find(x => x.md === md); return d ? `/sgc/${d.file}` : null; };
 
 export function publico(md) {
+  const abre = (md.match(/<!--privado-->/g) || []).length, cierra = (md.match(/<!--\/privado-->/g) || []).length;
+  if (abre !== cierra) throw new Error("Hay un <!--privado--> sin su <!--/privado--> (o al revés)");
   return md.replace(/<!--privado-->[\s\S]*?<!--\/privado-->/g, "").replace(/<!--[\s\S]*?-->/g, "");
 }
 
