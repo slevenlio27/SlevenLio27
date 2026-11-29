@@ -240,9 +240,14 @@
           + pf("Tecnologías (separadas por coma)", `projects.${i}.stack`)
           + pf("Enlace a la demo", `projects.${i}.demo`, "url", "https://") + pf("Enlace al código", `projects.${i}.repo`, "url", "https://")
           + tf("Botón extra: texto (opcional)", `projects.${i}.cta.label`, false, "Pedir demo por WhatsApp") + pf("Botón extra: enlace", `projects.${i}.cta.url`, "url", "https://wa.me/505…")
+          + `<p class="lbl">Ícono (opcional)</p><p class="hint">Aparece junto al nombre. Se recorta cuadrado.</p>` + upload("Subir ícono", `projects.${i}.icon`, "image/*")
           + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*")
           + `<p class="lbl">Capturas del celular (opcional)</p><p class="hint">Si el proyecto también tiene versión móvil, aparecen en teléfonos junto a la captura principal.</p>`
-          + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*") + `</div>`;
+          + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*")
+          + `<p class="lbl">Más pantallas (opcional)</p><p class="hint">Miniaturas debajo de la captura principal; al tocarlas se ven en grande.</p>`
+          + (Array.isArray(p.gallery) ? p.gallery : []).map((g, k, ga) => `<div class="card"><div class="card-top">Pantalla ${k + 1}${tools(`projects.${i}.gallery`, k, ga.length)}</div>`
+            + upload("Subir pantalla", `projects.${i}.gallery.${k}.image`, "image/*") + tf("Título corto", `projects.${i}.gallery.${k}.cap`) + `</div>`).join("")
+          + `<button class="btn small" type="button" data-add="projects.${i}.gallery">Agregar pantalla</button></div>`;
       });
       h += `<button class="btn small" type="button" data-add="projects">Agregar proyecto</button>`;
     }
@@ -332,11 +337,12 @@
     "skills.tech.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
     "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
     "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L() }),
-    socials: () => ({ type: "linkedin", url: "" })
+    socials: () => ({ type: "linkedin", url: "" }),
+    gallery: () => ({ image: "", cap: L() })
   };
   function onClick(e) {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.add) { let a = get(b.dataset.add); if (!Array.isArray(a)) { a = []; set(b.dataset.add, a); } a.push(blank[b.dataset.add]()); changed(); paint(); }
+    if (b.dataset.add) { let a = get(b.dataset.add); if (!Array.isArray(a)) { a = []; set(b.dataset.add, a); } a.push((blank[b.dataset.add] || blank[b.dataset.add.split(".").pop()])()); changed(); paint(); }
     if (b.dataset.del) { const [list, i] = b.dataset.del.split("|"); if (!confirm("¿Eliminar este elemento?")) return; get(list).splice(+i, 1); changed(); paint(); }
     if (b.dataset.move) { const [list, i, d] = b.dataset.move.split("|"); const a = get(list), x = +i, y = x + +d; [a[x], a[y]] = [a[y], a[x]]; changed(); paint(); }
     if (b.dataset.pick) b.parentElement.querySelector("input[type=file]").click();
@@ -348,7 +354,7 @@
     try {
       if (isPdf && file.size > 20 * 1024 * 1024) throw new Error("El PDF pesa más de 20 MB.");
       setStatus(isPdf ? "Preparando PDF…" : "Preparando imagen…");
-      const icon = path === "photos.favicon";
+      const icon = path === "photos.favicon" || /^projects\.\d+\.icon$/.test(path);
       const blob = isPdf ? file : icon ? await squareIcon(file, 256) : await resize(file, 1600);
       const repoPath = isPdf ? `archivos/${slug(file.name)}-${Date.now()}.pdf` : `img/subidas/${slug(file.name)}-${Date.now()}.${icon ? "png" : "jpg"}`;
       pending[repoPath] = { blob, dataUrl: await blobToDataUrl(blob) };
