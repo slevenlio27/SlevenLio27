@@ -158,7 +158,30 @@ window.SITE = {
         "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGC%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
       },
       "demo": "",
-      "repo": ""
+      "repo": "",
+      "legal": [
+        {
+          "label": {
+            "es": "Términos y condiciones",
+            "en": "Terms and conditions"
+          },
+          "url": "/sgc/terminos"
+        },
+        {
+          "label": {
+            "es": "Política de privacidad",
+            "en": "Privacy policy"
+          },
+          "url": "/sgc/privacidad"
+        },
+        {
+          "label": {
+            "es": "Avisos legales",
+            "en": "Legal notices"
+          },
+          "url": "/sgc/avisos-legales"
+        }
+      ]
     },
     {
       "title": {

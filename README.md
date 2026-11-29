@@ -65,3 +65,13 @@ css/  js/         Estilos y lógica
 img/subidas/      Fotos subidas desde el panel
 archivos/         PDF subidos desde el panel (CV)
 ```
+
+## Páginas legales de SGC
+
+`sgc/terminos.html`, `sgc/privacidad.html` y `sgc/avisos-legales.html` se generan desde la carpeta `legal/` del repositorio de SGC (no se editan a mano):
+
+```bash
+node tools/legal-sgc.mjs ../sistema-de-gestion-comercial-sgc/legal
+```
+
+Lo marcado como privado en esos documentos (cédula y dirección exacta) no se publica. Los enlaces aparecen en la tarjeta de SGC en Proyectos (campo `legal` del proyecto en `contenido.js`).
