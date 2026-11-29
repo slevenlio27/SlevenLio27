@@ -333,7 +333,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
 </section>`;
     }
   };
-  // Enlaces a documentos legales del proyecto (por ahora solo SGC).
+  // Enlaces a documentos legales del proyecto (campo opcional `legal`).
   const legalLinks = p => {
     const ls = (Array.isArray(p.legal) ? p.legal : []).filter(l => l && safeUrl(l.url) && t(l.label));
     return ls.length ? `<ul class="case-legal">${ls.map(l => `<li><a href="${esc(safeUrl(l.url))}">${esc(t(l.label))}</a></li>`).join("")}</ul>` : "";
