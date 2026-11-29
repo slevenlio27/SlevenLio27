@@ -421,7 +421,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
   });
   // Miniaturas de un proyecto: muestran esa pantalla en la captura principal.
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-shot]"), box = b && b.closest(".case-media"), img = box && box.querySelector(".browser-screen img");
+    const b = e.target.closest("[data-shot]"), box = b && b.closest(".case-media"), img = box && box.querySelector(".device img"); // la primera captura es la principal (navegador o teléfono)
     if (!img) return;
     img.src = b.dataset.shot;
     img.alt = (lang === "es" ? "Captura de " : "Screenshot of ") + (box.closest(".case").querySelector("h2").textContent) + (b.dataset.cap ? ": " + b.dataset.cap : "");
