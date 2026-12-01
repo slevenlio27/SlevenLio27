@@ -279,7 +279,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
       ${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
+      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}${legalLinks(p)}
     </div>
   </article>`;
       }).join("") : `<p class="muted">${esc(u.empty)}</p>`}</section>`;
@@ -332,6 +332,11 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
   </aside>
 </section>`;
     }
+  };
+  // Enlaces a documentos legales del proyecto (campo opcional `legal`).
+  const legalLinks = p => {
+    const ls = (Array.isArray(p.legal) ? p.legal : []).filter(l => l && safeUrl(l.url) && t(l.label));
+    return ls.length ? `<ul class="case-legal">${ls.map(l => `<li><a href="${esc(safeUrl(l.url))}">${esc(t(l.label))}</a></li>`).join("")}</ul>` : "";
   };
   const slug = p => "p-" + (t(p.title) || "proyecto").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
