@@ -28,7 +28,8 @@ window.SITE = {
   },
   "photos": {
     "profile": "img/subidas/whatsapp-image-2026-10-21-at-11-47-27-pm-1792648119784.jpg",
-    "about": "img/subidas/img-20231209-wa0052-1795743104598.jpg"
+    "about": "img/subidas/img-20231209-wa0052-1795743104598.jpg",
+    "favicon": "img/subidas/gemini-generated-image-83teue83teue83te-1796088058827.png"
   },
   "socials": [
     {
@@ -99,57 +100,7 @@ window.SITE = {
       "image": "img/subidas/sgc-inicio.jpg",
       "phone": "",
       "phone2": "",
-      "gallery": [
-        {
-          "image": "img/subidas/sgc-vender.jpg",
-          "cap": {
-            "es": "Venta en mostrador",
-            "en": "Counter sales"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-pedidos.jpg",
-          "cap": {
-            "es": "Pedidos",
-            "en": "Orders"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-cobros.jpg",
-          "cap": {
-            "es": "Cobros y crédito",
-            "en": "Payments and credit"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-caja.jpg",
-          "cap": {
-            "es": "Cierre de caja",
-            "en": "Cash count"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-reportes.jpg",
-          "cap": {
-            "es": "Reportes en Excel",
-            "en": "Excel reports"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-respaldos.jpg",
-          "cap": {
-            "es": "Respaldos en Drive",
-            "en": "Drive backups"
-          }
-        },
-        {
-          "image": "img/subidas/sgc-varias-pcs.jpg",
-          "cap": {
-            "es": "Varias PC",
-            "en": "Multiple PCs"
-          }
-        }
-      ],
+      "gallery": [],
       "cta": {
         "label": {
           "es": "Pedir demo por WhatsApp",
@@ -277,6 +228,18 @@ window.SITE = {
           },
           "lvl": 1,
           "years": "",
+          "note": {
+            "es": "",
+            "en": ""
+          }
+        },
+        {
+          "n": {
+            "es": "Rust",
+            "en": ""
+          },
+          "lvl": 1,
+          "years": "0.4",
           "note": {
             "es": "",
             "en": ""
