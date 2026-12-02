@@ -110,7 +110,7 @@ window.SITE = {
           "en": "Download the demo and free trial"
         },
         "note": {
-          "es": "Un solo instalador trae las dos: la demo con datos de ejemplo (en la pantalla de entrada, toca «Ver la demo con datos de ejemplo») y 15 días de prueba gratis con tus propios datos. Después se sigue usando con una licencia. Si Windows muestra «Windows protegió tu PC», toca «Más información» y «Ejecutar de todas formas».",
+          "es": "Un solo instalador trae las dos: la demo con datos de ejemplo (en la pantalla de entrada, toca «Ver la demo con datos de ejemplo») y 15 días de prueba gratis con tus propios datos. Después se sigue usando con una licencia. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
           "en": "One installer includes both: the demo with sample data (on the sign-in screen, tap “Ver la demo con datos de ejemplo”) and a 15-day free trial with your own data. After that it keeps working with a license. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
         },
         "meta": {
