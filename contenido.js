@@ -175,6 +175,80 @@ window.SITE = {
       "image": "img/subidas/506062-1795162255724.jpg",
       "demo": "https://facristh.com/",
       "repo": ""
+    },
+    {
+      "title": {
+        "es": "Copy Count · Contador de copias",
+        "en": "Copy Count · Printer copy counter"
+      },
+      "desc": {
+        "es": "Herramienta gratuita y de código abierto para contar las copias de tus impresoras. Funciona en tu propia computadora y se maneja desde el navegador: lee los contadores por red (SNMP) o los capturas a mano, separa color de blanco y negro, resume el día y exporta todo a Excel. Pensada para negocios pequeños, papelerías y centros de copiado. Se abre igual desde la PC y desde el celular, conectado a la misma red.",
+        "en": "Free, open source tool to count your printers' copies. It runs on your own computer and you use it from the browser: it reads the counters over the network (SNMP) or you enter them by hand, separates color from black & white, summarizes the day and exports everything to Excel. Built for small businesses, stationery shops and copy centers. It opens the same on a PC or on a phone connected to the same network."
+      },
+      "stack": "Go, SQLite, SNMP, JavaScript",
+      "image": "img/subidas/copy-count-pc.jpg",
+      "phone": "img/subidas/copy-count-movil-1.jpg",
+      "phone2": "img/subidas/copy-count-movil-2.jpg",
+      "demo": "",
+      "repo": "https://github.com/slevenlio27/copy-count",
+      "features": [
+        {
+          "es": "Varias impresoras en un solo panel",
+          "en": "Several printers in one dashboard"
+        },
+        {
+          "es": "Contadores de color y blanco y negro por separado",
+          "en": "Separate color and black & white counters"
+        },
+        {
+          "es": "Detección automática de la marca (17 marcas) por red",
+          "en": "Automatic brand detection (17 brands) over the network"
+        },
+        {
+          "es": "Descubrimiento de impresoras en tu red local",
+          "en": "Discovery of printers on your local network"
+        },
+        {
+          "es": "Estadísticas y gráficos por día, semana o mes",
+          "en": "Stats and charts by day, week or month"
+        },
+        {
+          "es": "Costos por copia, por impresora o global",
+          "en": "Cost per copy, per printer or global"
+        },
+        {
+          "es": "Alertas y resumen diario por correo",
+          "en": "Alerts and a daily summary by email"
+        },
+        {
+          "es": "Nivel de tinta o tóner",
+          "en": "Ink and toner level"
+        },
+        {
+          "es": "Reportes por usuario y departamento",
+          "en": "Reports per user and department"
+        },
+        {
+          "es": "Exportar a Excel, con envío programado",
+          "en": "Excel export, with scheduled delivery"
+        },
+        {
+          "es": "Icono en la bandeja del sistema (Windows y Linux)",
+          "en": "System tray icon (Windows and Linux)"
+        },
+        {
+          "es": "Contraseña de acceso y copias de seguridad",
+          "en": "Password protection and backups"
+        },
+        {
+          "es": "Español, inglés, portugués y francés",
+          "en": "Spanish, English, Portuguese and French"
+        }
+      ],
+      "download": {
+        "repo": "slevenlio27/copy-count",
+        "version": "0.2.0"
+      }
     }
   ],
   "skills": {

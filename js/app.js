@@ -25,6 +25,7 @@
         heroTitle: "Construyo la web, el sistema o la app que tu negocio necesita.",
         heroLead: "Me encargo de todo el proyecto, de la primera conversación a la publicación. Trabajo desde Estelí, Nicaragua.",
         wa: "Escríbeme por WhatsApp", seeWork: "Ver proyectos", live: "En línea",
+        dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión" },
         servicesTitle: "Qué puedo hacer por tu negocio",
         services: [
           { t: "Sitio web o tienda en línea", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
@@ -57,6 +58,7 @@
         heroTitle: "I build the website, system or app your business needs.",
         heroLead: "I handle the whole project, from the first conversation to launch. Based in Estelí, Nicaragua.",
         wa: "Message me on WhatsApp", seeWork: "See projects", live: "Live",
+        dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version" },
         servicesTitle: "What I can build for your business",
         services: [
           { t: "Website or online store", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
@@ -158,6 +160,72 @@
     if (em) return `<a class="btn btn-cta ${cls || ""}" href="mailto:${esc(em)}">${ICONS.email}<span>${esc(label || u.noWa)}</span></a>`;
     return `<a class="btn btn-cta ${cls || ""}" href="${PAGES.contacto}"><span>${esc(label || u.ctaBtn)}</span></a>`;
   };
+
+  /* ---------- descarga inteligente (proyectos con campo `download`) ---------- */
+  const DL_OPTS = [
+    { id: "win", os: "windows", label: "Windows", sub: "64 bits · instalador .exe", re: /_windows_amd64_setup\.exe$/, file: (n, v) => `${n}_${v}_windows_amd64_setup.exe` },
+    { id: "mac-arm", os: "mac", label: "macOS · Apple Silicon", sub: "M1, M2, M3…", re: /_darwin_arm64\.tar\.gz$/, file: (n, v) => `${n}_${v}_darwin_arm64.tar.gz` },
+    { id: "mac-x64", os: "mac", label: "macOS · Intel", sub: "", re: /_darwin_amd64\.tar\.gz$/, file: (n, v) => `${n}_${v}_darwin_amd64.tar.gz` },
+    { id: "deb", os: "linux", label: "Linux · .deb", sub: "Debian, Ubuntu, Mint", re: /_linux_amd64\.deb$/, file: (n, v) => `${n}_${v}_linux_amd64.deb` },
+    { id: "rpm", os: "linux", label: "Linux · .rpm", sub: "Fedora, openSUSE", re: /_linux_amd64\.rpm$/, file: (n, v) => `${n}_${v}_linux_amd64.rpm` },
+    { id: "tgz", os: "linux", label: "Linux · .tar.gz", sub: "cualquier distribución", re: /_linux_amd64\.tar\.gz$/, file: (n, v) => `${n}_${v}_linux_amd64.tar.gz` }
+  ];
+  const detectOS = () => {
+    const ua = navigator.userAgent || "", pl = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(pl) && navigator.maxTouchPoints > 1)) return "mobile";
+    if (/Win/i.test(pl) || /Windows/i.test(ua)) return "windows";
+    if (/Mac/i.test(pl)) return "mac";
+    if (/CrOS/i.test(ua)) return "other";
+    if (/Linux|X11/i.test(pl + ua)) return "linux";
+    return "other";
+  };
+  // Datos de la última versión publicada (se consultan una vez por repositorio; si falla, se usan los enlaces de la versión fija).
+  const releases = {};
+  const dlRepo = p => { const d = p.download; return d && /^[\w.-]+\/[\w.-]+$/.test(d.repo || "") ? d : null; };
+  const dlLink = (d, o) => {
+    const r = releases[d.repo], name = d.repo.split("/")[1];
+    if (r) { const a = r.assets.find(x => x.name.startsWith(name + "_") && o.re.test(x.name)); if (a) return { url: a.browser_download_url, tag: r.tag }; }
+    const v = String(d.version || "").replace(/^v/, "");
+    return { url: `https://github.com/${d.repo}/releases/download/v${v}/${o.file(name, v)}`, tag: "v" + v };
+  };
+  const dlButton = (d, o, main) => {
+    const l = dlLink(d, o);
+    return `<a class="btn ${main ? "btn-primary" : "btn-ghost"} dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}"><span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</a>`;
+  };
+  const downloadBlock = p => {
+    const d = dlRepo(p); if (!d) return "";
+    const u = ui().dl, os = detectOS(), l0 = dlLink(d, DL_OPTS[0]);
+    const mine = DL_OPTS.filter(o => o.os === os), rest = DL_OPTS.filter(o => !mine.includes(o));
+    const lead = os === "mobile" ? `<p class="dl-note">${esc(u.mobile)}</p>`
+      : os === "other" ? `<p class="dl-note">${esc(u.other)}</p>`
+      : `<div class="dl-main">${mine.map((o, i) => dlButton(d, o, os === "mac" || i === 0)).join("")}</div>${os === "mac" ? `<p class="dl-note">${esc(u.mac)}</p>` : ""}`;
+    return `<div class="dl" data-dl>
+      ${lead}
+      <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l0.tag)}</span> · ${esc(u.free)}</p>
+      <details class="dl-more"${os === "mobile" || os === "other" ? " open" : ""}><summary>${esc(u.more)}</summary>
+        <div class="dl-list">${(os === "mobile" || os === "other" ? DL_OPTS : rest).map(o => dlButton(d, o, false)).join("")}</div>
+        <a class="dl-all" href="https://github.com/${esc(d.repo)}/releases" target="_blank" rel="noopener">${esc(u.all)}</a>
+      </details></div>`;
+  };
+  // Cambia los enlaces a la última versión publicada cuando GitHub responde.
+  const refreshDownloads = () => {
+    document.querySelectorAll("[data-dl-opt]").forEach(a => {
+      const r = releases[a.dataset.dlRepo], o = DL_OPTS.find(x => x.id === a.dataset.dlOpt), as = r && r.assets.find(x => x.name.startsWith(a.dataset.dlRepo.split("/")[1] + "_") && o.re.test(x.name));
+      if (as) a.href = as.browser_download_url;
+    });
+    document.querySelectorAll("[data-dl-ver]").forEach(el => {
+      const a = el.closest("[data-dl]").querySelector("[data-dl-opt]"), r = a && releases[a.dataset.dlRepo];
+      if (r) el.textContent = ui().dl.ver + " " + r.tag;
+    });
+  };
+  const loadReleases = () => state.projects.map(dlRepo).filter(Boolean).forEach(d => {
+    if (releases[d.repo] !== undefined) return;
+    releases[d.repo] = null;
+    fetch(`https://api.github.com/repos/${d.repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(j => { if (j && j.tag_name && Array.isArray(j.assets)) { releases[d.repo] = { tag: j.tag_name, assets: j.assets }; refreshDownloads(); } })
+      .catch(() => {});
+  });
 
   /* ---------- marcos de capturas ---------- */
   const isPortrait = url => (ratios[url] || 0) > 1.15;
@@ -278,7 +346,9 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
       ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
       ${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}
+      ${featureList(p)}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${downloadBlock(p)}
       ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}${legalLinks(p)}
     </div>
   </article>`;
@@ -333,6 +403,11 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
 </section>`;
     }
   };
+  // Lista de características del proyecto (campo opcional `features`: [{es, en}]).
+  const featureList = p => {
+    const fs = (Array.isArray(p.features) ? p.features : []).map(f => t(f)).filter(Boolean);
+    return fs.length ? `<h3 class="case-label">${esc(ui().dl.features)}</h3><ul class="case-features">${fs.map(f => `<li>${ICONS.check}<span>${esc(f)}</span></li>`).join("")}</ul>` : "";
+  };
   // Enlaces a documentos legales del proyecto (campo opcional `legal`).
   const legalLinks = p => {
     const ls = (Array.isArray(p.legal) ? p.legal : []).filter(l => l && safeUrl(l.url) && t(l.label));
@@ -355,6 +430,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     if (skip) skip.textContent = lang === "es" ? "Saltar al contenido" : "Skip to content";
     document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${footer()}`;
     wire();
+    loadReleases(); refreshDownloads();
   }
 
   /* ---------- comportamiento ---------- */
