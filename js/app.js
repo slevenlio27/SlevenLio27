@@ -25,7 +25,7 @@
         heroTitle: "Construyo la web, el sistema o la app que tu negocio necesita.",
         heroLead: "Me encargo de todo el proyecto, de la primera conversación a la publicación. Trabajo desde Estelí, Nicaragua.",
         wa: "Escríbeme por WhatsApp", seeWork: "Ver proyectos", live: "En línea",
-        dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión" },
+        dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
         servicesTitle: "Qué puedo hacer por tu negocio",
         services: [
           { t: "Sitio web o tienda en línea", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
@@ -59,7 +59,7 @@
         heroTitle: "I build the website, system or app your business needs.",
         heroLead: "I handle the whole project, from the first conversation to launch. Based in Estelí, Nicaragua.",
         wa: "Message me on WhatsApp", seeWork: "See projects", live: "Live",
-        dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version" },
+        dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
         servicesTitle: "What I can build for your business",
         services: [
           { t: "Website or online store", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
@@ -186,9 +186,15 @@
   // Datos de la última versión publicada (se consultan una vez por repositorio; si falla, se usan los enlaces de la versión fija).
   const releases = {};
   const dlRepo = p => { const d = p.download; return d && /^[\w.-]+\/[\w.-]+$/.test(d.repo || "") ? d : null; };
+  // Modo de un solo archivo (download.file, p. ej. "SGC_{v}_instalador.exe"): un botón directo al instalador.
+  const fileOpt = d => {
+    const f = String(d.file || "");
+    return { id: "file", os: "windows", re: new RegExp("^" + f.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{v\}/g, "[\\w.-]+") + "$"), file: (n, v) => f.replace(/\{v\}/g, v) };
+  };
+  const dlAsset = (r, d, o) => r && r.assets.find(x => (d.file || x.name.startsWith(d.repo.split("/")[1] + "_")) && o.re.test(x.name));
   const dlLink = (d, o) => {
     const r = releases[d.repo], name = d.repo.split("/")[1];
-    if (r) { const a = r.assets.find(x => x.name.startsWith(name + "_") && o.re.test(x.name)); if (a) return { url: a.browser_download_url, tag: r.tag }; }
+    const a = dlAsset(r, d, o); if (a) return { url: a.browser_download_url, tag: r.tag };
     const v = String(d.version || "").replace(/^v/, "");
     return { url: `https://github.com/${d.repo}/releases/download/v${v}/${o.file(name, v)}`, tag: "v" + v };
   };
@@ -196,8 +202,17 @@
     const l = dlLink(d, o);
     return `<a class="btn ${main ? "btn-primary" : "btn-ghost"} dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}"><span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</a>`;
   };
+  const fileBlock = (d, u) => {
+    const l = dlLink(d, fileOpt(d)), os = detectOS();
+    return `<div class="dl" data-dl>
+      <div class="dl-main"><a class="btn btn-primary dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}"><span>${esc(t(d.label) || u.get + " Windows")}</span><small>${esc(u.win)}</small></a></div>
+      ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
+      ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
+      <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l.tag)}</span>${t(d.meta) ? ` · ${esc(t(d.meta))}` : ""}</p></div>`;
+  };
   const downloadBlock = p => {
     const d = dlRepo(p); if (!d) return "";
+    if (d.file) return fileBlock(d, ui().dl);
     const u = ui().dl, os = detectOS(), l0 = dlLink(d, DL_OPTS[0]);
     const mine = DL_OPTS.filter(o => o.os === os), rest = DL_OPTS.filter(o => !mine.includes(o));
     const lead = os === "mobile" ? `<p class="dl-note">${esc(u.mobile)}</p>`
@@ -214,7 +229,8 @@
   // Cambia los enlaces a la última versión publicada cuando GitHub responde.
   const refreshDownloads = () => {
     document.querySelectorAll("[data-dl-opt]").forEach(a => {
-      const r = releases[a.dataset.dlRepo], o = DL_OPTS.find(x => x.id === a.dataset.dlOpt), as = r && r.assets.find(x => x.name.startsWith(a.dataset.dlRepo.split("/")[1] + "_") && o.re.test(x.name));
+      const d = dlRepo(state.projects.find(p => dlRepo(p) && dlRepo(p).repo === a.dataset.dlRepo) || {}); if (!d) return;
+      const o = a.dataset.dlOpt === "file" ? fileOpt(d) : DL_OPTS.find(x => x.id === a.dataset.dlOpt), as = o && dlAsset(releases[d.repo], d, o);
       if (as) a.href = as.browser_download_url;
     });
     // La etiqueta de versión sale del enlace del botón principal, para que nunca discrepen.
