@@ -43,6 +43,7 @@
         ctaTitle: "¿Tienes un proyecto en mente?", ctaBtn: "Hablemos de tu proyecto",
         aboutTitle: "Sobre mí", aboutLead: "Desarrollador web y móvil en Estelí, Nicaragua.", traits: "Cualidades", photoCaption: "Hackathon Nicaragua",
         projectsTitle: "Proyectos", projectsLead: "Trabajos publicados y en uso. Abre cada uno para verlo funcionando.", built: "Tecnologías", overview: "Vista general", screens: "Pantallas de ",
+        carousel: "Proyectos realizados", prevProject: "Proyecto anterior", nextProject: "Proyecto siguiente", of: "de",
         skillsTitle: "Habilidades", skillsLead: "Las herramientas con las que construyo cada proyecto.",
         expTitle: "Experiencia", expLead: "Dónde he trabajado y qué he construido.",
         contactTitle: "Hablemos de tu proyecto", contactAlt: "Otras formas de contacto",
@@ -76,6 +77,7 @@
         ctaTitle: "Have a project in mind?", ctaBtn: "Let's talk about your project",
         aboutTitle: "About me", aboutLead: "Web and mobile developer in Estelí, Nicaragua.", traits: "Strengths", photoCaption: "Hackathon Nicaragua",
         projectsTitle: "Projects", projectsLead: "Published work in real use. Open each one to see it running.", built: "Built with", overview: "Overview", screens: "Screens of ",
+        carousel: "Finished projects", prevProject: "Previous project", nextProject: "Next project", of: "of",
         skillsTitle: "Skills", skillsLead: "The tools I use to build each project.",
         expTitle: "Experience", expLead: "Where I've worked and what I've built.",
         contactTitle: "Let's talk about your project", contactAlt: "Other ways to reach me",
@@ -142,7 +144,9 @@
     x2: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
     pin: svg('<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
     check: svg('<path d="m5 12 4.5 4.5L19 7"/>'),
-    arrow: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>')
+    arrow: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'),
+    prev: svg('<path d="m15 6-6 6 6 6"/>'),
+    next: svg('<path d="m9 6 6 6-6 6"/>')
   };
   const LABELS = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Web", email: "Email" };
   const socialUrl = s => {
@@ -235,8 +239,9 @@
     const alt = (lang === "es" ? "Captura de " : "Screenshot of ") + title;
     const media = img ? `<img src="${esc(img)}" alt="${esc(alt)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" onerror="this.remove()">` : "";
     const fallback = `<span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span>`;
-    if (img && isPortrait(img)) return `<figure class="device phone ${o.cls || ""}"><div class="phone-screen">${fallback}${media}</div></figure>`;
-    return `<figure class="device browser ${o.cls || ""}">
+    const at = o.slot == null ? "" : ` data-slot="${o.slot}"`;
+    if (img && isPortrait(img)) return `<figure class="device phone ${o.cls || ""}"${at}><div class="phone-screen">${fallback}${media}</div></figure>`;
+    return `<figure class="device browser ${o.cls || ""}"${at}>
       <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host(demo) || title)}</span></div>
       <div class="browser-screen"${img && ratios[img] ? ` style="--r:${Math.max(.42, Math.min(.75, ratios[img])).toFixed(3)}"` : ""}>${fallback}${media}</div></figure>`;
   };
@@ -291,15 +296,62 @@
 
   /* ---------- vistas ---------- */
   const withImage = () => state.projects.filter(p => src(p.image));
+  /* Vista previa de la página principal: tres capturas principales que rotan solas cada 3 s. */
+  const ROTATE_MS = 3000;
+  const collageSlots = shots => {
+    const wides = shots.filter(p => !isPortrait(src(p.image))), talls = shots.filter(p => isPortrait(src(p.image)));
+    const slots = [];
+    if (wides.length) {
+      slots.push({ cls: "c-wide", pool: wides, off: 0, rot: wides.length > 1 });
+      talls.slice(0, 2).forEach((_, k) => slots.push({ cls: "c-tall c-tall-" + (k + 1), pool: talls, off: k, rot: talls.length > Math.min(2, talls.length) }));
+    } else {
+      const fan = ["c-mid", "c-left", "c-right"];
+      shots.slice(0, 3).forEach((_, k) => slots.push({ cls: fan[k], pool: shots, off: k, rot: shots.length > Math.min(3, shots.length) }));
+    }
+    return slots;
+  };
+  let collage = [], rotStep = 0, rotStop = null, projIndex = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const stopRotation = () => { if (rotStop) rotStop(); rotStop = null; };
+  const startRotation = () => {
+    stopRotation(); rotStep = 0;
+    const box = document.querySelector("[data-collage]");
+    if (!box || reduceMotion.matches || !collage.some(s => s.rot)) return;
+    collage.forEach(s => s.pool.forEach(p => { const im = new Image(); im.src = src(p.image); }));
+    let hover = false, seen = true;
+    const onIn = () => { hover = true; }, onOut = () => { hover = false; };
+    // Se detiene al pasar el cursor, al tocar una captura (toque = primer plano), al enfocar con teclado, con la pestaña oculta o fuera de pantalla.
+    const canRun = () => !hover && seen && !document.hidden && !reduceMotion.matches && !box.classList.contains("has-front") && !box.contains(document.activeElement);
+    const swap = (i, delay) => {
+      const sl = collage[i], p = sl.pool[(sl.off + rotStep) % sl.pool.length];
+      setTimeout(() => {
+        const el = box.querySelector(`[data-slot="${i}"]`); if (!el) return;
+        el.classList.add("is-out");
+        setTimeout(() => {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = shot(p, { cls: sl.cls + " is-in", eager: true, slot: i });
+          if (el.isConnected) el.replaceWith(tmp.firstElementChild);
+        }, 280);
+      }, delay);
+    };
+    const timer = setInterval(() => {
+      if (!canRun()) return;
+      rotStep++;
+      // de atrás hacia adelante: así una captura nunca aparece dos veces a la vez
+      collage.forEach((sl, i) => { if (sl.rot) swap(i, (collage.length - 1 - i) * 140); });
+    }, ROTATE_MS);
+    box.addEventListener("mouseenter", onIn); box.addEventListener("mouseleave", onOut);
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }) : null;
+    if (io) io.observe(box);
+    rotStop = () => { clearInterval(timer); box.removeEventListener("mouseenter", onIn); box.removeEventListener("mouseleave", onOut); if (io) io.disconnect(); };
+  };
+
   const views = {
     inicio() {
-      const u = ui(), shots = withImage();
-      const wide = shots.find(p => !isPortrait(src(p.image))), tall = shots.filter(p => p !== wide && isPortrait(src(p.image))).slice(0, 2);
-      // Con todas las capturas en vertical se muestran hasta tres teléfonos; el primero proyecto va al centro.
-      const fan = ["c-mid", "c-left", "c-right"];
-      const collage = !shots.length ? "" : wide
-        ? `<div class="collage">${shot(wide, { cls: "c-wide", eager: true })}${tall.map((p, i) => shot(p, { cls: "c-tall c-tall-" + (i + 1), eager: true })).join("")}</div>`
-        : `<div class="collage phones">${shots.slice(0, 3).map((p, i) => shot(p, { cls: fan[i], eager: true })).join("")}</div>`;
+      const u = ui(), slots = collageSlots(withImage());
+      collage = slots;
+      const figs = slots.map((sl, i) => shot(sl.pool[sl.off % sl.pool.length], { cls: sl.cls, eager: true, slot: i })).join("");
+      const collageHtml = !slots.length ? "" : `<div class="collage${slots[0].cls === "c-wide" ? "" : " phones"}" data-collage>${figs}</div>`;
       return `
 <section class="hero wrap">
   <div class="hero-copy">
@@ -308,7 +360,7 @@
     <p class="lead">${esc(u.heroLead)}</p>
     <div class="hero-actions">${primaryCta()}${on("proyectos") ? `<a class="btn btn-ghost" href="${PAGES.proyectos}">${esc(u.seeWork)}</a>` : ""}</div>
   </div>
-  ${collage}
+  ${collageHtml}
 </section>
 <section class="block wrap" aria-labelledby="svc-title">
   <h2 id="svc-title" class="block-title">${esc(u.servicesTitle)}</h2>
@@ -336,12 +388,15 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     },
 
     proyectos() {
-      const u = ui();
-      return `${pageHead(u.projectsTitle, u.projectsLead)}
-<section class="wrap cases">${state.projects.length ? state.projects.map((p, i) => {
+      const u = ui(), list = state.projects;
+      if (!list.length) return `${pageHead(u.projectsTitle, u.projectsLead)}
+<section class="wrap cases"><p class="muted">${esc(u.empty)}</p></section>`;
+      const cur = Math.min(projIndex, list.length - 1);
+      const short = p => t(p.title).split(/\s·\s/)[0];
+      const slides = list.map((p, i) => {
         const demo = safeUrl(p.demo), repo = safeUrl(p.repo), cta = safeUrl(p.cta && p.cta.url);
         const stack = (p.stack || "").split(",").map(x => x.trim()).filter(Boolean);
-        return `<article class="case${i % 2 ? " flip" : ""}" id="${slug(p)}">
+        return `<article class="case slide${i % 2 ? " flip" : ""}" id="${slug(p)}" role="group" aria-roledescription="slide" aria-label="${i + 1} ${esc(u.of)} ${list.length}" data-slide="${i}">
     <div class="case-media${gallery(p).length ? " has-thumbs" : ""}">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}${thumbs(p)}</div>
     <div class="case-body">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
@@ -350,10 +405,21 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${featureList(p)}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${downloadBlock(p)}
-      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}${legalLinks(p)}
+      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
     </div>
   </article>`;
-      }).join("") : `<p class="muted">${esc(u.empty)}</p>`}</section>`;
+      }).join("");
+      const tabs = list.map((p, i) => `<li><button type="button" class="car-tab" data-go="${i}"${i === cur ? ' aria-current="true"' : ""}>${src(p.icon) ? `<img src="${esc(src(p.icon))}" alt="" width="22" height="22" onerror="this.remove()">` : ""}<span>${esc(short(p))}</span></button></li>`).join("");
+      return `${pageHead(u.projectsTitle, u.projectsLead)}
+<section class="wrap carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="${esc(u.carousel)}">
+  <div class="car-bar">
+    <button class="icon-btn car-arrow" type="button" data-step="-1" aria-label="${esc(u.prevProject)}">${ICONS.prev}</button>
+    <ul class="car-tabs" aria-label="${esc(u.carousel)}">${tabs}</ul>
+    <button class="icon-btn car-arrow" type="button" data-step="1" aria-label="${esc(u.nextProject)}">${ICONS.next}</button>
+  </div>
+  <div class="car-viewport" data-viewport tabindex="0" aria-label="${esc(u.carousel)}">${slides}</div>
+  <p class="car-count" data-count role="status" aria-live="polite">${cur + 1} ${esc(u.of)} ${list.length}</p>
+</section>`;
     },
 
     habilidades() {
@@ -409,12 +475,74 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     const fs = (Array.isArray(p.features) ? p.features : []).map(f => t(f)).filter(Boolean);
     return fs.length ? `<h3 class="case-label">${esc(ui().dl.features)}</h3><ul class="case-features">${fs.map(f => `<li>${ICONS.check}<span>${esc(f)}</span></li>`).join("")}</ul>` : "";
   };
-  // Enlaces a documentos legales del proyecto (campo opcional `legal`).
-  const legalLinks = p => {
-    const ls = (Array.isArray(p.legal) ? p.legal : []).filter(l => l && safeUrl(l.url) && t(l.label));
-    return ls.length ? `<ul class="case-legal">${ls.map(l => `<li><a href="${esc(safeUrl(l.url))}">${esc(t(l.label))}</a></li>`).join("")}</ul>` : "";
-  };
   const slug = p => "p-" + (t(p.title) || "proyecto").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+
+  /* Carrusel de la página de proyectos: desliza (móvil), flechas o teclado (PC); la ficha cambia con cada proyecto. */
+  let carStop = null;
+  const stopCarousel = () => { if (carStop) carStop(); carStop = null; };
+  const startCarousel = () => {
+    stopCarousel();
+    const root = document.querySelector("[data-carousel]"); if (!root) return;
+    const vp = root.querySelector("[data-viewport]"), slides = [...vp.querySelectorAll(".slide")];
+    const tabs = [...root.querySelectorAll(".car-tab")], count = root.querySelector("[data-count]"), tabBar = root.querySelector(".car-tabs");
+    const n = slides.length, behavior = () => reduceMotion.matches ? "auto" : "smooth";
+    let idx = Math.min(projIndex, n - 1), userMoved = false, raf = 0;
+    const left = i => slides[i].offsetLeft - slides[0].offsetLeft;
+    const fit = () => { vp.style.height = ""; const cs = getComputedStyle(vp); vp.style.height = (slides[idx].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + "px"; };
+    const mark = () => {
+      projIndex = idx;
+      slides.forEach((sl, i) => sl.classList.toggle("is-active", i === idx));
+      tabs.forEach((b, i) => { if (i === idx) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      count.textContent = `${idx + 1} ${ui().of} ${n}`;
+      const b = tabs[idx];
+      if (b && tabBar.scrollWidth > tabBar.clientWidth) tabBar.scrollTo({ left: b.offsetLeft - (tabBar.clientWidth - b.offsetWidth) / 2, behavior: behavior() });
+      fit();
+      if (userMoved) { try { history.replaceState(null, "", "#" + slides[idx].id); } catch (e) {} }
+    };
+    const go = (i, instant) => {
+      idx = Math.max(0, Math.min(n - 1, i)); userMoved = !instant;
+      vp.scrollTo({ left: left(idx), behavior: instant ? "auto" : behavior() });
+      mark();
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const x = vp.scrollLeft; let best = 0, d = Infinity;
+        slides.forEach((_, i) => { const dd = Math.abs(left(i) - x); if (dd < d) { d = dd; best = i; } });
+        if (best !== idx) { idx = best; userMoved = true; mark(); }
+      });
+    };
+    const onClick = e => {
+      const g = e.target.closest("[data-go]"), st = e.target.closest("[data-step]");
+      if (g && root.contains(g)) go(Number(g.dataset.go));
+      else if (st && root.contains(st)) go(idx + Number(st.dataset.step));
+    };
+    const onKey = e => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
+      const k = e.key;
+      if (k === "ArrowRight") go(idx + 1); else if (k === "ArrowLeft") go(idx - 1);
+      else if (k === "Home" && tg === vp) go(0); else if (k === "End" && tg === vp) go(n - 1);
+      else return;
+      e.preventDefault();
+    };
+    // Si se enfoca un enlace de otra ficha con Tab, el carrusel la muestra.
+    const onFocus = e => { const sl = e.target.closest && e.target.closest(".slide"); const i = sl ? slides.indexOf(sl) : -1; if (i >= 0 && i !== idx) { idx = i; userMoved = true; mark(); } };
+    const onResize = () => { vp.scrollTo({ left: left(idx), behavior: "auto" }); fit(); };
+    const ro = "ResizeObserver" in window ? new ResizeObserver(() => fit()) : null;
+    if (ro) slides.forEach(sl => ro.observe(sl));
+    vp.addEventListener("scroll", onScroll, { passive: true });
+    vp.addEventListener("focusin", onFocus);
+    root.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    // Abre el proyecto indicado en la URL (#p-...), si existe.
+    const hashId = location.hash && decodeURIComponent(location.hash.slice(1)), hi = slides.findIndex(sl => sl.id === hashId);
+    if (hi >= 0) idx = hi;
+    vp.scrollTo({ left: left(idx), behavior: "auto" }); mark();
+    carStop = () => { cancelAnimationFrame(raf); if (ro) ro.disconnect(); vp.removeEventListener("scroll", onScroll); vp.removeEventListener("focusin", onFocus); root.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
+  };
 
   /* ---------- render ---------- */
   function render() {
@@ -429,8 +557,9 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     }
     const skip = document.querySelector(".skip");
     if (skip) skip.textContent = lang === "es" ? "Saltar al contenido" : "Skip to content";
+    stopRotation(); stopCarousel();
     document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${footer()}`;
-    wire();
+    wire(); startRotation(); startCarousel();
     loadReleases(); refreshDownloads();
   }
 
@@ -514,7 +643,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     state = normalize(data);
     measure().then(() => {
       render(); applyIcon();
-      const h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const h = page !== "proyectos" && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (h) h.scrollIntoView();
       document.documentElement.classList.add("ready");
     });
