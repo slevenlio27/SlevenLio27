@@ -213,9 +213,10 @@
       const r = releases[a.dataset.dlRepo], o = DL_OPTS.find(x => x.id === a.dataset.dlOpt), as = r && r.assets.find(x => x.name.startsWith(a.dataset.dlRepo.split("/")[1] + "_") && o.re.test(x.name));
       if (as) a.href = as.browser_download_url;
     });
+    // La etiqueta de versión sale del enlace del botón principal, para que nunca discrepen.
     document.querySelectorAll("[data-dl-ver]").forEach(el => {
-      const a = el.closest("[data-dl]").querySelector("[data-dl-opt]"), r = a && releases[a.dataset.dlRepo];
-      if (r) el.textContent = ui().dl.ver + " " + r.tag;
+      const a = el.closest("[data-dl]").querySelector("[data-dl-opt]"), m = a && /\/download\/([^/]+)\//.exec(a.href);
+      if (m) el.textContent = ui().dl.ver + " " + m[1];
     });
   };
   const loadReleases = () => state.projects.map(dlRepo).filter(Boolean).forEach(d => {
