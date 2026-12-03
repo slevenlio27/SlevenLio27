@@ -25,6 +25,8 @@
         heroTitle: "Construyo la web, el sistema o la app que tu negocio necesita.",
         heroLead: "Me encargo de todo el proyecto, de la primera conversación a la publicación. Trabajo desde Estelí, Nicaragua.",
         wa: "Escríbeme por WhatsApp", seeWork: "Ver proyectos", live: "En línea",
+        rotorPre: "Desarrollo de", rotor: ["sistemas a medida", "sitios web", "apps Android", "automatizaciones"], rotorAll: "Desarrollo de sistemas a medida, sitios web, apps Android y automatizaciones.",
+        statProjects: "proyectos", statReady: "en línea o para descargar", statTech: "tecnologías", techTitle: "Con qué los construyo", techOf: "de {n} proyectos", techOne: "de {n} proyecto",
         dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
         servicesTitle: "Qué puedo hacer por tu negocio",
         services: [
@@ -59,6 +61,8 @@
         heroTitle: "I build the website, system or app your business needs.",
         heroLead: "I handle the whole project, from the first conversation to launch. Based in Estelí, Nicaragua.",
         wa: "Message me on WhatsApp", seeWork: "See projects", live: "Live",
+        rotorPre: "I build", rotor: ["custom systems", "websites", "Android apps", "automations"], rotorAll: "I build custom systems, websites, Android apps and automations.",
+        statProjects: "projects", statReady: "live or ready to download", statTech: "technologies", techTitle: "What I build them with", techOf: "of {n} projects", techOne: "of {n} project",
         dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
         servicesTitle: "What I can build for your business",
         services: [
@@ -362,22 +366,160 @@
     rotStop = () => { clearInterval(timer); box.removeEventListener("mouseenter", onIn); box.removeEventListener("mouseleave", onOut); if (io) io.disconnect(); };
   };
 
+  /* ---------- animaciones: fondo vivo, texto que se escribe, contadores y barras ----------
+     No corren con «reducir movimiento», ni al generar el HTML (prerender), y se pausan fuera de pantalla
+     o con la pestaña oculta. En equipos modestos el fondo usa menos puntos y 30 cuadros por segundo. */
+  const stackOf = p => (p.stack || "").split(",").map(x => x.trim()).filter(Boolean);
+  const countNum = (n, cls) => `<strong class="${cls}" aria-hidden="true" data-count-to="${n}">${n}</strong><span class="visually-hidden">${n}</span>`;
+  const projectStats = list => {
+    const u = ui(), techs = new Set(list.flatMap(stackOf).map(x => x.toLowerCase()));
+    const ready = list.filter(p => safeUrl(p.demo) || dlRepo(p)).length;
+    const items = [[list.length, u.statProjects], [ready, u.statReady], [techs.size, u.statTech]].filter(([n]) => n > 0);
+    return `<section class="wrap stats"><ul class="stat-list" data-fx-group>${items.map(([n, l]) => `<li>${countNum(n, "stat-num")}<span>${esc(l)}</span></li>`).join("")}</ul></section>`;
+  };
+  const techBars = list => {
+    if (list.length < 2) return "";
+    const u = ui(), m = new Map();
+    list.forEach(p => new Set(stackOf(p)).forEach(x => { const k = x.toLowerCase(), e = m.get(k) || { n: x, c: 0 }; e.c++; m.set(k, e); }));
+    const top = [...m.values()].sort((a, b) => b.c - a.c).slice(0, 6);
+    if (!top.length) return "";
+    const of = (n => (n === 1 ? u.techOne : u.techOf).replace("{n}", n))(list.length);
+    return `<section class="block wrap tech" aria-labelledby="tech-title">
+  <h2 id="tech-title" class="block-title">${esc(u.techTitle)}</h2>
+  <ul class="tech-bars" data-fx-group>${top.map((x, k) => `<li><span class="tech-name">${esc(x.n)}</span><span class="tech-val">${countNum(x.c, "tech-num")} ${esc(of)}</span><span class="bar" aria-hidden="true"><i style="--p:${(x.c / list.length).toFixed(3)};--d:${k}"></i></span></li>`).join("")}</ul>
+</section>`;
+  };
+
+  const lowEnd = () => (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2 || !!(navigator.connection && navigator.connection.saveData);
+  const fxOff = () => reduceMotion.matches || navigator.webdriver || !("IntersectionObserver" in window);
+  let fxStops = [];
+  const stopFx = () => { fxStops.forEach(f => f()); fxStops = []; };
+
+  // Fondo de la portada: puntos que flotan y se unen con líneas finas (colores del tema).
+  const particles = cv => {
+    const ctx = cv.getContext && cv.getContext("2d"); if (!ctx) return () => {};
+    const css = getComputedStyle(document.documentElement), light = document.documentElement.dataset.theme === "light";
+    const rgb = v => { const m = /#([\da-f]{6})/i.exec(v || ""), n = m ? parseInt(m[1], 16) : 0x28c8e8; return `${n >> 16},${n >> 8 & 255},${n & 255}`; };
+    const c1 = rgb(css.getPropertyValue("--pine")), c2 = rgb(css.getPropertyValue("--violet"));
+    const weak = lowEnd(), dpr = Math.min(window.devicePixelRatio || 1, weak ? 1 : 1.5), alpha = light ? .6 : .85, LINK = 140;
+    const step = weak ? 1000 / 30 : 1000 / 60;
+    let w = 0, h = 0, pts = [], raf = 0, seen = false, last = 0;
+    const size = () => {
+      const r = cv.getBoundingClientRect(), ow = w || r.width, oh = h || r.height;
+      if (!r.width || !r.height) return;
+      w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (pts.length) { pts.forEach(p => { p.x *= w / ow; p.y *= h / oh; }); return; }
+      const n = Math.round(Math.min(weak ? 28 : 64, Math.max(16, w * h / (weak ? 26000 : 15000))));
+      pts = Array.from({ length: n }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: 1.2 + Math.random() * 1.8, c: i % 3 ? c1 : c2 }));
+    };
+    const draw = k => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx * k; p.y += p.vy * k;
+        if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 > LINK * LINK) continue;
+        ctx.strokeStyle = `rgba(${a.c},${((1 - Math.sqrt(d2) / LINK) * alpha * .55).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (const p of pts) { ctx.fillStyle = `rgba(${p.c},${alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill(); }
+    };
+    const loop = now => {
+      raf = requestAnimationFrame(loop);
+      const dt = now - last; if (dt < step - 2) return;
+      last = now; draw(Math.min(dt, 100) / 16.7);
+    };
+    const run = () => {
+      const go = seen && !document.hidden;
+      if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+      else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); });
+    const ro = "ResizeObserver" in window ? new ResizeObserver(() => { size(); if (!raf) draw(0); }) : null;
+    size(); draw(0);
+    io.observe(cv); if (ro) ro.observe(cv);
+    document.addEventListener("visibilitychange", run);
+    cv.classList.add("on");
+    return () => { cancelAnimationFrame(raf); raf = 0; io.disconnect(); if (ro) ro.disconnect(); document.removeEventListener("visibilitychange", run); ctx.clearRect(0, 0, w, h); cv.classList.remove("on"); };
+  };
+
+  // «Desarrollo de …»: borra y escribe cada palabra de la lista.
+  const typer = el => {
+    const words = (ui().rotor || []).filter(Boolean); if (words.length < 2) return () => {};
+    const box = el.closest(".hero-kicker");
+    let i = 0, txt = words[0], del = true, timer = 0, seen = true;
+    const tick = () => {
+      timer = 0;
+      if (!seen || document.hidden) return;
+      let wait;
+      if (del) { txt = txt.slice(0, -1); wait = 38; if (!txt) { del = false; i = (i + 1) % words.length; wait = 280; } }
+      else { const w = words[i]; txt = w.slice(0, txt.length + 1); wait = 75; if (txt === w) { del = true; wait = 2200; } }
+      el.textContent = txt; timer = setTimeout(tick, wait);
+    };
+    const resume = () => { if (!timer && seen && !document.hidden) timer = setTimeout(tick, 400); };
+    const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; resume(); });
+    io.observe(box); document.addEventListener("visibilitychange", resume);
+    box.classList.add("typing"); timer = setTimeout(tick, 2200);
+    return () => { clearTimeout(timer); io.disconnect(); document.removeEventListener("visibilitychange", resume); box.classList.remove("typing"); el.textContent = words[0]; };
+  };
+
+  // Contadores que suben de 0 y barras que se llenan la primera vez que aparecen en pantalla.
+  const reveal = g => {
+    const nums = [...g.querySelectorAll("[data-count-to]")];
+    let raf = 0;
+    const done = () => { cancelAnimationFrame(raf); g.classList.remove("fx-pending"); nums.forEach(n => { n.textContent = n.dataset.countTo; }); };
+    g.classList.add("fx-pending"); nums.forEach(n => { n.textContent = "0"; });
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect(); g.classList.remove("fx-pending");
+      const t0 = performance.now(), D = 1100;
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(n => { n.textContent = String(Math.round(e * +n.dataset.countTo)); });
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: .3 });
+    io.observe(g);
+    return () => { io.disconnect(); done(); };
+  };
+
+  const startFx = () => {
+    stopFx();
+    if (fxOff()) return;
+    const cv = document.querySelector("[data-fx]"); if (cv) fxStops.push(particles(cv));
+    const ro = document.querySelector("[data-rotor]"); if (ro) fxStops.push(typer(ro));
+    document.querySelectorAll("[data-fx-group]").forEach(g => fxStops.push(reveal(g)));
+  };
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", startFx);
+
   const views = {
     inicio() {
       const u = ui(), slots = collageSlots(withImage());
       collage = slots;
       const figs = slots.map((sl, i) => shot(sl.pool[sl.off % sl.pool.length], { cls: sl.cls, eager: true, slot: i })).join("");
       const collageHtml = !slots.length ? "" : `<div class="collage${slots[0].cls === "c-wide" ? "" : " phones"}" data-collage>${figs}</div>`;
+      const words = (u.rotor || []).filter(Boolean);
+      const kicker = words.length ? `<p class="hero-kicker"><span aria-hidden="true">${esc(u.rotorPre)} <span class="rotor" data-rotor>${esc(words[0])}</span><span class="caret"></span></span><span class="visually-hidden">${esc(u.rotorAll)}</span></p>` : "";
       return `
+<div class="hero-stage">
+<canvas class="hero-fx" data-fx aria-hidden="true"></canvas>
 <section class="hero wrap">
   <div class="hero-copy">
     <p class="hero-who"><span class="avatar">${src(state.photos.profile) ? `<img src="${esc(src(state.photos.profile))}" alt="" onerror="this.remove()">` : ""}</span><span><strong>${esc(state.name)}</strong><span>${esc(t(state.role))}</span></span></p>
+    ${kicker}
     <h1>${esc(u.heroTitle)}</h1>
     <p class="lead">${esc(u.heroLead)}</p>
     <div class="hero-actions">${primaryCta()}${on("proyectos") ? `<a class="btn btn-ghost" href="${PAGES.proyectos}">${esc(u.seeWork)}</a>` : ""}</div>
   </div>
   ${collageHtml}
 </section>
+</div>
 <section class="block wrap" aria-labelledby="svc-title">
   <h2 id="svc-title" class="block-title">${esc(u.servicesTitle)}</h2>
   <ul class="services">${u.services.map(s => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")}</ul>
@@ -427,6 +569,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       }).join("");
       const tabs = list.map((p, i) => `<li><button type="button" class="car-tab" data-go="${i}"${i === cur ? ' aria-current="true"' : ""}>${src(p.icon) ? `<img src="${esc(src(p.icon))}" alt="" width="22" height="22" onerror="this.remove()">` : ""}<span>${esc(short(p))}</span></button></li>`).join("");
       return `${pageHead(u.projectsTitle, u.projectsLead)}
+${projectStats(list)}
 <section class="wrap carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="${esc(u.carousel)}">
   <div class="car-bar">
     <button class="icon-btn car-arrow" type="button" data-step="-1" aria-label="${esc(u.prevProject)}">${ICONS.prev}</button>
@@ -435,7 +578,8 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
   </div>
   <div class="car-viewport" data-viewport tabindex="0" aria-label="${esc(u.carousel)}">${slides}</div>
   <p class="car-count" data-count role="status" aria-live="polite">${cur + 1} ${esc(u.of)} ${list.length}</p>
-</section>`;
+</section>
+${techBars(list)}`;
     },
 
     habilidades() {
@@ -573,9 +717,9 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     }
     const skip = document.querySelector(".skip");
     if (skip) skip.textContent = lang === "es" ? "Saltar al contenido" : "Skip to content";
-    stopRotation(); stopCarousel();
+    stopRotation(); stopCarousel(); stopFx();
     document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${footer()}`;
-    wire(); startRotation(); startCarousel();
+    wire(); startRotation(); startCarousel(); startFx();
     loadReleases(); refreshDownloads();
   }
 
