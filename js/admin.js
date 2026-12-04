@@ -217,14 +217,26 @@
     for (const root of [state, saved]) for (const l of ["es", "en"]) {
       root.ui = root.ui || {}; root.ui[l] = root.ui[l] || {};
       for (const k of ["services", "process", "rotor"]) if (!Array.isArray(root.ui[l][k]) || !root.ui[l][k].length) root.ui[l][k] = clone(DEF.ui[l][k] || []);
+      // Ícono y destacado explícitos: así reordenar servicios no los cambia de tarjeta.
+      const sv = root.ui[l].services, ds = (DEF.ui[l] || {}).services || [], anyFeat = sv.some(x => x && x.featured !== undefined);
+      sv.forEach((x, i) => { if (!x.icon) x.icon = (ds[i] || {}).icon || "web"; if (!anyFeat) x.featured = !!(ds[i] || {}).featured; });
     }
+  };
+  // Ícono y «Destacado» de un servicio: iguales en español e inglés. Lo que no se ha tocado se muestra con el valor por defecto.
+  const svcList = l => (get(`ui.${l}.services`) || []);
+  const svcFeat = (i, list) => list.some(x => x && x.featured !== undefined) ? (list[i] || {}).featured === true : !!((((DEF.ui[lang] || {}).services || [])[i] || {}).featured);
+  const svcExtras = (key, it, i, list) => {
+    if (key !== "services") return "";
+    const icons = DEF.serviceIcons || [], dflt = (((DEF.ui[lang] || {}).services || [])[i] || {}).icon, cur = it.icon || dflt || "web";
+    return `<div class="grid2"><div class="field"><label>Ícono</label><select data-svc="icon" data-i="${i}">${icons.map(o => `<option value="${o.id}"${o.id === cur ? " selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div>`
+      + `<div class="field"><label>Destacado</label><label class="check" style="margin:8px 0 0"><input type="checkbox" data-svc="featured" data-i="${i}"${svcFeat(i, list) ? " checked" : ""}> Resaltar esta tarjeta (solo una)</label></div></div>`;
   };
   const listEditor = (key, title, noun, rich) => {
     const items = get(uiPath(key)) || [];
     return (title ? `<p class="group-title">${title}</p>` : "") + items.map((it, i, a) => `<div class="card"><div class="card-top">${noun} ${i + 1}${tools(`ui.*.${key}`, i, a.length)}</div>`
       + `<div class="field"><label>Título${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.t" value="${esc(it.t || "")}"></div>`
       + `<div class="field"><label>Descripción${tag()}</label><textarea data-path="${uiPath(key)}.${i}.d">${esc(it.d || "")}</textarea></div>`
-      + (rich ? `<div class="field"><label>Incluye (una cosa por línea, opcional)${tag()}</label><textarea data-list="${uiPath(key)}.${i}.includes" placeholder="Diseño a medida&#10;Hosting el primer año">${esc((Array.isArray(it.includes) ? it.includes : []).join("\n"))}</textarea></div>`
+      + (rich ? svcExtras(key, it, i, a) + `<div class="field"><label>Incluye (una cosa por línea, opcional)${tag()}</label><textarea data-list="${uiPath(key)}.${i}.includes" placeholder="Diseño a medida&#10;Hosting el primer año">${esc((Array.isArray(it.includes) ? it.includes : []).join("\n"))}</textarea></div>`
         + `<div class="grid2"><div class="field"><label>Precio (opcional)${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.price" value="${esc(it.price || "")}" placeholder="Desde US$150"></div>`
         + `<div class="field"><label>Tiempo estimado${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.time" value="${esc(it.time || "")}" placeholder="${lang === "es" ? "2 a 3 semanas" : "2 to 3 weeks"}"></div></div>`
         + `<div class="field"><label>Mensaje de WhatsApp del botón${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.wa" value="${esc(it.wa || "")}" placeholder="${esc((defOf(lang, "waService") || "").replace(/\{servicio\}/g, it.t || ""))}"></div>` : "") + `</div>`).join("")
@@ -426,6 +438,12 @@
     const el = e.target;
     if ("formEnabled" in el.dataset) { set("contact.form.enabled", el.checked); changed(); return; }
     if (el.dataset.fx) { state.fx = state.fx || {}; state.fx[el.dataset.fx] = el.checked; changed(); return; }
+    if (el.dataset.svc) {
+      const i = +el.dataset.i, langs = ["es", "en"];
+      if (el.dataset.svc === "icon") langs.forEach(l => { const it = svcList(l)[i]; if (it) it.icon = el.value; });
+      else langs.forEach(l => { const a = svcList(l); a.forEach((it, k) => { it.featured = el.checked && k === i; }); });
+      changed(); paint(); return;
+    }
     if (el.dataset.show) { set(el.dataset.show, el.checked); changed(); return; }
     if (el.dataset.section) { state.sections = state.sections || {}; state.sections[el.dataset.section] = el.checked; changed(); return; }
     if (el.dataset.file && el.files && el.files[0]) handleFile(el.dataset.file, el.files[0]);
@@ -440,7 +458,7 @@
     "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L(), show: true }),
     socials: () => ({ type: "linkedin", url: "" }),
     gallery: () => ({ image: "", cap: L(), alt: L() }),
-    services: () => ({ t: "Nuevo servicio", d: "", includes: [], price: "", time: "", wa: "" }),
+    services: () => ({ t: "Nuevo servicio", d: "", icon: "web", featured: false, includes: [], price: "", time: "", wa: "" }),
     process: () => ({ t: "Nuevo paso", d: "" })
   };
   function onClick(e) {
