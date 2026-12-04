@@ -1,7 +1,7 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mx8kasce",
-  "name": "Emilio Monzón",
+  "v": "mx8l0zt2",
+  "name": "Desarrollo web y sistemas a medida para negocios | SlevenLio27",
   "role": {
     "es": "Desarrollador Full Stack",
     "en": "Full-stack developer"
@@ -26,7 +26,7 @@ window.SITE = {
     "profile": "img/subidas/whatsapp-image-2026-10-21-at-11-47-27-pm-1792648119784.jpg",
     "about": "img/subidas/img-20231209-wa0052-1795743104598.jpg",
     "favicon": "img/subidas/gemini-generated-image-83teue83teue83te-1796088058827.png",
-    "og": ""
+    "og": "img/subidas/perfil-emblema-4k-1796364419211.jpg"
   },
   "socials": [
     {
@@ -48,12 +48,16 @@ window.SITE = {
     {
       "type": "instagram",
       "url": "https://www.instagram.com/slevenlio27/?hl=es-la"
+    },
+    {
+      "type": "facebook",
+      "url": "https://www.facebook.com/share/1GSBnPkeKk/"
     }
   ],
   "contact": {
     "email": "slevenlio27@gmail.com",
-    "cv": "archivos/cv-norman-peralta-1795742427002.pdf",
-    "cvName": "CV_Norman_Peralta.pdf",
+    "cv": "",
+    "cvName": "",
     "text": {
       "es": "¿Tienes un proyecto que deseas realizar? Escríbeme y conversemos.",
       "en": "Have a project in mind? Write to me and let's talk."
@@ -247,6 +251,11 @@ window.SITE = {
       "imageAlt": {
         "es": "Pantalla de inicio del SGC con pedidos del día, avisos de inventario y accesos rápidos",
         "en": "SGC home screen with today's orders, inventory alerts and quick links"
+      },
+      "year": "2026",
+      "industry": {
+        "es": "Ventas",
+        "en": ""
       }
     },
     {
@@ -272,6 +281,11 @@ window.SITE = {
       },
       "result": {
         "es": "",
+        "en": ""
+      },
+      "year": "2026",
+      "industry": {
+        "es": "Educación",
         "en": ""
       }
     },
@@ -757,6 +771,24 @@ window.SITE = {
         "es": "Desarrollando sitios web y apps móviles para nuevos clientes  ",
         "en": ""
       }
+    },
+    {
+      "period": {
+        "es": "Nov 2026 a la actualidad",
+        "en": ""
+      },
+      "role": {
+        "es": "SGE y SGC",
+        "en": ""
+      },
+      "place": {
+        "es": "SlevenLio27",
+        "en": ""
+      },
+      "desc": {
+        "es": "Desarrollo de sistemas para manejo y control en salones de bellas SGE, y distribuidoras y pulperías SGC",
+        "en": ""
+      }
     }
   ],
   "sections": {
@@ -793,7 +825,45 @@ window.SITE = {
       "copy": "Copiar correo",
       "copied": "Copiado",
       "cv": "Descargar CV",
-      "tapHint": "Pasa el cursor o toca una habilidad para ver más."
+      "tapHint": "Pasa el cursor o toca una habilidad para ver más.",
+      "services": [
+        {
+          "t": "Sitio web o tienda en línea",
+          "d": "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp."
+        },
+        {
+          "t": "Sistema con panel de administración",
+          "d": "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador."
+        },
+        {
+          "t": "App Android",
+          "d": "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema."
+        }
+      ],
+      "process": [
+        {
+          "t": "Conversamos",
+          "d": "Me cuentas qué necesitas y definimos juntos el alcance y el costo."
+        },
+        {
+          "t": "Diseño",
+          "d": "Te muestro cómo se verá antes de empezar a programar."
+        },
+        {
+          "t": "Construyo",
+          "d": "Desarrollo el sitio o el sistema y te enseño los avances."
+        },
+        {
+          "t": "Publico",
+          "d": "Lo dejo en línea y te explico cómo usarlo y actualizarlo."
+        }
+      ],
+      "rotor": [
+        "sistemas a medida",
+        "sitios web",
+        "apps Android",
+        "automatizaciones"
+      ]
     },
     "en": {
       "nav": {
@@ -818,7 +888,45 @@ window.SITE = {
       "copy": "Copy email",
       "copied": "Copied",
       "cv": "Download CV",
-      "tapHint": "Hover or tap a skill to see more."
+      "tapHint": "Hover or tap a skill to see more.",
+      "services": [
+        {
+          "t": "Website or online store",
+          "d": "A site that shows your products or services, takes orders and connects you with customers on WhatsApp."
+        },
+        {
+          "t": "System with an admin panel",
+          "d": "Appointments, inventory, users or reports in a web system you manage yourself from the browser."
+        },
+        {
+          "t": "Android app",
+          "d": "A mobile app with sign-in and cloud data, connected to your system."
+        }
+      ],
+      "process": [
+        {
+          "t": "We talk",
+          "d": "You tell me what you need and we agree on scope and cost."
+        },
+        {
+          "t": "Design",
+          "d": "I show you how it will look before writing code."
+        },
+        {
+          "t": "Build",
+          "d": "I develop the site or system and share progress with you."
+        },
+        {
+          "t": "Launch",
+          "d": "I put it online and show you how to use and update it."
+        }
+      ],
+      "rotor": [
+        "custom systems",
+        "websites",
+        "Android apps",
+        "automations"
+      ]
     }
   },
   "stats": [],
