@@ -329,7 +329,7 @@
       h += `<p class="hint">${lvMode ? "Se muestran el nivel, los años y la nota de cada habilidad." : "Solo se muestra el nombre. El nivel, los años y la nota se guardan por si cambias a «Con nivel y años»."} Desmarca «Mostrar» para ocultar una habilidad sin borrarla. Si un grupo queda vacío, no se muestra.</p>`;
       const showBox = (path, s) => `<label class="toggle" style="border:0;padding:0;gap:6px;white-space:nowrap">Mostrar <input type="checkbox" data-show="${path}"${s.show === false ? "" : " checked"}></label>`;
       for (const [g, l] of [["tech", "Lenguajes y frameworks"], ["tools", "Herramientas"]]) {
-        h += `<p class="group-title">${l}</p>` + tf("Título del grupo", `skills.${g}.title`);
+        h += `<p class="group-title">${l}</p>` + tf("Título del grupo", `skills.${g}.title`) + tf("Lo que construyo con esto (texto bajo el título; vacío = texto por defecto)", `skills.${g}.lead`, true, ((((DEF.skills || {}).lead || {})[g]) || {})[lang] || "");
         state.skills[g].items.forEach((s, i, a) => {
           h += `<div class="row skill"><input type="text" aria-label="Habilidad" data-i18n="skills.${g}.items.${i}.n" value="${esc((s.n || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.n`))}">
             <select aria-label="Nivel" data-path="skills.${g}.items.${i}.lvl" data-num>${[1, 2, 3, 4].map(k => `<option value="${k}"${+s.lvl === k ? " selected" : ""}>${esc(lv[k - 1])}</option>`).join("")}</select>
@@ -362,7 +362,7 @@
       const cff = (label, k, multi) => tf(label, `contact.form.${k}`, multi, (CF[k] || {})[lang] || "");
       h += `<p class="group-title">Formulario de cotización</p><p class="hint">Tres campos que abren WhatsApp con el mensaje armado. Sin servidor. En la plantilla usa {negocio}, {necesidad} y {nombre}.</p>`
         + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Mostrar el formulario en Contacto <input type="checkbox" data-form-enabled${cfOn ? " checked" : ""}></label>`
-        + cff("Título", "title") + cff("Texto de apoyo", "intro", true) + `<div class="grid2">` + cff("Etiqueta: negocio", "business") + cff("Etiqueta: necesidad", "need") + cff("Etiqueta: nombre", "name") + cff("Texto del botón", "button") + `</div>` + cff("Plantilla del mensaje", "template", true);
+        + cff("Título", "title") + cff("Texto de apoyo", "intro", true) + `<div class="grid2">` + cff("Etiqueta: negocio", "business") + cff("Etiqueta: necesidad", "need") + cff("Etiqueta: nombre", "name") + cff("Texto del botón", "button") + `</div>` + `<div class="grid2">` + cff("Ejemplo en el campo negocio", "phBusiness") + cff("Ejemplo en el campo necesidad", "phNeed") + cff("Ejemplo en el campo nombre", "phName") + `</div>` + cff("Plantilla del mensaje", "template", true);
       h += `<p class="group-title">Currículum (PDF)</p>${state.contact.cv ? `<p class="hint">${esc(state.contact.cvName || "CV.pdf")}</p>` : ""}` + upload("Subir PDF", "contact.cv", "application/pdf");
       h += `<p class="group-title">Redes</p><p class="hint">Para WhatsApp usa https://wa.me/ seguido de tu número con código de país.</p>`;
       (state.socials || []).forEach((s, i, a) => {
