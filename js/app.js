@@ -136,12 +136,12 @@
   };
   const dlButton = (d, o, main) => {
     const l = dlLink(d, o);
-    return `<a class="btn ${main ? "btn-primary" : "btn-ghost"} dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}"><span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</a>`;
+    return `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span></a>${o.sub ? `<small class="dl-sub">${esc(o.sub)}</small>` : ""}</span>`;
   };
   const fileBlock = (d, u) => {
     const l = dlLink(d, fileOpt(d)), os = detectOS();
     return `<div class="dl" data-dl>
-      <div class="dl-main"><a class="btn btn-primary dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}"><span>${esc(t(d.label) || u.get + " Windows")}</span><small>${esc(u.win)}</small></a></div>
+      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span></div>
       ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
       ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l.tag)}</span>${t(d.meta) ? ` · ${esc(t(d.meta))}` : ""}</p></div>`;
@@ -223,7 +223,7 @@
   <div class="wrap header-row">
     <a class="brand" href="${PAGES.inicio}" aria-label="${esc(state.name)}, ${esc(u.nav.inicio)}">
       <span class="brand-mark" aria-hidden="true">${esc(initials(state.name))}</span>
-      <span class="brand-name">${esc(state.name)}</span>
+      <span class="brand-name" title="${esc(state.name)}">${esc(state.name)}</span>
     </a>
     <nav class="nav" id="nav" aria-label="${esc(u.sections)}">
       <ul>${links}</ul>
@@ -472,15 +472,31 @@
   if (smallScreen.addEventListener) smallScreen.addEventListener("change", startFx);
 
   /* Servicio con acción: incluye, precio, tiempo y botón de WhatsApp con mensaje prellenado. */
+  const SVC_ICONS = {
+    web: svg('<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>'),
+    sistema: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'),
+    movil: svg('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+    tienda: svg('<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+    panel: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    nube: svg('<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18H7Z"/>'),
+    auto: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>'),
+    chat: svg('<path d="M4 5h16v11H9l-5 4V5Z"/>')
+  };
+  /* Ícono y destacado de cada servicio: lo que no esté definido se toma de los valores por defecto (por posición). */
+  const svcIcon = (s, i) => { const d = ((BASE.ui[lang] || {}).services || [])[i] || {}; const k = s.icon || d.icon; return SVC_ICONS[k] ? k : "web"; };
+  const svcFeatured = (list, s, i) => {
+    if (list.some(x => x && x.featured !== undefined)) return s.featured === true;
+    const d = ((BASE.ui[lang] || {}).services || [])[i]; return !!(d && d.featured);
+  };
   const waNumber = () => (/wa\.me\/(\d+)/.exec(waLink()) || [])[1] || "";
-  const serviceItem = s => {
-    const u = ui(), inc = (Array.isArray(s.includes) ? s.includes : String(s.includes || "").split("\n")).map(x => String(x).trim()).filter(Boolean);
+  const serviceItem = (s, i, list) => {
+    const u = ui(), inc = (Array.isArray(s.includes) ? s.includes : String(s.includes || "").split("\n")).map(x => String(x).trim()).filter(Boolean).slice(0, 3), feat = svcFeatured(list, s, i);
     const price = String(s.price || "").trim(), time = String(s.time || "").trim(), num = waNumber();
     const msg = String(s.wa || "").trim() || u.waService.replace(/\{servicio\}/g, s.t);
-    return `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
+    return `<li class="svc${feat ? " svc-featured" : ""}"><span class="svc-icon">${SVC_ICONS[svcIcon(s, i)]}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
       ${inc.length ? `<p class="svc-label">${esc(u.svcIncludes)}</p><ul class="svc-includes">${inc.map(x => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
       ${price || time ? `<p class="svc-meta">${price ? `<strong class="svc-price">${esc(price)}</strong>` : ""}${time ? `<span>${esc(u.svcTime)}: ${esc(time)}</span>` : ""}</p>` : ""}
-      ${num ? `<a class="btn btn-ghost btn-sm svc-btn" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICONS.whatsapp}<span>${esc(u.svcBtn)}</span></a>` : ""}</li>`;
+      ${num ? `<a class="btn ${feat ? "btn-cta" : "btn-ghost"} btn-sm svc-btn" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICONS.whatsapp}<span>${esc(u.svcBtn)}</span></a>` : ""}</li>`;
   };
   /* Cifras propias (state.stats). Si no hay, Proyectos calcula las suyas. */
   const customStatItems = () => (Array.isArray(state.stats) ? state.stats : []).map(x => [String(x.value == null ? "" : x.value).trim(), t(x.label)]).filter(([v, l]) => v && l);
@@ -548,7 +564,7 @@
 </div>
 <section class="block wrap" aria-labelledby="svc-title">
   <h2 id="svc-title" class="block-title">${esc(u.servicesTitle)}</h2>
-  <ul class="services">${u.services.map(serviceItem).join("")}</ul>
+  <ul class="services">${u.services.map((s, i, a) => serviceItem(s, i, a)).join("")}</ul>
 </section>${customStats()}
 <section class="block wrap" aria-labelledby="proc-title">
   <h2 id="proc-title" class="block-title">${esc(u.processTitle)}</h2>
@@ -590,8 +606,8 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${t(p.desc) || featureList(p) ? `<details class="case-details"><summary>${esc(u.caseDetails)}</summary>${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}</details>` : ""}`
         : `${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}`}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn ${cta ? "btn-ghost" : "btn-cta"}" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
       ${downloadBlock(p)}
-      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
     </div>
   </article>`;
       }).join("");
@@ -683,6 +699,7 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     const root = document.querySelector("[data-carousel]"); if (!root) return;
     const vp = root.querySelector("[data-viewport]"), slides = [...vp.querySelectorAll(".slide")];
     const tabs = [...root.querySelectorAll(".car-tab")], count = root.querySelector("[data-count]"), tabBar = root.querySelector(".car-tabs");
+    const fade = () => { const m = tabBar.scrollWidth - tabBar.clientWidth; tabBar.classList.toggle("fade-l", tabBar.scrollLeft > 4); tabBar.classList.toggle("fade-r", m > 4 && tabBar.scrollLeft < m - 4); };
     const n = slides.length, behavior = () => reduceMotion.matches ? "auto" : "smooth";
     let idx = Math.min(projIndex, n - 1), userMoved = false, raf = 0;
     const left = i => slides[i].offsetLeft - slides[0].offsetLeft;
@@ -726,10 +743,11 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     };
     // Si se enfoca un enlace de otra ficha con Tab, el carrusel la muestra.
     const onFocus = e => { const sl = e.target.closest && e.target.closest(".slide"); const i = sl ? slides.indexOf(sl) : -1; if (i >= 0 && i !== idx) { idx = i; userMoved = true; mark(); } };
-    const onResize = () => { vp.scrollTo({ left: left(idx), behavior: "auto" }); fit(); };
+    const onResize = () => { vp.scrollTo({ left: left(idx), behavior: "auto" }); fit(); fade(); };
     const ro = "ResizeObserver" in window ? new ResizeObserver(() => fit()) : null;
     if (ro) slides.forEach(sl => ro.observe(sl));
     vp.addEventListener("scroll", onScroll, { passive: true });
+    tabBar.addEventListener("scroll", fade, { passive: true });
     vp.addEventListener("focusin", onFocus);
     root.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
@@ -737,8 +755,8 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     // Abre el proyecto indicado en la URL (#p-...), si existe.
     const hashId = location.hash && decodeURIComponent(location.hash.slice(1)), hi = slides.findIndex(sl => sl.id === hashId);
     if (hi >= 0) idx = hi;
-    vp.scrollTo({ left: left(idx), behavior: "auto" }); mark();
-    carStop = () => { cancelAnimationFrame(raf); if (ro) ro.disconnect(); vp.removeEventListener("scroll", onScroll); vp.removeEventListener("focusin", onFocus); root.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
+    vp.scrollTo({ left: left(idx), behavior: "auto" }); mark(); fade();
+    carStop = () => { tabBar.removeEventListener("scroll", fade); cancelAnimationFrame(raf); if (ro) ro.disconnect(); vp.removeEventListener("scroll", onScroll); vp.removeEventListener("focusin", onFocus); root.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   };
 
   /* ---------- render ---------- */
