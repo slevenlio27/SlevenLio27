@@ -15,7 +15,8 @@
     contact: { email: "", cv: "", cvName: "", text: { es: "", en: "" } },
     projects: [], experience: [],
     skills: { tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
-    sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true },
+    sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true },
+    theme: {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
   const merge = (base, over) => {
@@ -185,7 +186,7 @@
   const isPortrait = url => (ratios[url] || 0) > 1.15;
   const shot = (p, opts) => {
     const img = src(p.image), title = t(p.title), demo = safeUrl(p.demo), o = opts || {};
-    const alt = (lang === "es" ? "Captura de " : "Screenshot of ") + title;
+    const alt = t(p.imageAlt) || ((lang === "es" ? "Captura de " : "Screenshot of ") + title);
     const media = img ? `<img src="${esc(img)}" alt="${esc(alt)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" onerror="this.remove()">` : "";
     const fallback = `<span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span>`;
     const at = o.slot == null ? "" : ` data-slot="${o.slot}"`;
@@ -238,6 +239,40 @@
     const url = socialUrl(s), lbl = LABELS[s.type] || "Web";
     return `<li><a href="${esc(url)}" aria-label="${lbl}"${/^mailto:/i.test(url) ? "" : ' target="_blank" rel="noopener"'}>${ICONS[s.type] || ICONS.web}</a></li>`;
   }).join("")}</ul>` : "";
+  /* Bloque de cierre «Hablemos» (todas las páginas menos contacto). */
+  const ctaBand = () => {
+    if (page === "contacto" || state.sections.ctaBand === false) return "";
+    const u = ui();
+    return `<section class="cta-band" aria-labelledby="cta-title"><div class="wrap cta-inner">
+  <div class="cta-text"><h2 id="cta-title">${esc(u.ctaTitle)}</h2>${u.ctaLead ? `<p class="cta-lead">${esc(u.ctaLead)}</p>` : ""}</div>
+  <div class="cta-actions">${primaryCta(u.ctaBtn, "btn-lg")}</div>
+</div></section>`;
+  };
+  /* Barra fija inferior en móvil con el botón de WhatsApp. */
+  const stickyBar = () => (page === "contacto" || state.sections.stickyCta === false) ? "" : `<div class="sticky-cta" data-sticky>${primaryCta(ui().stickyCta)}</div>`;
+  /* Colores editables desde el admin: solo se aplican si son hex válidos. */
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  // Tinta del botón: la oscura o la blanca, la que mejor contraste dé con el más exigente de los dos colores.
+  const inkFor = (a, b) => ratio("#070B16", a) >= 4.5 && ratio("#070B16", b) >= 4.5 ? "#070B16" : (Math.min(ratio("#FFFFFF", a), ratio("#FFFFFF", b)) > Math.min(ratio("#070B16", a), ratio("#070B16", b)) ? "#FFFFFF" : "#070B16");
+  const themeCss = (sel, o) => {
+    o = o || {}; const d = [];
+    const a = HEX.test(o.accent || "") ? o.accent : "", b = HEX.test(o.accent2 || "") ? o.accent2 : "", bg = HEX.test(o.bg || "") ? o.bg : "";
+    if (a) d.push(`--pine:${a};--amber:${a};--live:${a};--pine-ink:${inkFor(a, a)}`);
+    if (b) d.push(`--violet:${b}`);
+    if (a || b) { const x = a || (sel === "dark" ? "#28C8E8" : "#0A7FA0"), y = b || "#8A6AF6"; d.push(`--cta-bg:linear-gradient(90deg,${x},${y});--amber-ink:${inkFor(x, y)}`); }
+    if (bg) d.push(`--bg:${bg}`);
+    return d.length ? `${sel === "dark" ? ":root" : ':root[data-theme="light"]'}{${d.join(";")}}` : "";
+  };
+  const applyTheme = () => {
+    const th = state.theme || {};
+    let el = document.getElementById("theme-vars");
+    if (!el) { el = document.createElement("style"); el.id = "theme-vars"; document.head.appendChild(el); }
+    el.textContent = themeCss("dark", th) + themeCss("light", th.light);
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute("content", HEX.test(th.bg || "") ? th.bg : "#070B16");
+  };
   const footer = () => {
     const list = socials();
     return list ? `<footer class="site-footer"><div class="wrap footer-row">${list}</div></footer>` : "";
@@ -434,17 +469,18 @@
       const figs = slots.map((sl, i) => shot(sl.pool[sl.off % sl.pool.length], { cls: sl.cls, eager: true, slot: i })).join("");
       const collageHtml = !slots.length ? "" : `<div class="collage${slots[0].cls === "c-wide" ? "" : " phones"}" data-collage>${figs}</div>`;
       const words = (u.rotor || []).filter(Boolean);
-      const kicker = words.length ? `<p class="hero-kicker"><span aria-hidden="true">${esc(u.rotorPre)} <span class="rotor" data-rotor>${esc(words[0])}</span><span class="caret"></span></span><span class="visually-hidden">${esc(u.rotorAll)}</span></p>` : "";
+      const kicker = words.length ? `<p class="hero-kicker"><span aria-hidden="true">${esc(u.rotorPre)} <span class="rotor" data-rotor>${esc(words[0])}</span><span class="caret"></span></span><span class="visually-hidden">${esc(u.rotorPre + " " + words.join(", "))}.</span></p>` : "";
       return `
 <div class="hero-stage">
 <canvas class="hero-fx" data-fx aria-hidden="true"></canvas>
 <section class="hero wrap">
   <div class="hero-copy">
     <p class="hero-who"><span class="avatar">${src(state.photos.profile) ? `<img src="${esc(src(state.photos.profile))}" alt="" onerror="this.remove()">` : ""}</span><span><strong>${esc(state.name)}</strong><span>${esc(t(state.role))}</span></span></p>
-    ${kicker}
     <h1>${esc(u.heroTitle)}</h1>
+    ${kicker}
     <p class="lead">${esc(u.heroLead)}</p>
     <div class="hero-actions">${primaryCta()}${on("proyectos") ? `<a class="btn btn-ghost" href="${PAGES.proyectos}">${esc(u.seeWork)}</a>` : ""}</div>
+    ${u.heroTrust ? `<p class="hero-trust">${ICONS.check}<span>${esc(u.heroTrust)}</span></p>` : ""}
   </div>
   ${collageHtml}
 </section>
@@ -484,7 +520,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
         const demo = safeUrl(p.demo), repo = safeUrl(p.repo), cta = safeUrl(p.cta && p.cta.url);
         const stack = (p.stack || "").split(",").map(x => x.trim()).filter(Boolean);
         return `<article class="case slide${i % 2 ? " flip" : ""}" id="${slug(p)}" role="group" aria-roledescription="slide" aria-label="${i + 1} ${esc(u.of)} ${list.length}" data-slide="${i}">
-    <div class="case-media${gallery(p).length ? " has-thumbs" : ""}">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}${thumbs(p)}</div>
+    <div class="case-media${gallery(p).length ? " has-thumbs" : ""}">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc(t(k ? p.phone2Alt : p.phoneAlt) || ((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title) + (phones(p).length > 1 ? " (" + (k + 1) + ")" : "")))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}${thumbs(p)}</div>
     <div class="case-body">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
       ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
@@ -646,8 +682,10 @@ ${techBars(list)}`;
     }
     const skip = document.querySelector(".skip");
     if (skip) skip.textContent = lang === "es" ? "Saltar al contenido" : "Skip to content";
+    applyTheme();
     stopRotation(); stopCarousel(); stopFx();
-    document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${footer()}`;
+    document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${ctaBand()}${footer()}${stickyBar()}`;
+    document.body.classList.toggle("has-sticky", !!document.querySelector("[data-sticky]"));
     wire(); startRotation(); startCarousel(); startFx();
     loadReleases(); refreshDownloads();
   }
