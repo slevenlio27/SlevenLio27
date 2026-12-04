@@ -12,10 +12,10 @@
     footer: { es: "", en: "" }, share: { es: "", en: "" },
     photos: { profile: "", about: "", favicon: "" },
     socials: [],
-    contact: { email: "", cv: "", cvName: "", text: { es: "", en: "" } },
-    projects: [], experience: [],
+    contact: { email: "", cv: "", cvName: "", text: { es: "", en: "" }, form: {} },
+    projects: [], experience: [], stats: [], testimonials: [],
     skills: { tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
-    sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true },
+    sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true, testimonials: false },
     theme: {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
@@ -205,7 +205,7 @@
     const items = [{ image: p.image, cap: { es: ui().overview, en: ui().overview } }, ...g];
     return `<ul class="shot-thumbs" aria-label="${esc(ui().screens + t(p.title))}">${items.map((x, k) => {
       const u = src(x.image), cap = t(x.cap);
-      return `<li><button type="button" data-shot="${esc(u)}" data-cap="${esc(cap)}" aria-pressed="${k ? "false" : "true"}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"><span>${esc(cap)}</span></button></li>`;
+      return `<li><button type="button" data-shot="${esc(u)}" data-cap="${esc(cap)}" data-alt="${esc(t(x.alt))}" aria-pressed="${k ? "false" : "true"}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"><span>${esc(cap)}</span></button></li>`;
     }).join("")}</ul>`;
   };
 
@@ -338,8 +338,9 @@
   const projectStats = list => {
     const u = ui(), techs = new Set(list.flatMap(stackOf).map(x => x.toLowerCase()));
     const ready = list.filter(p => safeUrl(p.demo) || dlRepo(p)).length;
-    const items = [[list.length, u.statProjects], [ready, u.statReady], [techs.size, u.statTech]].filter(([n]) => n > 0);
-    return `<section class="wrap stats"><ul class="stat-list" data-fx-group>${items.map(([n, l]) => `<li>${countNum(n, "stat-num")}<span>${esc(l)}</span></li>`).join("")}</ul></section>`;
+    const custom = customStatItems();
+    const items = custom.length ? custom : [[list.length, u.statProjects], [ready, u.statReady], [techs.size, u.statTech]].filter(([n]) => n > 0);
+    return `<section class="wrap stats">${statsList(items)}</section>`;
   };
   const techBars = list => {
     if (list.length < 2) return "";
@@ -462,6 +463,58 @@
   };
   if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", startFx);
 
+  /* Servicio con acción: incluye, precio, tiempo y botón de WhatsApp con mensaje prellenado. */
+  const waNumber = () => (/wa\.me\/(\d+)/.exec(waLink()) || [])[1] || "";
+  const serviceItem = s => {
+    const u = ui(), inc = (Array.isArray(s.includes) ? s.includes : String(s.includes || "").split("\n")).map(x => String(x).trim()).filter(Boolean);
+    const price = String(s.price || "").trim(), time = String(s.time || "").trim(), num = waNumber();
+    const msg = String(s.wa || "").trim() || u.waService.replace(/\{servicio\}/g, s.t);
+    return `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
+      ${inc.length ? `<p class="svc-label">${esc(u.svcIncludes)}</p><ul class="svc-includes">${inc.map(x => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
+      ${price || time ? `<p class="svc-meta">${price ? `<strong class="svc-price">${esc(price)}</strong>` : ""}${time ? `<span>${esc(u.svcTime)}: ${esc(time)}</span>` : ""}</p>` : ""}
+      ${num ? `<a class="btn btn-ghost btn-sm svc-btn" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICONS.whatsapp}<span>${esc(u.svcBtn)}</span></a>` : ""}</li>`;
+  };
+  /* Cifras propias (state.stats). Si no hay, Proyectos calcula las suyas. */
+  const customStatItems = () => (Array.isArray(state.stats) ? state.stats : []).map(x => [String(x.value == null ? "" : x.value).trim(), t(x.label)]).filter(([v, l]) => v && l);
+  const statNum = v => /^\d{1,6}$/.test(v) ? countNum(v, "stat-num") : `<strong class="stat-num">${esc(v)}</strong>`;
+  const statsList = items => `<ul class="stat-list" data-fx-group>${items.map(([n, l]) => `<li>${statNum(String(n))}<span>${esc(l)}</span></li>`).join("")}</ul>`;
+  const customStats = () => { const it = customStatItems(); return it.length ? `<section class="block wrap stats stats-home">${statsList(it)}</section>` : ""; };
+  /* Testimonios: solo si la sección está activa y hay al menos uno. */
+  const testimonialsBlock = home => {
+    const list = (Array.isArray(state.testimonials) ? state.testimonials : []).filter(x => x && t(x.quote));
+    if (state.sections.testimonials !== true || !list.length) return "";
+    const u = ui();
+    return `<section class="block wrap" aria-labelledby="tm-title${home ? "-h" : ""}">
+  <h2 id="tm-title${home ? "-h" : ""}" class="block-title">${esc(u.testimonialsTitle)}</h2>
+  <ul class="testimonials">${list.map(x => {
+      const ph = src(x.photo), proj = state.projects.find(p => x.project && p.title && p.title.es === x.project);
+      return `<li><figure><blockquote><p>${esc(t(x.quote))}</p></blockquote>
+      <figcaption>${ph ? `<img class="tm-photo" src="${esc(ph)}" alt="" width="48" height="48" loading="lazy" onerror="this.remove()">` : `<span class="tm-photo tm-initials" aria-hidden="true">${esc(initials(x.name))}</span>`}
+        <span><strong>${esc(x.name)}</strong>${t(x.role) ? `<small>${esc(t(x.role))}</small>` : ""}${proj && page !== "proyectos" ? `<a href="${PAGES.proyectos}#${slug(proj)}">${esc(u.seeProject)}: ${esc(t(proj.title).split(/\s·\s/)[0])}</a>` : ""}</span></figcaption></figure></li>`;
+    }).join("")}</ul>
+</section>`;
+  };
+  /* Formulario corto de cotización: arma el mensaje y abre WhatsApp (sin servidor). */
+  const formCfg = () => merge((window.SITE_DEFAULTS || {}).contactForm || {}, (state.contact && state.contact.form) || {});
+  const quoteForm = () => {
+    const c = formCfg(); if (c.enabled === false) return "";
+    if (!waNumber() && !email()) return "";
+    const f = (id, k, extra) => `<div class="qf-field"><label for="qf-${id}">${esc(t(c[k]))}</label>${extra}</div>`;
+    return `<form class="quote-form" data-quote novalidate aria-labelledby="qf-title">
+    <h2 id="qf-title">${esc(t(c.title))}</h2>${t(c.intro) ? `<p class="qf-intro">${esc(t(c.intro))}</p>` : ""}
+    ${f("business", "business", `<input id="qf-business" name="negocio" type="text" required autocomplete="organization" aria-describedby="qf-err">`)}
+    ${f("need", "need", `<textarea id="qf-need" name="necesidad" rows="3" required aria-describedby="qf-err"></textarea>`)}
+    ${f("name", "name", `<input id="qf-name" name="nombre" type="text" required autocomplete="name" aria-describedby="qf-err">`)}
+    <p class="qf-err" id="qf-err" role="alert" hidden>${esc(lang === "es" ? "Completa los tres campos para continuar." : "Fill in all three fields to continue.")}</p>
+    <button class="btn btn-cta" type="submit">${ICONS.whatsapp}<span>${esc(t(c.button))}</span></button></form>`;
+  };
+  const quoteMessage = (c, v) => t(c.template).replace(/\{(negocio|necesidad|nombre)\}/g, (_, k) => v[k]);
+  const quoteUrl = v => {
+    const c = formCfg(), msg = quoteMessage(c, v), num = waNumber();
+    if (num) return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    return `mailto:${email()}?subject=${encodeURIComponent(v.negocio)}&body=${encodeURIComponent(msg)}`;
+  };
+
   const views = {
     inicio() {
       const u = ui(), slots = collageSlots(withImage());
@@ -487,12 +540,12 @@
 </div>
 <section class="block wrap" aria-labelledby="svc-title">
   <h2 id="svc-title" class="block-title">${esc(u.servicesTitle)}</h2>
-  <ul class="services">${u.services.map(s => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")}</ul>
-</section>
+  <ul class="services">${u.services.map(serviceItem).join("")}</ul>
+</section>${customStats()}
 <section class="block wrap" aria-labelledby="proc-title">
   <h2 id="proc-title" class="block-title">${esc(u.processTitle)}</h2>
   <ol class="process">${u.process.map(s => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")}</ol>
-</section>`;
+</section>${testimonialsBlock(true)}`;
     },
 
     sobre() {
@@ -524,8 +577,10 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
     <div class="case-body">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
       ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
-      ${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}
-      ${featureList(p)}
+      ${caseMeta(p)}
+      ${t(p.summary) ? `<p class="case-desc">${esc(t(p.summary))}</p>${t(p.result) ? `<p class="case-result"><strong>${esc(u.caseResult)}</strong><span>${esc(t(p.result))}</span></p>` : ""}
+      ${t(p.desc) || featureList(p) ? `<details class="case-details"><summary>${esc(u.caseDetails)}</summary>${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}</details>` : ""}`
+        : `${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}`}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${downloadBlock(p)}
       ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn btn-primary" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
@@ -544,7 +599,7 @@ ${projectStats(list)}
   <div class="car-viewport" data-viewport tabindex="0" aria-label="${esc(u.carousel)}">${slides}</div>
   <p class="car-count" data-count role="status" aria-live="polite">${cur + 1} ${esc(u.of)} ${list.length}</p>
 </section>
-${techBars(list)}`;
+${techBars(list)}${testimonialsBlock(false)}`;
     },
 
     habilidades() {
@@ -586,6 +641,7 @@ ${techBars(list)}`;
       <button class="btn btn-ghost btn-sm" type="button" data-copy>${ICONS.copy}<span>${esc(u.copy)}</span></button>
       <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
     </div>` : ""}
+    ${quoteForm()}
     ${cv ? `<ul class="contact-more"><li><a href="${esc(cv)}" download="${esc(state.contact.cvName || "CV.pdf")}">${ICONS.down}<span>${esc(u.cv)}</span></a></li></ul>` : ""}
   </div>
   <aside class="brief" aria-labelledby="brief-title">
@@ -594,6 +650,11 @@ ${techBars(list)}`;
   </aside>
 </section>`;
     }
+  };
+  // Datos del caso (opcionales): cliente, rubro y año.
+  const caseMeta = p => {
+    const u = ui(), bits = [[u.caseClient, p.client && String(p.client).trim()], ["", t(p.industry)], [u.caseYear, p.year && String(p.year).trim()]].filter(b => b[1]);
+    return bits.length ? `<ul class="case-meta">${bits.map(([k, v]) => `<li>${k ? `<span>${esc(k)}</span> ` : ""}<strong>${esc(v)}</strong></li>`).join("")}</ul>` : "";
   };
   // Lista de características del proyecto (campo opcional `features`: [{es, en}]).
   const featureList = p => {
@@ -718,6 +779,16 @@ ${techBars(list)}`;
     document.addEventListener("keydown", e => { if (e.key === "Escape" && head.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); } });
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
 
+    const qf = document.querySelector("[data-quote]");
+    if (qf) qf.addEventListener("submit", e => {
+      e.preventDefault();
+      const v = {}; let bad = null;
+      ["negocio", "necesidad", "nombre"].forEach(k => { const el = qf.elements[k]; v[k] = el.value.trim(); const miss = !v[k]; el.setAttribute("aria-invalid", miss ? "true" : "false"); if (miss && !bad) bad = el; });
+      const err = qf.querySelector(".qf-err"); err.hidden = !bad;
+      if (bad) { bad.focus(); return; }
+      const a = document.createElement("a"); a.href = quoteUrl(v); a.target = "_blank"; a.rel = "noopener"; a.hidden = true;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
     const copyBtn = document.querySelector("[data-copy]");
     if (copyBtn) copyBtn.addEventListener("click", async () => {
       const label = copyBtn.querySelector("span"), status = document.querySelector("[data-copy-status]");
@@ -762,7 +833,7 @@ ${techBars(list)}`;
     const b = e.target.closest("[data-shot]"), box = b && b.closest(".case-media"), img = box && box.querySelector(".browser-screen img");
     if (!img) return;
     img.src = b.dataset.shot;
-    img.alt = (lang === "es" ? "Captura de " : "Screenshot of ") + (box.closest(".case").querySelector("h2").textContent) + (b.dataset.cap ? ": " + b.dataset.cap : "");
+    img.alt = b.dataset.alt || ((lang === "es" ? "Captura de " : "Screenshot of ") + (box.closest(".case").querySelector("h2").textContent) + (b.dataset.cap ? ": " + b.dataset.cap : ""));
     box.querySelectorAll("[data-shot]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   });
   const preview = /[?&]preview=1/.test(location.search) && window.parent !== window;

@@ -103,7 +103,7 @@
   /* ---------- editor ---------- */
   const SECTIONS = { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" };
   const SOCIAL_TYPES = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Sitio web", email: "Correo" };
-  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
+  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
   let tab = "general", lang = "es", frame = null, frameReady = false, device = "desktop";
   const dirty = () => JSON.stringify(state) !== JSON.stringify(saved);
 
@@ -219,11 +219,15 @@
       for (const k of ["services", "process", "rotor"]) if (!Array.isArray(root.ui[l][k]) || !root.ui[l][k].length) root.ui[l][k] = clone(DEF.ui[l][k] || []);
     }
   };
-  const listEditor = (key, title, noun) => {
+  const listEditor = (key, title, noun, rich) => {
     const items = get(uiPath(key)) || [];
     return (title ? `<p class="group-title">${title}</p>` : "") + items.map((it, i, a) => `<div class="card"><div class="card-top">${noun} ${i + 1}${tools(`ui.*.${key}`, i, a.length)}</div>`
       + `<div class="field"><label>Título${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.t" value="${esc(it.t || "")}"></div>`
-      + `<div class="field"><label>Descripción${tag()}</label><textarea data-path="${uiPath(key)}.${i}.d">${esc(it.d || "")}</textarea></div></div>`).join("")
+      + `<div class="field"><label>Descripción${tag()}</label><textarea data-path="${uiPath(key)}.${i}.d">${esc(it.d || "")}</textarea></div>`
+      + (rich ? `<div class="field"><label>Incluye (una cosa por línea, opcional)${tag()}</label><textarea data-list="${uiPath(key)}.${i}.includes" placeholder="Diseño a medida&#10;Hosting el primer año">${esc((Array.isArray(it.includes) ? it.includes : []).join("\n"))}</textarea></div>`
+        + `<div class="grid2"><div class="field"><label>Precio (opcional)${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.price" value="${esc(it.price || "")}" placeholder="Desde US$150"></div>`
+        + `<div class="field"><label>Tiempo estimado${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.time" value="${esc(it.time || "")}" placeholder="${lang === "es" ? "2 a 3 semanas" : "2 to 3 weeks"}"></div></div>`
+        + `<div class="field"><label>Mensaje de WhatsApp del botón${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.wa" value="${esc(it.wa || "")}" placeholder="${esc((defOf(lang, "waService") || "").replace(/\{servicio\}/g, it.t || ""))}"></div>` : "") + `</div>`).join("")
       + `<button class="btn small" type="button" data-add="ui.*.${key}">Agregar ${noun.toLowerCase()}</button>`;
   };
   const preview = p => pending[p] ? pending[p].dataUrl : (recent[p] || p);
@@ -251,6 +255,7 @@
       h += `<p class="hint">Oculta las secciones que no quieras mostrar y cambia su nombre en el menú y en el título.</p>`;
       h += `<div class="card"><div class="card-top">Bloque de cierre «Hablemos»<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="ctaBand"${state.sections && state.sections.ctaBand === false ? "" : " checked"}></label></div><p class="hint">Invitación a contactarte al final de cada página (menos Contacto). Su texto se edita en la pestaña Inicio.</p></div>`;
       h += `<div class="card"><div class="card-top">Barra fija de WhatsApp en el celular<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="stickyCta"${state.sections && state.sections.stickyCta === false ? "" : " checked"}></label></div><p class="hint">Botón pegado al borde inferior en pantallas pequeñas. Su texto se edita en la pestaña Inicio.</p></div>`;
+      h += `<div class="card"><div class="card-top">Testimonios<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="testimonials"${state.sections && state.sections.testimonials === true ? " checked" : ""}></label></div><p class="hint">Oculto por defecto. Aparece en Inicio y Proyectos solo si está activo y hay al menos un testimonio (pestaña Testimonios).</p>` + uf("Título de la sección", "testimonialsTitle") + `</div>`;
       for (const k of Object.keys(SECTIONS)) {
         h += `<div class="card"><div class="card-top">${SECTIONS[k]}${k === "inicio" ? "" : `<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="${k}"${state.sections && state.sections[k] === false ? "" : " checked"}></label>`}</div>` + uf("Nombre en el menú y título", `nav.${k}`) + `</div>`;
       }
@@ -262,7 +267,10 @@
       h += `<div class="grid2">${uf("Botón principal (WhatsApp)", "wa")}${uf("Botón secundario", "seeWork")}</div>`;
       h += `<p class="group-title">Frase animada</p><p class="hint">Aparece bajo el titular: «inicio» + una palabra que se escribe y borra.</p>` + uf("Inicio de la frase", "rotorPre")
         + `<div class="field"><label>Palabras (una por línea)${tag()}</label><textarea data-list="${uiPath("rotor")}">${esc((get(uiPath("rotor")) || []).join("\n"))}</textarea></div>`;
-      h += `<p class="group-title">Servicios</p>` + uf("Título de la sección", "servicesTitle") + listEditor("services", "", "Servicio");
+      h += `<p class="group-title">Servicios</p>` + uf("Título de la sección", "servicesTitle") + `<p class="hint">Cada servicio puede mostrar qué incluye, precio, tiempo y un botón de WhatsApp con el mensaje ya escrito. Lo que dejes vacío no se muestra. Estos datos se escriben por idioma.</p>` + listEditor("services", "", "Servicio", true);
+      h += `<p class="group-title">Cifras para clientes</p><p class="hint">Números que generan confianza (ej. «12» proyectos entregados). Si no agregas ninguna, Proyectos muestra sus cifras automáticas. No inventes datos: agrega solo cifras reales.</p>`
+        + (state.stats || []).map((x, i, a) => `<div class="card"><div class="card-top">Cifra ${i + 1}${tools("stats", i, a.length)}</div>` + pf("Valor", `stats.${i}.value`, "text", "12") + tf("Texto", `stats.${i}.label`, false, "proyectos entregados") + `</div>`).join("")
+        + `<button class="btn small" type="button" data-add="stats">Agregar cifra</button>`;
       h += `<p class="group-title">Cómo trabajo</p>` + uf("Título de la sección", "processTitle") + listEditor("process", "", "Paso");
       h += `<p class="group-title">Bloque de cierre «Hablemos»</p><p class="hint">Aparece al final de Inicio, Proyectos, Habilidades, Experiencia y Sobre mí. Se activa o desactiva en la pestaña Secciones.</p>`
         + uf("Título", "ctaTitle") + uf("Texto", "ctaLead", true) + uf("Texto del botón", "ctaBtn");
@@ -272,7 +280,10 @@
       (state.projects || []).forEach((p, i, a) => {
         h += `<div class="card"><div class="card-top">Proyecto ${i + 1}${tools("projects", i, a.length)}</div>`
           + tf("Nombre", `projects.${i}.title`) + tf("Descripción", `projects.${i}.desc`, true)
-          + pf("Tecnologías (separadas por coma)", `projects.${i}.stack`)
+          + `<p class="lbl">Ficha del caso (opcional)</p><p class="hint">Con un resumen, la ficha muestra resumen y resultado; la descripción larga queda en «Ver detalles técnicos».</p>`
+          + tf("Resumen (máx. 30 palabras)", `projects.${i}.summary`, true) + `<p class="hint" data-wc="projects.${i}.summary"></p>`
+          + tf("Resultado (sin inventar cifras)", `projects.${i}.result`, true, "Qué cambió para el cliente")
+          + `<div class="grid2">` + pf("Cliente", `projects.${i}.client`) + pf("Año", `projects.${i}.year`, "text", "2026") + `</div>` + tf("Rubro", `projects.${i}.industry`, false, "Salones de belleza")
           + pf("Enlace a la demo", `projects.${i}.demo`, "url", "https://") + pf("Enlace al código", `projects.${i}.repo`, "url", "https://")
           + tf("Botón extra: texto (opcional)", `projects.${i}.cta.label`, false, "Pedir demo por WhatsApp") + pf("Botón extra: enlace", `projects.${i}.cta.url`, "url", "https://wa.me/505…")
           + `<p class="lbl">Ícono (opcional)</p><p class="hint">Aparece junto al nombre. Se recorta cuadrado.</p>` + upload("Subir ícono", `projects.${i}.icon`, "image/*")
@@ -281,10 +292,20 @@
           + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + tf("Descripción de la 1.ª captura del celular (accesibilidad)", `projects.${i}.phoneAlt`) + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*") + tf("Descripción de la 2.ª captura del celular (accesibilidad)", `projects.${i}.phone2Alt`)
           + `<p class="lbl">Más pantallas (opcional)</p><p class="hint">Miniaturas debajo de la captura principal; al tocarlas se ven en grande.</p>`
           + (Array.isArray(p.gallery) ? p.gallery : []).map((g, k, ga) => `<div class="card"><div class="card-top">Pantalla ${k + 1}${tools(`projects.${i}.gallery`, k, ga.length)}</div>`
-            + upload("Subir pantalla", `projects.${i}.gallery.${k}.image`, "image/*") + tf("Título corto", `projects.${i}.gallery.${k}.cap`) + `</div>`).join("")
+            + upload("Subir pantalla", `projects.${i}.gallery.${k}.image`, "image/*") + tf("Título corto", `projects.${i}.gallery.${k}.cap`) + tf("Descripción (accesibilidad)", `projects.${i}.gallery.${k}.alt`) + `</div>`).join("")
           + `<button class="btn small" type="button" data-add="projects.${i}.gallery">Agregar pantalla</button></div>`;
       });
       h += `<button class="btn small" type="button" data-add="projects">Agregar proyecto</button>`;
+    }
+    if (tab === "testimonios") {
+      h += `<p class="hint">Solo con testimonios reales y con permiso de la persona. La sección se activa en la pestaña Secciones; mientras esté oculta o vacía, no aparece en el sitio.</p>`;
+      (state.testimonials || []).forEach((x, i, a) => {
+        h += `<div class="card"><div class="card-top">Testimonio ${i + 1}${tools("testimonials", i, a.length)}</div>`
+          + pf("Nombre", `testimonials.${i}.name`) + tf("Cargo o negocio", `testimonials.${i}.role`) + tf("Testimonio", `testimonials.${i}.quote`, true)
+          + `<div class="field"><label>Proyecto relacionado (opcional)</label><select data-path="testimonials.${i}.project"><option value="">Ninguno</option>${(state.projects || []).map(p => `<option value="${esc((p.title || {}).es || "")}"${x.project === (p.title || {}).es ? " selected" : ""}>${esc((p.title || {}).es || "")}</option>`).join("")}</select></div>`
+          + `<p class="lbl">Foto (opcional)</p>` + upload("Subir foto", `testimonials.${i}.photo`, "image/*") + `</div>`;
+      });
+      h += `<button class="btn small" type="button" data-add="testimonials">Agregar testimonio</button>`;
     }
     if (tab === "habilidades") {
       const lv = (get(`ui.${lang}.levels`) || ["Básico", "Intermedio", "Avanzado", "Experto"]);
@@ -319,6 +340,11 @@
     }
     if (tab === "contacto") {
       h += pf("Correo", "contact.email", "email", "tu@correo.com") + tf("Texto de invitación", "contact.text", true);
+      const CF = DEF.contactForm || {}, cfOn = !(state.contact.form && state.contact.form.enabled === false);
+      const cff = (label, k, multi) => tf(label, `contact.form.${k}`, multi, (CF[k] || {})[lang] || "");
+      h += `<p class="group-title">Formulario de cotización</p><p class="hint">Tres campos que abren WhatsApp con el mensaje armado. Sin servidor. En la plantilla usa {negocio}, {necesidad} y {nombre}.</p>`
+        + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Mostrar el formulario en Contacto <input type="checkbox" data-form-enabled${cfOn ? " checked" : ""}></label>`
+        + cff("Título", "title") + cff("Texto de apoyo", "intro", true) + `<div class="grid2">` + cff("Etiqueta: negocio", "business") + cff("Etiqueta: necesidad", "need") + cff("Etiqueta: nombre", "name") + cff("Texto del botón", "button") + `</div>` + cff("Plantilla del mensaje", "template", true);
       h += `<p class="group-title">Currículum (PDF)</p>${state.contact.cv ? `<p class="hint">${esc(state.contact.cvName || "CV.pdf")}</p>` : ""}` + upload("Subir PDF", "contact.cv", "application/pdf");
       h += `<p class="group-title">Redes</p><p class="hint">Para WhatsApp usa https://wa.me/ seguido de tu número con código de país.</p>`;
       (state.socials || []).forEach((s, i, a) => {
@@ -350,11 +376,18 @@
       h += `<p class="group-title">Habilidades</p><div class="grid2">${[0, 1, 2, 3].map(i => uf(`Nivel ${i + 1}`, `levels.${i}`)).join("")}${uf("Año (singular)", "yearOne")}${uf("Años (plural)", "yearMany")}</div>${uf("Indicación al pie de habilidades personales", "tapHint")}`;
     }
     panel.innerHTML = h;
+    panel.querySelectorAll("[data-wc]").forEach(x => wordCount(x.dataset.wc));
   }
 
+  // Contador de palabras del resumen del caso (máximo 30).
+  function wordCount(path) {
+    const out = app.querySelector(`[data-wc="${path}"]`); if (!out) return;
+    const n = (((get(path) || {})[lang]) || "").trim().split(/\s+/).filter(Boolean).length;
+    out.textContent = n + " de 30 palabras" + (n > 30 ? ": acórtalo para que se lea de un vistazo." : "");
+  }
   function onInput(e) {
     const el = e.target;
-    if (el.dataset.i18n) { ensure(el.dataset.i18n)[lang] = el.value; changed(); return; }
+    if (el.dataset.i18n) { ensure(el.dataset.i18n)[lang] = el.value; wordCount(el.dataset.i18n); changed(); return; }
     if (el.dataset.list) { set(el.dataset.list, el.value.split("\n").map(x => x.trim()).filter(Boolean)); changed(); return; }
     if (el.dataset.path) {
       let v = el.value;
@@ -365,18 +398,21 @@
   }
   function onChange(e) {
     const el = e.target;
+    if ("formEnabled" in el.dataset) { set("contact.form.enabled", el.checked); changed(); return; }
     if (el.dataset.section) { state.sections = state.sections || {}; state.sections[el.dataset.section] = el.checked; changed(); return; }
     if (el.dataset.file && el.files && el.files[0]) handleFile(el.dataset.file, el.files[0]);
   }
   const blank = {
+    stats: () => ({ value: "", label: L() }),
+    testimonials: () => ({ name: "", role: L(), quote: L(), photo: "", project: "" }),
     projects: () => ({ title: L("Nuevo proyecto"), desc: L(), stack: "", image: "", phone: "", phone2: "", demo: "", repo: "" }),
     experience: () => ({ period: L(), role: L("Nuevo rol"), place: L(), desc: L() }),
     "skills.tech.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
     "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
     "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L() }),
     socials: () => ({ type: "linkedin", url: "" }),
-    gallery: () => ({ image: "", cap: L() }),
-    services: () => ({ t: "Nuevo servicio", d: "" }),
+    gallery: () => ({ image: "", cap: L(), alt: L() }),
+    services: () => ({ t: "Nuevo servicio", d: "", includes: [], price: "", time: "", wa: "" }),
     process: () => ({ t: "Nuevo paso", d: "" })
   };
   function onClick(e) {
@@ -399,7 +435,7 @@
     try {
       if (isPdf && file.size > 20 * 1024 * 1024) throw new Error("El PDF pesa más de 20 MB.");
       setStatus(isPdf ? "Preparando PDF…" : "Preparando imagen…");
-      const icon = path === "photos.favicon" || /^projects\.\d+\.icon$/.test(path);
+      const icon = path === "photos.favicon" || /^projects\.\d+\.icon$/.test(path) || /^testimonials\.\d+\.photo$/.test(path);
       const blob = isPdf ? file : icon ? await squareIcon(file, 256) : await resize(file, 1600);
       const repoPath = isPdf ? `archivos/${slug(file.name)}-${Date.now()}.pdf` : `img/subidas/${slug(file.name)}-${Date.now()}.${icon ? "png" : "jpg"}`;
       pending[repoPath] = { blob, dataUrl: await blobToDataUrl(blob) };
