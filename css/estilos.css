@@ -423,3 +423,50 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
   .sticky-cta .btn { width: 100%; }
   .menu-open .sticky-cta { display: none; }
 }
+
+/* ---------- fase 2: servicios con acción, casos, testimonios, cifras, cotización ---------- */
+.services li { display: flex; flex-direction: column; align-items: flex-start; }
+.svc-label { font: 600 .95rem/1 var(--font-body); color: var(--ink) !important; margin-top: 18px; }
+.svc-includes { display: grid; gap: 8px; margin-top: 10px; }
+.svc-includes li { display: flex; gap: 10px; align-items: flex-start; border: 0; padding: 0; color: var(--muted); font-size: .98rem; }
+.svc-includes svg { color: var(--pine); margin-top: .2em; }
+.svc-meta { margin-top: 18px; display: grid; gap: 2px; }
+.svc-price { font: 700 1.35rem/1.2 var(--font-head); color: var(--ink); }
+.svc-meta span { font-size: .95rem; }
+.services .svc-btn { margin-top: auto; }
+.services li > :has(+ .svc-btn) { margin-bottom: 20px; }
+
+.stats-home { margin-top: 0; padding-top: clamp(40px, 6vw, 72px); margin-bottom: 0; }
+
+.case-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; color: var(--muted); font-size: .95rem; }
+.case-meta strong { color: var(--ink); font-weight: 600; }
+.case-result { margin-top: 18px; padding-left: 14px; border-left: 3px solid var(--pine); max-width: 52ch; display: grid; gap: 2px; }
+.case-result strong { font: 600 .95rem/1.2 var(--font-body); }
+.case-result span { color: var(--muted); }
+.case-details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 6px; }
+.case-details summary { display: list-item; cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
+.case-details[open] summary { color: var(--pine); }
+
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 36px; }
+.testimonials figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 22px; padding-left: clamp(18px, 2vw, 26px); border-left: 3px solid var(--pine); }
+.testimonials blockquote { margin: 0; font: 500 clamp(1.1rem, 1.6vw, 1.3rem)/1.5 var(--font-head); letter-spacing: -.01em; }
+.testimonials figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+.testimonials figcaption span { display: grid; gap: 2px; }
+.testimonials figcaption small { color: var(--muted); font-size: .92rem; }
+.testimonials figcaption a { color: var(--pine); font-size: .92rem; }
+.tm-photo { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; background: var(--tint); flex: none; }
+.tm-initials { display: grid; place-items: center; font: 600 .95rem/1 var(--font-head); color: var(--pine); }
+
+.quote-form { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 16px; max-width: 560px; }
+.quote-form h2 { font-size: 1.4rem; }
+.qf-intro { color: var(--muted); margin-top: -8px; }
+.qf-field { display: grid; gap: 6px; }
+.qf-field label { font-weight: 600; font-size: .95rem; }
+.qf-field input, .qf-field textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; }
+.qf-field textarea { resize: vertical; }
+.qf-field input:hover, .qf-field textarea:hover { border-color: var(--muted); }
+.qf-field input:focus-visible, .qf-field textarea:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; border-color: var(--pine); }
+.qf-field [aria-invalid="true"] { border-color: var(--ink); }
+.qf-err { color: var(--ink); font-weight: 600; font-size: .95rem; }
+.quote-form .btn { justify-self: start; }
+@media (max-width: 520px) { .quote-form .btn { width: 100%; justify-content: center; } }
