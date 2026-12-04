@@ -76,7 +76,8 @@ textarea{min-height:96px; resize:vertical}
 .row.skill{grid-template-columns:1fr 128px 70px 36px}
 .row.soft, .row.social{grid-template-columns:1fr 36px}
 .row.social{grid-template-columns:130px 1fr 36px}
-.note{margin-bottom:12px}
+.note{margin-bottom:12px; display:flex; gap:12px; align-items:center}
+.note input[type=text]{flex:1; min-width:0}
 .note input{padding:8px 12px; font-size:14px}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .toggle{display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line)}
