@@ -1,7 +1,7 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
   "v": "mx8l0zt2",
-  "name": "Desarrollo web y sistemas a medida para negocios | SlevenLio27",
+  "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
     "en": "Full-stack developer"

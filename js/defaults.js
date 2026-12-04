@@ -90,6 +90,9 @@ window.SITE_DEFAULTS = {
     business: { es: "Tu negocio", en: "Your business" },
     need: { es: "Qué necesitas", en: "What you need" },
     name: { es: "Tu nombre o WhatsApp", en: "Your name or WhatsApp" },
+    phBusiness: { es: "Ej.: Pulpería La Esperanza", en: "E.g. La Esperanza corner shop" },
+    phNeed: { es: "Ej.: una página con catálogo y pedidos por WhatsApp", en: "E.g. a catalog site with orders on WhatsApp" },
+    phName: { es: "Ej.: María López · 8888 0000", en: "E.g. Maria Lopez · 8888 0000" },
     button: { es: "Enviar por WhatsApp", en: "Send on WhatsApp" },
     template: { es: "Hola, soy {nombre}. Mi negocio: {negocio}. Necesito: {necesidad}", en: "Hi, I'm {nombre}. My business: {negocio}. I need: {necesidad}" }
   },
@@ -99,7 +102,14 @@ window.SITE_DEFAULTS = {
     { id: "panel", label: "Panel / reportes" }, { id: "nube", label: "Nube" }, { id: "auto", label: "Automatización" }, { id: "chat", label: "Atención / chat" }
   ],
   fx: { particles: true, typer: true },
-  skills: { display: "tags" },
+  /* Texto corto bajo el título de cada grupo en Habilidades («lo que construyo con esto»). Se cambia en admin > Habilidades. */
+  skills: {
+    display: "tags",
+    lead: {
+      tech: { es: "Con esto construyo sitios web, sistemas con panel de administración y apps Android conectadas a una base de datos.", en: "I use these to build websites, admin-panel systems and Android apps connected to a database." },
+      tools: { es: "Con esto organizo el código, trabajo con datos y publico cada proyecto en línea.", en: "I use these to organize code, work with data and put each project online." }
+    }
+  },
   /* Títulos (hasta 60 caracteres) y descripciones (hasta 155) que ven los buscadores y las vistas previas al compartir. */
   seo: {
     inicio: {
