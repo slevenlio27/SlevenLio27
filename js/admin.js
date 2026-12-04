@@ -103,7 +103,7 @@
   /* ---------- editor ---------- */
   const SECTIONS = { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" };
   const SOCIAL_TYPES = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Sitio web", email: "Correo" };
-  const TABS = [["general", "General"], ["secciones", "Secciones"], ["proyectos", "Proyectos"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
+  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
   let tab = "general", lang = "es", frame = null, frameReady = false, device = "desktop";
   const dirty = () => JSON.stringify(state) !== JSON.stringify(saved);
 
@@ -205,7 +205,27 @@
   };
   const pf = (label, path, type, ph) => `<div class="field"><label>${label}</label><input type="${type || "text"}" data-path="${path}" value="${esc(get(path) == null ? "" : get(path))}"${ph ? ` placeholder="${esc(ph)}"` : ""}></div>`;
   const uiPath = k => `ui.${lang}.${k}`;
-  const uf = (label, k) => `<div class="field"><label>${label}${tag()}</label><input type="text" data-path="${uiPath(k)}" value="${esc(get(uiPath(k)) || "")}"></div>`;
+  const DEF = window.SITE_DEFAULTS || { ui: { es: {}, en: {} }, theme: { dark: {}, light: {} } };
+  const defOf = (l, k) => k.split(".").reduce((o, x) => o == null ? o : o[x], DEF.ui[l]);
+  // Campo de texto de la interfaz: si está vacío muestra el texto por defecto como sugerencia.
+  const uf = (label, k, multi) => {
+    const v = esc(get(uiPath(k)) || ""), ph = esc(defOf(lang, k) || "");
+    return `<div class="field"><label>${label}${tag()}</label>${multi ? `<textarea data-path="${uiPath(k)}" placeholder="${ph}">${v}</textarea>` : `<input type="text" data-path="${uiPath(k)}" value="${v}" placeholder="${ph}">`}</div>`;
+  };
+  // Las listas (servicios, pasos, palabras animadas) se copian del texto por defecto la primera vez que se editan.
+  const seedLists = () => {
+    for (const root of [state, saved]) for (const l of ["es", "en"]) {
+      root.ui = root.ui || {}; root.ui[l] = root.ui[l] || {};
+      for (const k of ["services", "process", "rotor"]) if (!Array.isArray(root.ui[l][k]) || !root.ui[l][k].length) root.ui[l][k] = clone(DEF.ui[l][k] || []);
+    }
+  };
+  const listEditor = (key, title, noun) => {
+    const items = get(uiPath(key)) || [];
+    return (title ? `<p class="group-title">${title}</p>` : "") + items.map((it, i, a) => `<div class="card"><div class="card-top">${noun} ${i + 1}${tools(`ui.*.${key}`, i, a.length)}</div>`
+      + `<div class="field"><label>Título${tag()}</label><input type="text" data-path="${uiPath(key)}.${i}.t" value="${esc(it.t || "")}"></div>`
+      + `<div class="field"><label>Descripción${tag()}</label><textarea data-path="${uiPath(key)}.${i}.d">${esc(it.d || "")}</textarea></div></div>`).join("")
+      + `<button class="btn small" type="button" data-add="ui.*.${key}">Agregar ${noun.toLowerCase()}</button>`;
+  };
   const preview = p => pending[p] ? pending[p].dataUrl : (recent[p] || p);
   const upload = (label, path, accept) => {
     const cur = get(path), isPdf = /pdf/.test(accept);
@@ -222,16 +242,31 @@
     const panel = app.querySelector(".panel");
     let h = lang === "en" ? `<p class="hint">Editas la versión en inglés. Si un campo queda vacío, el sitio muestra el texto en español.</p>` : "";
     if (tab === "general") {
-      h += `<p class="group-title">Inicio</p>` + pf("Nombre", "name") + tf("Título del panel oscuro", "brand") + tf("Profesión", "role");
+      h += `<p class="group-title">Inicio</p>` + pf("Nombre", "name") + tf("Profesión", "role");
       h += `<p class="group-title">Sobre mí</p>` + tf("Saludo", "hello", true) + tf("Descripción", "about", true);
       h += `<p class="group-title">Pie de página</p>` + tf("Texto", "footer");
       h += `<p class="group-title">Buscadores y redes</p>` + tf("Descripción de la página", "share", true);
     }
     if (tab === "secciones") {
       h += `<p class="hint">Oculta las secciones que no quieras mostrar y cambia su nombre en el menú y en el título.</p>`;
+      h += `<div class="card"><div class="card-top">Bloque de cierre «Hablemos»<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="ctaBand"${state.sections && state.sections.ctaBand === false ? "" : " checked"}></label></div><p class="hint">Invitación a contactarte al final de cada página (menos Contacto). Su texto se edita en la pestaña Inicio.</p></div>`;
+      h += `<div class="card"><div class="card-top">Barra fija de WhatsApp en el celular<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="stickyCta"${state.sections && state.sections.stickyCta === false ? "" : " checked"}></label></div><p class="hint">Botón pegado al borde inferior en pantallas pequeñas. Su texto se edita en la pestaña Inicio.</p></div>`;
       for (const k of Object.keys(SECTIONS)) {
         h += `<div class="card"><div class="card-top">${SECTIONS[k]}${k === "inicio" ? "" : `<label class="toggle" style="border:0;padding:0;gap:8px">Visible <input type="checkbox" data-section="${k}"${state.sections && state.sections[k] === false ? "" : " checked"}></label>`}</div>` + uf("Nombre en el menú y título", `nav.${k}`) + `</div>`;
       }
+    }
+    if (tab === "inicio") {
+      seedLists();
+      h += `<p class="hint">Los textos de la portada. Si borras un texto, el sitio vuelve a usar el original (aparece en gris como sugerencia). Servicios y pasos se agregan, quitan y reordenan en español e inglés a la vez.</p>`;
+      h += `<p class="group-title">Titular</p>` + uf("Titular principal", "heroTitle", true) + uf("Texto de apoyo", "heroLead", true) + uf("Línea de confianza (bajo los botones)", "heroTrust");
+      h += `<div class="grid2">${uf("Botón principal (WhatsApp)", "wa")}${uf("Botón secundario", "seeWork")}</div>`;
+      h += `<p class="group-title">Frase animada</p><p class="hint">Aparece bajo el titular: «inicio» + una palabra que se escribe y borra.</p>` + uf("Inicio de la frase", "rotorPre")
+        + `<div class="field"><label>Palabras (una por línea)${tag()}</label><textarea data-list="${uiPath("rotor")}">${esc((get(uiPath("rotor")) || []).join("\n"))}</textarea></div>`;
+      h += `<p class="group-title">Servicios</p>` + uf("Título de la sección", "servicesTitle") + listEditor("services", "", "Servicio");
+      h += `<p class="group-title">Cómo trabajo</p>` + uf("Título de la sección", "processTitle") + listEditor("process", "", "Paso");
+      h += `<p class="group-title">Bloque de cierre «Hablemos»</p><p class="hint">Aparece al final de Inicio, Proyectos, Habilidades, Experiencia y Sobre mí. Se activa o desactiva en la pestaña Secciones.</p>`
+        + uf("Título", "ctaTitle") + uf("Texto", "ctaLead", true) + uf("Texto del botón", "ctaBtn");
+      h += `<p class="group-title">Barra fija en el celular</p><p class="hint">Botón de WhatsApp pegado abajo en pantallas pequeñas. Se activa en la pestaña Secciones.</p>` + uf("Texto del botón", "stickyCta");
     }
     if (tab === "proyectos") {
       (state.projects || []).forEach((p, i, a) => {
@@ -241,9 +276,9 @@
           + pf("Enlace a la demo", `projects.${i}.demo`, "url", "https://") + pf("Enlace al código", `projects.${i}.repo`, "url", "https://")
           + tf("Botón extra: texto (opcional)", `projects.${i}.cta.label`, false, "Pedir demo por WhatsApp") + pf("Botón extra: enlace", `projects.${i}.cta.url`, "url", "https://wa.me/505…")
           + `<p class="lbl">Ícono (opcional)</p><p class="hint">Aparece junto al nombre. Se recorta cuadrado.</p>` + upload("Subir ícono", `projects.${i}.icon`, "image/*")
-          + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*")
+          + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*") + tf("Descripción de la captura (accesibilidad, opcional)", `projects.${i}.imageAlt`, false, "Captura de pantalla de…")
           + `<p class="lbl">Capturas del celular (opcional)</p><p class="hint">Si el proyecto también tiene versión móvil, aparecen en teléfonos junto a la captura principal.</p>`
-          + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*")
+          + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + tf("Descripción de la 1.ª captura del celular (accesibilidad)", `projects.${i}.phoneAlt`) + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*") + tf("Descripción de la 2.ª captura del celular (accesibilidad)", `projects.${i}.phone2Alt`)
           + `<p class="lbl">Más pantallas (opcional)</p><p class="hint">Miniaturas debajo de la captura principal; al tocarlas se ven en grande.</p>`
           + (Array.isArray(p.gallery) ? p.gallery : []).map((g, k, ga) => `<div class="card"><div class="card-top">Pantalla ${k + 1}${tools(`projects.${i}.gallery`, k, ga.length)}</div>`
             + upload("Subir pantalla", `projects.${i}.gallery.${k}.image`, "image/*") + tf("Título corto", `projects.${i}.gallery.${k}.cap`) + `</div>`).join("")
@@ -300,12 +335,13 @@
       h += `<p class="hint">Las capturas de proyectos se cambian en la pestaña Proyectos.</p>`;
     }
     if (tab === "colores") {
-      const keys = [["bg", "Fondo"], ["panel", "Principal"], ["ink", "Texto"], ["soft", "Suave"], ["on", "Sobre principal"]];
-      h += `<p class="hint">Cada sección tiene su propia paleta. En modo oscuro el sitio la adapta solo.</p>`;
-      for (const sec of Object.keys(SECTIONS)) {
-        h += `<div class="palette"><div class="palette-head">${SECTIONS[sec]}</div><div class="swatches">`
-          + keys.map(([k, l]) => `<label class="swatch"><input type="color" data-path="palettes.${sec}.${k}" value="${esc(get(`palettes.${sec}.${k}`) || "#000000")}">${l}</label>`).join("") + `</div></div>`;
+      const keys = [["accent", "Acento"], ["accent2", "Acento 2"], ["bg", "Fondo"]];
+      h += `<p class="hint">Colores del sitio. Acento y Acento 2 forman el degradado de los botones; el color del texto del botón se elige solo para que se lea bien. Si no cambias nada, se usan los colores originales.</p>`;
+      for (const [mode, label, base] of [["dark", "Tema oscuro (principal)", "theme"], ["light", "Tema claro", "theme.light"]]) {
+        h += `<div class="palette"><div class="palette-head">${label}</div><div class="swatches" style="grid-template-columns:repeat(3,1fr)">`
+          + keys.map(([k, l]) => `<label class="swatch"><input type="color" data-path="${base}.${k}" value="${esc(get(`${base}.${k}`) || DEF.theme[mode][k])}">${l}</label>`).join("") + `</div></div>`;
       }
+      h += `<button class="btn small" type="button" data-reset-theme>Restablecer colores originales</button>`;
     }
     if (tab === "botones") {
       h += `<p class="hint">Textos fijos de la interfaz, por idioma.</p>`;
@@ -319,6 +355,7 @@
   function onInput(e) {
     const el = e.target;
     if (el.dataset.i18n) { ensure(el.dataset.i18n)[lang] = el.value; changed(); return; }
+    if (el.dataset.list) { set(el.dataset.list, el.value.split("\n").map(x => x.trim()).filter(Boolean)); changed(); return; }
     if (el.dataset.path) {
       let v = el.value;
       if ("num" in el.dataset) v = parseInt(v, 10) || 1;
@@ -338,10 +375,18 @@
     "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
     "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L() }),
     socials: () => ({ type: "linkedin", url: "" }),
-    gallery: () => ({ image: "", cap: L() })
+    gallery: () => ({ image: "", cap: L() }),
+    services: () => ({ t: "Nuevo servicio", d: "" }),
+    process: () => ({ t: "Nuevo paso", d: "" })
   };
   function onClick(e) {
     const b = e.target.closest("button"); if (!b) return;
+    if ("resetTheme" in b.dataset) { if (!confirm("¿Volver a los colores originales?")) return; delete state.theme; changed(); paint(); return; }
+    // Listas por idioma (ui.*.services): se aplican a español e inglés a la vez para que no se desalineen.
+    const both = k => k.includes(".*.") ? ["es", "en"].map(l => get(k.replace(".*.", "." + l + "."))) : [get(k)];
+    if (b.dataset.add && b.dataset.add.includes(".*.")) { both(b.dataset.add).forEach(a => a.push(blank[b.dataset.add.split(".").pop()]())); changed(); paint(); return; }
+    if (b.dataset.del && b.dataset.del.includes(".*.")) { const [list, i] = b.dataset.del.split("|"); if (!confirm("¿Eliminar este elemento (en español e inglés)?")) return; both(list).forEach(a => a.splice(+i, 1)); changed(); paint(); return; }
+    if (b.dataset.move && b.dataset.move.includes(".*.")) { const [list, i, d] = b.dataset.move.split("|"), x = +i, y = x + +d; both(list).forEach(a => { if (a[y]) [a[x], a[y]] = [a[y], a[x]]; }); changed(); paint(); return; }
     if (b.dataset.add) { let a = get(b.dataset.add); if (!Array.isArray(a)) { a = []; set(b.dataset.add, a); } a.push((blank[b.dataset.add] || blank[b.dataset.add.split(".").pop()])()); changed(); paint(); }
     if (b.dataset.del) { const [list, i] = b.dataset.del.split("|"); if (!confirm("¿Eliminar este elemento?")) return; get(list).splice(+i, 1); changed(); paint(); }
     if (b.dataset.move) { const [list, i, d] = b.dataset.move.split("|"); const a = get(list), x = +i, y = x + +d; [a[x], a[y]] = [a[y], a[x]]; changed(); paint(); }

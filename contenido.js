@@ -2,10 +2,6 @@
 window.SITE = {
   "v": 3,
   "name": "Emilio Monzón",
-  "brand": {
-    "es": "Portafolio Personal ",
-    "en": "Portfolio"
-  },
   "role": {
     "es": "Desarrollador Full Stack",
     "en": "Full-stack developer"
@@ -102,7 +98,15 @@ window.SITE = {
         "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGE%2C%20el%20sistema%20para%20salones%20de%20belleza."
       },
       "demo": "",
-      "repo": ""
+      "repo": "",
+      "phoneAlt": {
+        "es": "App móvil de SGE para clientas: inicio con la próxima cita aprobada y los servicios de cabello para agendar",
+        "en": "SGE mobile app for clients: home screen with the next approved booking and hair services to book"
+      },
+      "phone2Alt": {
+        "es": "App móvil de SGE para el administrador: lista de solicitudes de citas con botones para aprobar o rechazar",
+        "en": "SGE mobile app for the owner: list of booking requests with buttons to approve or reject"
+      }
     },
     {
       "title": {
@@ -158,7 +162,11 @@ window.SITE = {
       "stack": "FastAPI, React, Vite, Supabase, Gemini",
       "image": "img/subidas/claustro-movil.jpg",
       "demo": "https://mi-agente-didactico-production.up.railway.app",
-      "repo": ""
+      "repo": "",
+      "imageAlt": {
+        "es": "Claustro en el celular: asistente de IA para docentes que revisa, planifica y organiza el material de clase",
+        "en": "Claustro on a phone: an AI assistant for teachers that reviews, plans and organizes class material"
+      }
     },
     {
       "title": {
@@ -260,6 +268,14 @@ window.SITE = {
       "download": {
         "repo": "slevenlio27/copy-count",
         "version": "0.2.0"
+      },
+      "phoneAlt": {
+        "es": "Copy Count en el celular: resumen del día con la tabla de copias por impresora y el botón para exportar a Excel",
+        "en": "Copy Count on a phone: daily summary with the copies-per-printer table and the Excel export button"
+      },
+      "phone2Alt": {
+        "es": "Copy Count en el celular: estadísticas con el total de copias, gráfico de copias por día y comparación entre impresoras",
+        "en": "Copy Count on a phone: statistics with total copies, a copies-per-day chart and a printer comparison"
       }
     }
   ],
@@ -516,18 +532,8 @@ window.SITE = {
         },
         {
           "n": {
-            "es": "Trabajo en Equipo",
-            "en": "New"
-          },
-          "note": {
-            "es": "",
-            "en": ""
-          }
-        },
-        {
-          "n": {
             "es": "Responsabilidad",
-            "en": "New"
+            "en": "Responsibility"
           },
           "note": {
             "es": "",
@@ -624,7 +630,7 @@ window.SITE = {
         "en": ""
       },
       "desc": {
-        "es": "Desarrollando sitios webs y apps móviles para nuevos clientes  ",
+        "es": "Desarrollando sitios web y apps móviles para nuevos clientes  ",
         "en": ""
       }
     }
@@ -634,7 +640,9 @@ window.SITE = {
     "proyectos": true,
     "habilidades": true,
     "experiencia": true,
-    "contacto": true
+    "contacto": true,
+    "ctaBand": true,
+    "stickyCta": true
   },
   "ui": {
     "es": {
@@ -686,50 +694,6 @@ window.SITE = {
       "copied": "Copied",
       "cv": "Download CV",
       "tapHint": "Hover or tap a skill to see more."
-    }
-  },
-  "palettes": {
-    "inicio": {
-      "bg": "#ffffff",
-      "panel": "#333333",
-      "ink": "#333333",
-      "soft": "#ddc5c5",
-      "on": "#ffffff"
-    },
-    "sobre": {
-      "bg": "#f2f5f0",
-      "panel": "#2f5d45",
-      "ink": "#22382b",
-      "soft": "#c9d9cd",
-      "on": "#ffffff"
-    },
-    "proyectos": {
-      "bg": "#fbf7ec",
-      "panel": "#8f6410",
-      "ink": "#3d2c0b",
-      "soft": "#ecdcb5",
-      "on": "#ffffff"
-    },
-    "habilidades": {
-      "bg": "#f1f4f9",
-      "panel": "#2b4c7e",
-      "ink": "#1e2f4a",
-      "soft": "#c8d3e4",
-      "on": "#ffffff"
-    },
-    "experiencia": {
-      "bg": "#f8f2f3",
-      "panel": "#7a3346",
-      "ink": "#43202b",
-      "soft": "#e4cdd3",
-      "on": "#ffffff"
-    },
-    "contacto": {
-      "bg": "#1e2630",
-      "panel": "#f0b941",
-      "ink": "#eef1f4",
-      "soft": "#33404d",
-      "on": "#1e2630"
     }
   }
 };

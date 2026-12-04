@@ -3,7 +3,7 @@ name: Prerender
 on:
   push:
     branches: [main]
-    paths: ["contenido.js", "js/app.js", "css/estilos.css", "tools/prerender.mjs"]
+    paths: ["contenido.js", "js/app.js", "js/defaults.js", "css/estilos.css", "tools/prerender.mjs"]
   workflow_dispatch:
 permissions:
   contents: write
