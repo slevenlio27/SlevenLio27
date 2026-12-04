@@ -1,0 +1,84 @@
+/* Valores por defecto de textos y colores. contenido.js (editado desde admin.html) los reemplaza campo por campo.
+   Lo usan js/app.js (el sitio) y js/admin.js (para mostrar el valor actual en cada campo). */
+window.SITE_DEFAULTS = {
+  ui: {
+    es: {
+      nav: { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" },
+      levels: ["Básico", "Intermedio", "Avanzado", "Experto"], yearOne: "año", yearMany: "años",
+      demo: "Visitar sitio", repo: "Ver código", mail: "Escribir correo", copy: "Copiar correo", copied: "Correo copiado", cv: "Descargar CV",
+      tapHint: "",
+      heroTitle: "Sitios web, sistemas y apps Android para tu negocio en Nicaragua.",
+      heroLead: "Te acompaño desde la primera conversación hasta que tu proyecto está en línea, con alcance y costo acordados antes de empezar.",
+      heroTrust: "Cotización sin costo · Respuesta en menos de 24 h",
+      wa: "Pide tu cotización por WhatsApp", seeWork: "Ver casos reales", live: "En línea",
+      rotorPre: "Desarrollo de", rotor: ["sistemas a medida", "sitios web", "apps Android", "automatizaciones"],
+      statProjects: "proyectos", statReady: "en línea o para descargar", statTech: "tecnologías", techTitle: "Con qué los construyo", techOf: "de {n} proyectos", techOne: "de {n} proyecto",
+      dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
+      servicesTitle: "Qué puedo hacer por tu negocio",
+      services: [
+        { t: "Sitio web o tienda en línea", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
+        { t: "Sistema con panel de administración", d: "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador." },
+        { t: "App Android", d: "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema." }
+      ],
+      workTitle: "Proyectos recientes", workLead: "", allWork: "Ver en detalle",
+      processTitle: "Cómo trabajo",
+      process: [
+        { t: "Conversamos", d: "Me cuentas qué necesitas y definimos juntos el alcance y el costo." },
+        { t: "Diseño", d: "Te muestro cómo se verá antes de empezar a programar." },
+        { t: "Construyo", d: "Desarrollo el sitio o el sistema y te enseño los avances." },
+        { t: "Publico", d: "Lo dejo en línea y te explico cómo usarlo y actualizarlo." }
+      ],
+      ctaTitle: "¿Tienes un proyecto en mente?", ctaLead: "Cuéntame qué necesitas y te respondo con una propuesta clara, sin costo.", ctaBtn: "Hablemos de tu proyecto", stickyCta: "Cotiza por WhatsApp",
+      aboutTitle: "Sobre mí", aboutLead: "Desarrollador web y móvil en Estelí, Nicaragua.", traits: "Cualidades", photoCaption: "Hackathon Nicaragua",
+      projectsTitle: "Proyectos", projectsLead: "Trabajos publicados y en uso. Abre cada uno para verlo funcionando.", built: "Tecnologías", overview: "Vista general", screens: "Pantallas de ",
+      carousel: "Proyectos realizados", prevProject: "Proyecto anterior", nextProject: "Proyecto siguiente", of: "de",
+      skillsTitle: "Habilidades", skillsLead: "Las herramientas con las que construyo cada proyecto.",
+      expTitle: "Experiencia", expLead: "Dónde he trabajado y qué he construido.",
+      contactTitle: "Hablemos de tu proyecto", contactAlt: "Otras formas de contacto",
+      brief: "Para empezar, cuéntame:", briefItems: ["A qué se dedica tu negocio.", "Qué quieres lograr con la web, el sistema o la app.", "Si tienes una fecha en mente."],
+      menu: "Menú", close: "Cerrar menú", themeDark: "Activar modo oscuro", themeLight: "Activar modo claro", langSwitch: "View in English", sections: "Secciones",
+      empty: "Pronto agregaré contenido aquí.", noWa: "Escríbeme por correo"
+    },
+    en: {
+      nav: { inicio: "Home", sobre: "About", proyectos: "Projects", habilidades: "Skills", experiencia: "Experience", contacto: "Contact" },
+      levels: ["Beginner", "Intermediate", "Advanced", "Expert"], yearOne: "year", yearMany: "years",
+      demo: "Visit site", repo: "View code", mail: "Send email", copy: "Copy email", copied: "Email copied", cv: "Download CV",
+      tapHint: "",
+      heroTitle: "Websites, systems and Android apps for your business in Nicaragua.",
+      heroLead: "I'm with you from the first conversation until your project is live, with scope and cost agreed before we start.",
+      heroTrust: "Free quote · Reply in under 24 h",
+      wa: "Request your quote on WhatsApp", seeWork: "See real cases", live: "Live",
+      rotorPre: "I build", rotor: ["custom systems", "websites", "Android apps", "automations"],
+      statProjects: "projects", statReady: "live or ready to download", statTech: "technologies", techTitle: "What I build them with", techOf: "of {n} projects", techOne: "of {n} project",
+      dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
+      servicesTitle: "What I can build for your business",
+      services: [
+        { t: "Website or online store", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
+        { t: "System with an admin panel", d: "Appointments, inventory, users or reports in a web system you manage yourself from the browser." },
+        { t: "Android app", d: "A mobile app with sign-in and cloud data, connected to your system." }
+      ],
+      workTitle: "Recent projects", workLead: "", allWork: "See details",
+      processTitle: "How I work",
+      process: [
+        { t: "We talk", d: "You tell me what you need and we agree on scope and cost." },
+        { t: "Design", d: "I show you how it will look before writing code." },
+        { t: "Build", d: "I develop the site or system and share progress with you." },
+        { t: "Launch", d: "I put it online and show you how to use and update it." }
+      ],
+      ctaTitle: "Have a project in mind?", ctaLead: "Tell me what you need and I'll reply with a clear proposal, free of charge.", ctaBtn: "Let's talk about your project", stickyCta: "Get a quote on WhatsApp",
+      aboutTitle: "About me", aboutLead: "Web and mobile developer in Estelí, Nicaragua.", traits: "Strengths", photoCaption: "Hackathon Nicaragua",
+      projectsTitle: "Projects", projectsLead: "Published work in real use. Open each one to see it running.", built: "Built with", overview: "Overview", screens: "Screens of ",
+      carousel: "Finished projects", prevProject: "Previous project", nextProject: "Next project", of: "of",
+      skillsTitle: "Skills", skillsLead: "The tools I use to build each project.",
+      expTitle: "Experience", expLead: "Where I've worked and what I've built.",
+      contactTitle: "Let's talk about your project", contactAlt: "Other ways to reach me",
+      brief: "To get started, tell me:", briefItems: ["What your business does.", "What you want the website, system or app to achieve.", "Whether you have a date in mind."],
+      menu: "Menu", close: "Close menu", themeDark: "Switch to dark mode", themeLight: "Switch to light mode", langSwitch: "Ver en español", sections: "Sections",
+      empty: "Content coming soon.", noWa: "Email me"
+    }
+  },
+  theme: {
+    dark: { accent: "#28C8E8", accent2: "#8060F0", bg: "#070B16" },
+    light: { accent: "#0A7FA0", accent2: "#6A4BE0", bg: "#F5F7FB" }
+  }
+};
