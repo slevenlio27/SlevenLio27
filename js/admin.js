@@ -103,7 +103,7 @@
   /* ---------- editor ---------- */
   const SECTIONS = { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" };
   const SOCIAL_TYPES = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Sitio web", email: "Correo" };
-  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
+  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["buscadores", "Buscadores"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
   let tab = "general", lang = "es", frame = null, frameReady = false, device = "desktop";
   const dirty = () => JSON.stringify(state) !== JSON.stringify(saved);
 
@@ -265,6 +265,9 @@
       h += `<p class="hint">Los textos de la portada. Si borras un texto, el sitio vuelve a usar el original (aparece en gris como sugerencia). Servicios y pasos se agregan, quitan y reordenan en español e inglés a la vez.</p>`;
       h += `<p class="group-title">Titular</p>` + uf("Titular principal", "heroTitle", true) + uf("Texto de apoyo", "heroLead", true) + uf("Línea de confianza (bajo los botones)", "heroTrust");
       h += `<div class="grid2">${uf("Botón principal (WhatsApp)", "wa")}${uf("Botón secundario", "seeWork")}</div>`;
+      h += `<p class="group-title">Animaciones de la portada</p><p class="hint">Se apagan solas en el celular y para quien tiene activado «reducir movimiento».</p>`
+        + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:8px">Fondo de partículas (solo en computadora) <input type="checkbox" data-fx="particles"${state.fx && state.fx.particles === false ? "" : " checked"}></label>`
+        + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Frase que se escribe y borra <input type="checkbox" data-fx="typer"${state.fx && state.fx.typer === false ? "" : " checked"}></label>`;
       h += `<p class="group-title">Frase animada</p><p class="hint">Aparece bajo el titular: «inicio» + una palabra que se escribe y borra.</p>` + uf("Inicio de la frase", "rotorPre")
         + `<div class="field"><label>Palabras (una por línea)${tag()}</label><textarea data-list="${uiPath("rotor")}">${esc((get(uiPath("rotor")) || []).join("\n"))}</textarea></div>`;
       h += `<p class="group-title">Servicios</p>` + uf("Título de la sección", "servicesTitle") + `<p class="hint">Cada servicio puede mostrar qué incluye, precio, tiempo y un botón de WhatsApp con el mensaje ya escrito. Lo que dejes vacío no se muestra. Estos datos se escriben por idioma.</p>` + listEditor("services", "", "Servicio", true);
@@ -309,7 +312,10 @@
     }
     if (tab === "habilidades") {
       const lv = (get(`ui.${lang}.levels`) || ["Básico", "Intermedio", "Avanzado", "Experto"]);
-      h += `<p class="hint">Los años y la nota aparecen al pasar el cursor o tocar la habilidad. Si un grupo queda vacío, no se muestra.</p>`;
+      const lvMode = (state.skills.display || "tags") === "levels";
+      h += `<div class="field"><label>Cómo se ven las habilidades</label><select data-path="skills.display"><option value="tags"${lvMode ? "" : " selected"}>Etiquetas (recomendado para clientes: sin niveles ni años)</option><option value="levels"${lvMode ? " selected" : ""}>Con nivel y años</option></select></div>`;
+      h += `<p class="hint">${lvMode ? "Se muestran el nivel, los años y la nota de cada habilidad." : "Solo se muestra el nombre. El nivel, los años y la nota se guardan por si cambias a «Con nivel y años»."} Desmarca «Mostrar» para ocultar una habilidad sin borrarla. Si un grupo queda vacío, no se muestra.</p>`;
+      const showBox = (path, s) => `<label class="toggle" style="border:0;padding:0;gap:6px;white-space:nowrap">Mostrar <input type="checkbox" data-show="${path}"${s.show === false ? "" : " checked"}></label>`;
       for (const [g, l] of [["tech", "Lenguajes y frameworks"], ["tools", "Herramientas"]]) {
         h += `<p class="group-title">${l}</p>` + tf("Título del grupo", `skills.${g}.title`);
         state.skills[g].items.forEach((s, i, a) => {
@@ -317,7 +323,7 @@
             <select aria-label="Nivel" data-path="skills.${g}.items.${i}.lvl" data-num>${[1, 2, 3, 4].map(k => `<option value="${k}"${+s.lvl === k ? " selected" : ""}>${esc(lv[k - 1])}</option>`).join("")}</select>
             <input type="number" min="0" max="60" aria-label="Años" placeholder="Años" data-path="skills.${g}.items.${i}.years" value="${esc(s.years)}">
             <button class="icon-btn" type="button" data-del="skills.${g}.items|${i}" aria-label="Eliminar">×</button></div>
-            <div class="note"><input type="text" aria-label="Nota" data-i18n="skills.${g}.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.note`, "Nota (opcional)"))}"></div>`;
+            <div class="note">${showBox(`skills.${g}.items.${i}.show`, s)}<input type="text" aria-label="Nota" data-i18n="skills.${g}.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.note`, "Nota (opcional)"))}"></div>`;
         });
         h += `<button class="btn small" type="button" data-add="skills.${g}.items">Agregar</button>`;
       }
@@ -325,7 +331,7 @@
       state.skills.soft.items.forEach((s, i) => {
         h += `<div class="row soft"><input type="text" aria-label="Habilidad" data-i18n="skills.soft.items.${i}.n" value="${esc((s.n || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.n`))}">
           <button class="icon-btn" type="button" data-del="skills.soft.items|${i}" aria-label="Eliminar">×</button></div>
-          <div class="note"><input type="text" aria-label="Ejemplo" data-i18n="skills.soft.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.note`, "Ejemplo concreto (opcional)"))}"></div>`;
+          <div class="note">${showBox(`skills.soft.items.${i}.show`, s)}<input type="text" aria-label="Ejemplo" data-i18n="skills.soft.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.note`, "Ejemplo concreto (opcional)"))}"></div>`;
       });
       h += `<button class="btn small" type="button" data-add="skills.soft.items">Agregar</button>`;
     }
@@ -358,7 +364,17 @@
       h += `<p class="group-title">Foto de perfil (Inicio)</p><p class="hint">Cuadrada, idealmente de 800 × 800 px o más.</p>` + upload("Subir foto", "photos.profile", "image/*");
       h += `<p class="group-title">Foto de Sobre mí</p><p class="hint">Vertical, proporción 3:4.</p>` + upload("Subir foto", "photos.about", "image/*");
       h += `<p class="group-title">Ícono de la pestaña (favicon)</p><p class="hint">Se recorta cuadrado y se reduce a 256 × 256 px. Usa una imagen con el rostro o logo bien centrado.</p>` + upload("Subir ícono", "photos.favicon", "image/*");
+      h += `<p class="group-title">Imagen para compartir (WhatsApp, redes, buscadores)</p><p class="hint">Se recorta a 1200 × 630 px. Es la imagen que aparece cuando alguien comparte un enlace de tu sitio. Si no subes ninguna, se usa la original.</p>` + upload("Subir imagen", "photos.og", "image/*");
       h += `<p class="hint">Las capturas de proyectos se cambian en la pestaña Proyectos.</p>`;
+    }
+    if (tab === "buscadores") {
+      const SD = DEF.seo || {};
+      h += `<p class="hint">Lo que ven Google y quien recibe tu enlace: título (hasta 60 caracteres) y descripción (hasta 155). Si borras un texto, se usa el original (en gris). Los buscadores indexan la versión en español; la versión en inglés se muestra al visitante.</p>`;
+      for (const k of Object.keys(SECTIONS)) {
+        h += `<div class="card"><div class="card-top">${SECTIONS[k]}</div>`
+          + tf("Título", `seo.${k}.title`, false, ((SD[k] || {}).title || {})[lang]) + `<p class="hint" data-cc="seo.${k}.title|60"></p>`
+          + tf("Descripción", `seo.${k}.desc`, true, ((SD[k] || {}).desc || {})[lang]) + `<p class="hint" data-cc="seo.${k}.desc|155"></p></div>`;
+      }
     }
     if (tab === "colores") {
       const keys = [["accent", "Acento"], ["accent2", "Acento 2"], ["bg", "Fondo"]];
@@ -377,6 +393,15 @@
     }
     panel.innerHTML = h;
     panel.querySelectorAll("[data-wc]").forEach(x => wordCount(x.dataset.wc));
+    panel.querySelectorAll("[data-cc]").forEach(x => charCount(x.dataset.cc));
+  }
+  // Contador de caracteres de título y descripción SEO; si el campo está vacío cuenta el texto por defecto.
+  function charCount(spec) {
+    const [path, max] = spec.split("|"), out = app.querySelector(`[data-cc="${spec}"]`); if (!out) return;
+    const [, k, f] = path.split("."), own = (((get(path) || {})[lang]) || "").trim();
+    const def = ((((DEF.seo || {})[k] || {})[f] || {})[lang]) || "", n = (own || def).length, over = n > +max;
+    out.textContent = n + " de " + max + " caracteres" + (own ? "" : " (texto original)") + (over ? ": acórtalo para que no se corte en Google." : "");
+    out.style.color = over ? "var(--err)" : "";
   }
 
   // Contador de palabras del resumen del caso (máximo 30).
@@ -387,18 +412,21 @@
   }
   function onInput(e) {
     const el = e.target;
-    if (el.dataset.i18n) { ensure(el.dataset.i18n)[lang] = el.value; wordCount(el.dataset.i18n); changed(); return; }
+    if (el.dataset.i18n) { ensure(el.dataset.i18n)[lang] = el.value; wordCount(el.dataset.i18n); app.querySelectorAll("[data-cc]").forEach(x => charCount(x.dataset.cc)); changed(); return; }
     if (el.dataset.list) { set(el.dataset.list, el.value.split("\n").map(x => x.trim()).filter(Boolean)); changed(); return; }
     if (el.dataset.path) {
       let v = el.value;
       if ("num" in el.dataset) v = parseInt(v, 10) || 1;
       set(el.dataset.path, v); changed();
+      if (el.dataset.path === "skills.display") paint();
       if (el.tagName === "SELECT" && el.dataset.path.startsWith("socials")) paint();
     }
   }
   function onChange(e) {
     const el = e.target;
     if ("formEnabled" in el.dataset) { set("contact.form.enabled", el.checked); changed(); return; }
+    if (el.dataset.fx) { state.fx = state.fx || {}; state.fx[el.dataset.fx] = el.checked; changed(); return; }
+    if (el.dataset.show) { set(el.dataset.show, el.checked); changed(); return; }
     if (el.dataset.section) { state.sections = state.sections || {}; state.sections[el.dataset.section] = el.checked; changed(); return; }
     if (el.dataset.file && el.files && el.files[0]) handleFile(el.dataset.file, el.files[0]);
   }
@@ -407,9 +435,9 @@
     testimonials: () => ({ name: "", role: L(), quote: L(), photo: "", project: "" }),
     projects: () => ({ title: L("Nuevo proyecto"), desc: L(), stack: "", image: "", phone: "", phone2: "", demo: "", repo: "" }),
     experience: () => ({ period: L(), role: L("Nuevo rol"), place: L(), desc: L() }),
-    "skills.tech.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
-    "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L() }),
-    "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L() }),
+    "skills.tech.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L(), show: true }),
+    "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L(), show: true }),
+    "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L(), show: true }),
     socials: () => ({ type: "linkedin", url: "" }),
     gallery: () => ({ image: "", cap: L(), alt: L() }),
     services: () => ({ t: "Nuevo servicio", d: "", includes: [], price: "", time: "", wa: "" }),
@@ -436,7 +464,7 @@
       if (isPdf && file.size > 20 * 1024 * 1024) throw new Error("El PDF pesa más de 20 MB.");
       setStatus(isPdf ? "Preparando PDF…" : "Preparando imagen…");
       const icon = path === "photos.favicon" || /^projects\.\d+\.icon$/.test(path) || /^testimonials\.\d+\.photo$/.test(path);
-      const blob = isPdf ? file : icon ? await squareIcon(file, 256) : await resize(file, 1600);
+      const blob = isPdf ? file : icon ? await squareIcon(file, 256) : path === "photos.og" ? await ogImage(file) : await resize(file, 1600);
       const repoPath = isPdf ? `archivos/${slug(file.name)}-${Date.now()}.pdf` : `img/subidas/${slug(file.name)}-${Date.now()}.${icon ? "png" : "jpg"}`;
       pending[repoPath] = { blob, dataUrl: await blobToDataUrl(blob) };
       const prev = get(path); if (prev && pending[prev]) delete pending[prev];
@@ -444,6 +472,21 @@
       if (isPdf) state.contact.cvName = file.name;
       changed(); paint();
     } catch (err) { refresh(err.message || "No se pudo leer el archivo. Prueba con otro.", "err"); }
+  }
+  // Imagen para compartir: recorte centrado de 1200 × 630 (la proporción que usan WhatsApp y las redes).
+  function ogImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const W = 1200, H = 630, k = Math.max(W / img.width, H / img.height), c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        c.getContext("2d").drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => b ? resolve(b) : reject(new Error("No se pudo procesar la imagen.")), "image/jpeg", 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Ese archivo no parece una imagen válida.")); };
+      img.src = url;
+    });
   }
   function squareIcon(file, size) {
     return new Promise((resolve, reject) => {
@@ -481,6 +524,7 @@
     publishing = true;
     const btn = app.querySelector("[data-publish]"); btn.disabled = true;
     try {
+      state.v = Date.now().toString(36); // nueva versión de contenido: el HTML la usa para pedir contenido.js
       const json = JSON.stringify(state);
       const toUpload = Object.keys(pending).filter(p => json.includes(JSON.stringify(p)));
       let n = 0;
