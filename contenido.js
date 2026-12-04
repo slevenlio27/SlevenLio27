@@ -854,7 +854,7 @@ window.SITE = {
         "en": "Projects · Websites, systems and apps · Emilio Monzón"
       },
       "desc": {
-        "es": "Proyectos reales: SGE (sistema para salones de belleza), SGC (sistema para distribuidoras y pulperías), Claustro (asistente de IA para docentes), Nutrisev y Facristh.",
+        "es": "Proyectos reales: SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes, Nutrisev y Facristh.",
         "en": "Real projects: SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
       }
     },
@@ -880,7 +880,7 @@ window.SITE = {
     },
     "contacto": {
       "title": {
-        "es": "Contacto · Cotiza tu sitio web, sistema o app · Emilio Monzón",
+        "es": "Contacto · Cotiza tu web, sistema o app · Emilio Monzón",
         "en": "Contact · Get a quote · Emilio Monzón"
       },
       "desc": {
