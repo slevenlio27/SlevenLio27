@@ -765,7 +765,7 @@ window.SITE = {
     "habilidades": true,
     "experiencia": true,
     "contacto": true,
-    "ctaBand": true,
+    "ctaBand": false,
     "stickyCta": true,
     "testimonials": false
   },
