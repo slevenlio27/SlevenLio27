@@ -78,6 +78,8 @@
     x2: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
     pin: svg('<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
     check: svg('<path d="m5 12 4.5 4.5L19 7"/>'),
+    code: svg('<path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m14 5-4 14"/>'),
+    wrench: svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
     arrow: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'),
     prev: svg('<path d="m15 6-6 6 6 6"/>'),
     next: svg('<path d="m9 6 6 6-6 6"/>')
@@ -523,12 +525,13 @@
   const quoteForm = () => {
     const c = formCfg(); if (c.enabled === false) return "";
     if (!waNumber() && !email()) return "";
+    const ph = v => t(v) ? ` placeholder="${esc(t(v))}"` : "";
     const f = (id, k, extra) => `<div class="qf-field"><label for="qf-${id}">${esc(t(c[k]))}</label>${extra}</div>`;
     return `<form class="quote-form" data-quote novalidate aria-labelledby="qf-title">
     <h2 id="qf-title">${esc(t(c.title))}</h2>${t(c.intro) ? `<p class="qf-intro">${esc(t(c.intro))}</p>` : ""}
-    ${f("business", "business", `<input id="qf-business" name="negocio" type="text" required autocomplete="organization" aria-describedby="qf-err">`)}
-    ${f("need", "need", `<textarea id="qf-need" name="necesidad" rows="3" required aria-describedby="qf-err"></textarea>`)}
-    ${f("name", "name", `<input id="qf-name" name="nombre" type="text" required autocomplete="name" aria-describedby="qf-err">`)}
+    ${f("business", "business", `<input id="qf-business" name="negocio" type="text" required autocomplete="organization" aria-describedby="qf-err"${ph(c.phBusiness)}>`)}
+    ${f("need", "need", `<textarea id="qf-need" name="necesidad" rows="3" required aria-describedby="qf-err"${ph(c.phNeed)}></textarea>`)}
+    ${f("name", "name", `<input id="qf-name" name="nombre" type="text" required autocomplete="name" aria-describedby="qf-err"${ph(c.phName)}>`)}
     <p class="qf-err" id="qf-err" role="alert" hidden>${esc(lang === "es" ? "Completa los tres campos para continuar." : "Fill in all three fields to continue.")}</p>
     <button class="btn btn-cta" type="submit">${ICONS.whatsapp}<span>${esc(t(c.button))}</span></button></form>`;
   };
@@ -583,7 +586,7 @@
 </section>
 ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
   <h2 id="traits-title" class="block-title">${esc(u.traits)}</h2>
-  <ul class="traits">${soft.map(s => `<li>${ICONS.check}<span><strong>${esc(t(s.n))}</strong>${t(s.note) ? `<small>${esc(t(s.note))}</small>` : ""}</span></li>`).join("")}</ul>
+  <ul class="traits">${soft.map(s => `<li><span class="trait-ic" aria-hidden="true">${ICONS.check}</span><span><strong>${esc(t(s.n))}</strong>${t(s.note) ? `<small>${esc(t(s.note))}</small>` : ""}</span></li>`).join("")}</ul>
 </section>` : ""}`;
     },
 
@@ -631,7 +634,8 @@ ${techBars(list)}${testimonialsBlock(false)}`;
       const shown = G => G.items.filter(s => s && s.show !== false && t(s.n));
       const group = k => {
         const G = S[k], items = shown(G); if (!items.length) return "";
-        const head = `<section class="skill-group" aria-labelledby="sg-${k}"><h2 id="sg-${k}" class="block-title">${esc(t(G.title))}</h2>`;
+        const lead = t(G.lead) || t((((window.SITE_DEFAULTS || {}).skills || {}).lead || {})[k]);
+        const head = `<section class="skill-group" aria-labelledby="sg-${k}"><header class="sg-head"><span class="sg-icon" aria-hidden="true">${ICONS[k === "tech" ? "code" : "wrench"]}</span><div><h2 id="sg-${k}" class="sg-title">${esc(t(G.title))}</h2>${lead ? `<p class="sg-lead">${esc(lead)}</p>` : ""}</div><span class="sg-count" aria-hidden="true">${items.length}</span></header>`;
         if (!levels) return `${head}<ul class="tags tags-lg skill-tags">${items.map(s => `<li>${esc(t(s.n))}</li>`).join("")}</ul></section>`;
         return `${head}
           <ul class="skill-list">${items.map(s => {
@@ -649,15 +653,17 @@ ${techBars(list)}${testimonialsBlock(false)}`;
 
     experiencia() {
       const u = ui(), items = state.experience.filter(e => t(e.role) || t(e.desc));
+      /* hito actual: sin fecha de fin o con «a la actualidad / present» en cualquiera de los dos idiomas */
+      const isNow = e => { const p = [e.period && e.period.es, e.period && e.period.en].filter(Boolean).join(" "); return /actualidad|presente|\bpresent\b|\bcurrent(ly)?\b|\bnow\b|\bahora\b|\bhoy\b|[–—-]\s*$/i.test(p); };
       return `${pageHead(u.expTitle, u.expLead)}
-<section class="wrap">${items.length ? `<ol class="timeline">${items.map(e => `<li>
+<section class="wrap">${items.length ? `<ol class="timeline">${items.map(e => `<li${isNow(e) ? ' class="is-now"' : ""}>
   <p class="tl-period">${esc(t(e.period))}</p>
   <div class="tl-body"><h2>${esc(t(e.role))}</h2>${t(e.place) ? `<p class="tl-place">${esc(t(e.place))}</p>` : ""}${t(e.desc) ? `<p>${esc(t(e.desc))}</p>` : ""}</div>
 </li>`).join("")}</ol>` : `<p class="muted">${esc(u.empty)}</p>`}</section>`;
     },
 
     contacto() {
-      const u = ui(), em = email(), cv = src(state.contact.cv), wa = waLink(), txt = t(state.contact.text);
+      const u = ui(), em = email(), cv = src(state.contact.cv), wa = waLink(), txt = t(state.contact.text), form = quoteForm();
       return `<section class="wrap contact">
   <div class="contact-main">
     <h1>${esc(u.contactTitle)}</h1>
@@ -668,13 +674,15 @@ ${techBars(list)}${testimonialsBlock(false)}`;
       <button class="btn btn-ghost btn-sm" type="button" data-copy>${ICONS.copy}<span>${esc(u.copy)}</span></button>
       <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
     </div>` : ""}
-    ${quoteForm()}
     ${cv ? `<ul class="contact-more"><li><a href="${esc(cv)}" download="${esc(state.contact.cvName || "CV.pdf")}">${ICONS.down}<span>${esc(u.cv)}</span></a></li></ul>` : ""}
   </div>
-  <aside class="brief" aria-labelledby="brief-title">
-    <h2 id="brief-title">${esc(u.brief)}</h2>
-    <ol>${u.briefItems.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-  </aside>
+  <div class="contact-grid${form ? "" : " solo"}">
+    ${form}
+    <aside class="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">${esc(u.brief)}</h2>
+      <ol>${u.briefItems.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+    </aside>
+  </div>
 </section>`;
     }
   };
