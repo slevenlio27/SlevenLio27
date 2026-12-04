@@ -261,7 +261,7 @@
     const a = HEX.test(o.accent || "") ? o.accent : "", b = HEX.test(o.accent2 || "") ? o.accent2 : "", bg = HEX.test(o.bg || "") ? o.bg : "";
     if (a) d.push(`--pine:${a};--amber:${a};--live:${a};--pine-ink:${inkFor(a, a)}`);
     if (b) d.push(`--violet:${b}`);
-    if (a || b) { const x = a || (sel === "dark" ? "#28C8E8" : "#0A7FA0"), y = b || "#8A6AF6"; d.push(`--cta-bg:linear-gradient(90deg,${x},${y});--amber-ink:${inkFor(x, y)}`); }
+    if (a || b) { const x = a || (sel === "dark" ? "#28C8E8" : "#0A7FA0"), y = b || (sel === "dark" ? "#8A6AF6" : "#6A4BE0"); d.push(`--cta-bg:linear-gradient(90deg,${x},${y});--amber-ink:${inkFor(x, y)}`); }
     if (bg) d.push(`--bg:${bg}`);
     return d.length ? `${sel === "dark" ? ":root" : ':root[data-theme="light"]'}{${d.join(";")}}` : "";
   };
