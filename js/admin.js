@@ -322,16 +322,16 @@
           h += `<div class="row skill"><input type="text" aria-label="Habilidad" data-i18n="skills.${g}.items.${i}.n" value="${esc((s.n || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.n`))}">
             <select aria-label="Nivel" data-path="skills.${g}.items.${i}.lvl" data-num>${[1, 2, 3, 4].map(k => `<option value="${k}"${+s.lvl === k ? " selected" : ""}>${esc(lv[k - 1])}</option>`).join("")}</select>
             <input type="number" min="0" max="60" aria-label="Años" placeholder="Años" data-path="skills.${g}.items.${i}.years" value="${esc(s.years)}">
-            ${showBox(`skills.${g}.items.${i}.show`, s)}<button class="icon-btn" type="button" data-del="skills.${g}.items|${i}" aria-label="Eliminar">×</button></div>
-            <div class="note"><input type="text" aria-label="Nota" data-i18n="skills.${g}.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.note`, "Nota (opcional)"))}"></div>`;
+            <button class="icon-btn" type="button" data-del="skills.${g}.items|${i}" aria-label="Eliminar">×</button></div>
+            <div class="note">${showBox(`skills.${g}.items.${i}.show`, s)}<input type="text" aria-label="Nota" data-i18n="skills.${g}.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.${g}.items.${i}.note`, "Nota (opcional)"))}"></div>`;
         });
         h += `<button class="btn small" type="button" data-add="skills.${g}.items">Agregar</button>`;
       }
       h += `<p class="group-title">Personales</p>` + tf("Título del grupo", "skills.soft.title");
       state.skills.soft.items.forEach((s, i) => {
         h += `<div class="row soft"><input type="text" aria-label="Habilidad" data-i18n="skills.soft.items.${i}.n" value="${esc((s.n || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.n`))}">
-          ${showBox(`skills.soft.items.${i}.show`, s)}<button class="icon-btn" type="button" data-del="skills.soft.items|${i}" aria-label="Eliminar">×</button></div>
-          <div class="note"><input type="text" aria-label="Ejemplo" data-i18n="skills.soft.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.note`, "Ejemplo concreto (opcional)"))}"></div>`;
+          <button class="icon-btn" type="button" data-del="skills.soft.items|${i}" aria-label="Eliminar">×</button></div>
+          <div class="note">${showBox(`skills.soft.items.${i}.show`, s)}<input type="text" aria-label="Ejemplo" data-i18n="skills.soft.items.${i}.note" value="${esc((s.note || {})[lang] || "")}" placeholder="${esc(phFor(`skills.soft.items.${i}.note`, "Ejemplo concreto (opcional)"))}"></div>`;
       });
       h += `<button class="btn small" type="button" data-add="skills.soft.items">Agregar</button>`;
     }
