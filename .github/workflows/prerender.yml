@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sobre-mi.html proyectos.html habilidades.html experiencia.html contacto.html
+          git add index.html sobre-mi.html proyectos.html habilidades.html experiencia.html contacto.html sitemap.xml
           git diff --cached --quiet || (git commit -m "Actualiza HTML prerenderizado [skip ci]" && git push)
