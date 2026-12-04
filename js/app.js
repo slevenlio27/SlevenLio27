@@ -198,9 +198,11 @@
   const dlAsset = (r, d, o) => r && r.assets.find(x => (d.file || x.name.startsWith(d.repo.split("/")[1] + "_")) && o.re.test(x.name));
   const dlLink = (d, o) => {
     const r = releases[d.repo], name = d.repo.split("/")[1];
-    const a = dlAsset(r, d, o); if (a) return { url: a.browser_download_url, tag: r.tag };
+    const a = dlAsset(r, d, o); if (a) return { url: a.browser_download_url, tag: r.tag.replace(/^.*?(?=v\d)/, "") };
     const v = String(d.version || "").replace(/^v/, "");
-    return { url: `https://github.com/${d.repo}/releases/download/v${v}/${o.file(name, v)}`, tag: "v" + v };
+    // download.tag (opcional, p. ej. "sge-v{v}") permite publicar varias apps en un mismo repositorio.
+    const tag = d.tag ? String(d.tag).replace(/\{v\}/g, v) : "v" + v;
+    return { url: `https://github.com/${d.repo}/releases/download/${tag}/${o.file(name, v)}`, tag: "v" + v };
   };
   const dlButton = (d, o, main) => {
     const l = dlLink(d, o);
@@ -240,7 +242,7 @@
     // La etiqueta de versión sale del enlace del botón principal, para que nunca discrepen.
     document.querySelectorAll("[data-dl-ver]").forEach(el => {
       const a = el.closest("[data-dl]").querySelector("[data-dl-opt]"), m = a && /\/download\/([^/]+)\//.exec(a.href);
-      if (m) el.textContent = ui().dl.ver + " " + m[1];
+      if (m) el.textContent = ui().dl.ver + " " + m[1].replace(/^.*?(?=v\d)/, "");
     });
   };
   const loadReleases = () => state.projects.map(dlRepo).filter(Boolean).forEach(d => {
