@@ -16,9 +16,9 @@ window.SITE_DEFAULTS = {
       dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
       servicesTitle: "Qué puedo hacer por tu negocio",
       services: [
-        { t: "Sitio web o tienda en línea", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
-        { t: "Sistema con panel de administración", d: "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador." },
-        { t: "App Android", d: "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema." }
+        { t: "Sitio web o tienda en línea", icon: "web", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
+        { t: "Sistema con panel de administración", icon: "sistema", featured: true, d: "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador." },
+        { t: "App Android", icon: "movil", d: "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema." }
       ],
       workTitle: "Proyectos recientes", workLead: "", allWork: "Ver en detalle",
       processTitle: "Cómo trabajo",
@@ -56,9 +56,9 @@ window.SITE_DEFAULTS = {
       dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
       servicesTitle: "What I can build for your business",
       services: [
-        { t: "Website or online store", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
-        { t: "System with an admin panel", d: "Appointments, inventory, users or reports in a web system you manage yourself from the browser." },
-        { t: "Android app", d: "A mobile app with sign-in and cloud data, connected to your system." }
+        { t: "Website or online store", icon: "web", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
+        { t: "System with an admin panel", icon: "sistema", featured: true, d: "Appointments, inventory, users or reports in a web system you manage yourself from the browser." },
+        { t: "Android app", icon: "movil", d: "A mobile app with sign-in and cloud data, connected to your system." }
       ],
       workTitle: "Recent projects", workLead: "", allWork: "See details",
       processTitle: "How I work",
@@ -93,6 +93,11 @@ window.SITE_DEFAULTS = {
     button: { es: "Enviar por WhatsApp", en: "Send on WhatsApp" },
     template: { es: "Hola, soy {nombre}. Mi negocio: {negocio}. Necesito: {necesidad}", en: "Hi, I'm {nombre}. My business: {negocio}. I need: {necesidad}" }
   },
+  /* Íconos disponibles para los servicios (el dibujo vive en js/app.js). */
+  serviceIcons: [
+    { id: "web", label: "Sitio web" }, { id: "sistema", label: "Sistema" }, { id: "movil", label: "App móvil" }, { id: "tienda", label: "Tienda" },
+    { id: "panel", label: "Panel / reportes" }, { id: "nube", label: "Nube" }, { id: "auto", label: "Automatización" }, { id: "chat", label: "Atención / chat" }
+  ],
   fx: { particles: true, typer: true },
   skills: { display: "tags" },
   /* Títulos (hasta 60 caracteres) y descripciones (hasta 155) que ven los buscadores y las vistas previas al compartir. */
