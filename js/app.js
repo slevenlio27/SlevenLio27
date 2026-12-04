@@ -10,13 +10,15 @@
   const BASE = {
     name: "", brand: { es: "", en: "" }, role: { es: "", en: "" }, hello: { es: "", en: "" }, about: { es: "", en: "" },
     footer: { es: "", en: "" }, share: { es: "", en: "" },
-    photos: { profile: "", about: "", favicon: "" },
+    photos: { profile: "", about: "", favicon: "", og: "" },
     socials: [],
     contact: { email: "", cv: "", cvName: "", text: { es: "", en: "" }, form: {} },
     projects: [], experience: [], stats: [], testimonials: [],
-    skills: { tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
+    skills: { display: ((window.SITE_DEFAULTS || {}).skills || {}).display || "tags", tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
     sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true, testimonials: false },
     theme: {},
+    fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true },
+    seo: (window.SITE_DEFAULTS || {}).seo || {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
   const merge = (base, over) => {
@@ -39,7 +41,7 @@
     return merge(BASE, s);
   };
 
-  let state = normalize({}), assetMap = {}, ratios = {};
+  let state = normalize({}), assetMap = {}, ratios = {}, dims = {};
   let lang = "es";
   try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
   if (lang !== "es" && lang !== "en") lang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
@@ -183,11 +185,13 @@
   });
 
   /* ---------- marcos de capturas ---------- */
+  // width y height reservan el espacio de la imagen antes de que cargue (evita saltos de diseño).
+  const wh = u => dims[u] ? ` width="${dims[u][0]}" height="${dims[u][1]}"` : "";
   const isPortrait = url => (ratios[url] || 0) > 1.15;
   const shot = (p, opts) => {
     const img = src(p.image), title = t(p.title), demo = safeUrl(p.demo), o = opts || {};
     const alt = t(p.imageAlt) || ((lang === "es" ? "Captura de " : "Screenshot of ") + title);
-    const media = img ? `<img src="${esc(img)}" alt="${esc(alt)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" onerror="this.remove()">` : "";
+    const media = img ? `<img src="${esc(img)}" alt="${esc(alt)}"${wh(img)} loading="${o.eager ? "eager" : "lazy"}" decoding="async" onerror="this.remove()">` : "";
     const fallback = `<span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span>`;
     const at = o.slot == null ? "" : ` data-slot="${o.slot}"`;
     if (img && isPortrait(img)) return `<figure class="device phone ${o.cls || ""}"${at}><div class="phone-screen">${fallback}${media}</div></figure>`;
@@ -357,6 +361,7 @@
 
   const lowEnd = () => (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2 || !!(navigator.connection && navigator.connection.saveData);
   const fxOff = () => reduceMotion.matches || navigator.webdriver || !("IntersectionObserver" in window);
+  const smallScreen = window.matchMedia("(max-width: 760px)");
   let fxStops = [];
   const stopFx = () => { fxStops.forEach(f => f()); fxStops = []; };
 
@@ -457,11 +462,14 @@
   const startFx = () => {
     stopFx();
     if (fxOff()) return;
-    const cv = document.querySelector("[data-fx]"); if (cv) fxStops.push(particles(cv));
-    const ro = document.querySelector("[data-rotor]"); if (ro) fxStops.push(typer(ro));
+    const fx = state.fx || {};
+    // Las partículas no se dibujan en el celular: ahorran batería y datos, y compiten con el texto.
+    const cv = document.querySelector("[data-fx]"); if (cv && fx.particles !== false && !smallScreen.matches) fxStops.push(particles(cv));
+    const ro = document.querySelector("[data-rotor]"); if (ro && fx.typer !== false) fxStops.push(typer(ro));
     document.querySelectorAll("[data-fx-group]").forEach(g => fxStops.push(reveal(g)));
   };
   if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", startFx);
+  if (smallScreen.addEventListener) smallScreen.addEventListener("change", startFx);
 
   /* Servicio con acción: incluye, precio, tiempo y botón de WhatsApp con mensaje prellenado. */
   const waNumber = () => (/wa\.me\/(\d+)/.exec(waLink()) || [])[1] || "";
@@ -528,7 +536,7 @@
 <canvas class="hero-fx" data-fx aria-hidden="true"></canvas>
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="hero-who"><span class="avatar">${src(state.photos.profile) ? `<img src="${esc(src(state.photos.profile))}" alt="" onerror="this.remove()">` : ""}</span><span><strong>${esc(state.name)}</strong><span>${esc(t(state.role))}</span></span></p>
+    <p class="hero-who"><span class="avatar">${src(state.photos.profile) ? `<img src="${esc(src(state.photos.profile))}" alt=""${wh(src(state.photos.profile))} onerror="this.remove()">` : ""}</span><span><strong>${esc(state.name)}</strong><span>${esc(t(state.role))}</span></span></p>
     <h1>${esc(u.heroTitle)}</h1>
     ${kicker}
     <p class="lead">${esc(u.heroLead)}</p>
@@ -549,13 +557,13 @@
     },
 
     sobre() {
-      const u = ui(), hello = t(state.hello), about = tOnly(state.about), soft = state.skills.soft.items;
+      const u = ui(), hello = t(state.hello), about = tOnly(state.about), soft = state.skills.soft.items.filter(x => x && x.show !== false);
       const pic = src(state.photos.about) || src(state.photos.profile);
       return `${pageHead(u.aboutTitle)}
 <section class="wrap about">
   <div class="about-text">${hello ? paras(hello) : ""}${about ? paras(about) : ""}${!hello && !about ? `<p class="muted">${esc(u.empty)}</p>` : ""}
   </div>
-  ${pic ? `<figure class="about-photo"><img src="${esc(pic)}" alt="${esc(state.name)}" onerror="this.closest('figure').remove()"></figure>` : ""}
+  ${pic ? `<figure class="about-photo"><img src="${esc(pic)}" alt="${esc(state.name)}"${wh(pic)} decoding="async" onerror="this.closest('figure').remove()"></figure>` : ""}
 </section>
 ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
   <h2 id="traits-title" class="block-title">${esc(u.traits)}</h2>
@@ -603,11 +611,14 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     },
 
     habilidades() {
-      const u = ui(), S = state.skills;
+      const u = ui(), S = state.skills, levels = S.display === "levels";
+      const shown = G => G.items.filter(s => s && s.show !== false && t(s.n));
       const group = k => {
-        const G = S[k]; if (!G.items.length) return "";
-        return `<section class="skill-group" aria-labelledby="sg-${k}"><h2 id="sg-${k}" class="block-title">${esc(t(G.title))}</h2>
-          <ul class="skill-list">${G.items.map(s => {
+        const G = S[k], items = shown(G); if (!items.length) return "";
+        const head = `<section class="skill-group" aria-labelledby="sg-${k}"><h2 id="sg-${k}" class="block-title">${esc(t(G.title))}</h2>`;
+        if (!levels) return `${head}<ul class="tags tags-lg skill-tags">${items.map(s => `<li>${esc(t(s.n))}</li>`).join("")}</ul></section>`;
+        return `${head}
+          <ul class="skill-list">${items.map(s => {
           const lvl = Math.max(1, Math.min(4, Number(s.lvl) || 1)), y = Number(s.years), lv = u.levels[lvl - 1] || "";
           const meta = `<span>${esc(lv)}</span>${y ? `<span>${y} ${y === 1 ? u.yearOne : u.yearMany}</span>` : ""}`;
           return `<li class="skill"><div class="skill-top"><strong>${esc(t(s.n))}</strong><span class="skill-meta">${meta}</span></div>
@@ -616,7 +627,7 @@ ${techBars(list)}${testimonialsBlock(false)}`;
         }).join("")}</ul></section>`;
       };
       return `${pageHead(u.skillsTitle, u.skillsLead)}
-<div class="wrap skills">${group("tech")}${group("tools")}</div>
+<div class="wrap skills${levels ? "" : " skills-tags"}">${group("tech")}${group("tools")}</div>
 `;
     },
 
@@ -735,11 +746,13 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     const u = ui();
     document.documentElement.lang = lang;
     const navName = page === "inicio" ? "" : u.nav[page];
-    // En español el título y la descripción ya vienen escritos en el HTML (SEO); solo se ajustan en inglés.
-    if (lang === "en") {
-      document.title = [navName, state.name].filter(Boolean).join(" · ") || document.title;
+    // Título y descripción de cada página: vienen de la pestaña Buscadores del admin (o de los valores por defecto).
+    const sp = (state.seo || {})[page] || {}, sTitle = t(sp.title), sDesc = t(sp.desc);
+    if (lang === "en" || sTitle) {
+      document.title = sTitle || [navName, state.name].filter(Boolean).join(" · ") || document.title;
       const md = document.querySelector('meta[name="description"]');
-      if (md && t(state.share)) md.setAttribute("content", t(state.share));
+      const d = sDesc || (lang === "en" ? t(state.share) : "");
+      if (md && d) md.setAttribute("content", d);
     }
     const skip = document.querySelector(".skip");
     if (skip) skip.textContent = lang === "es" ? "Saltar al contenido" : "Skip to content";
@@ -802,10 +815,10 @@ ${techBars(list)}${testimonialsBlock(false)}`;
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* Mide la proporción de las capturas para elegir marco de teléfono o de navegador. */
-  const measure = () => Promise.all(state.projects.map(p => src(p.image)).filter(Boolean).map(url => new Promise(res => {
+  const measure = () => Promise.all([...state.projects.map(p => src(p.image)), src(state.photos.profile), src(state.photos.about)].filter(Boolean).map(url => new Promise(res => {
     if (ratios[url]) return res();
     const im = new Image();
-    const done = () => { if (im.naturalWidth) ratios[url] = im.naturalHeight / im.naturalWidth; res(); };
+    const done = () => { if (im.naturalWidth) { ratios[url] = im.naturalHeight / im.naturalWidth; dims[url] = [im.naturalWidth, im.naturalHeight]; } res(); };
     im.onload = done; im.onerror = () => res(); im.src = url;
     setTimeout(res, 2500);
   })));
@@ -857,11 +870,15 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     });
     window.parent.postMessage({ type: "portfolio-ready" }, "*");
   } else {
-    // contenido.js se carga sin caché para mostrar siempre la última versión publicada
-    const sc = document.createElement("script");
-    sc.src = "contenido.js?v=" + Date.now();
-    sc.onload = () => boot(window.SITE);
-    sc.onerror = () => boot({});
-    document.head.appendChild(sc);
+    // contenido.js se pide con una versión estable (la publica el admin y la copia el prerender en el HTML):
+    // la URL solo cambia cuando hay contenido nuevo, y no-cache pregunta al servidor si cambió (304 si no).
+    const vm = document.querySelector('meta[name="content-v"]'), ver = vm ? vm.content : "";
+    const url = "contenido.js" + (ver ? "?v=" + encodeURIComponent(ver) : "");
+    const inject = () => { const sc = document.createElement("script"); sc.src = url; sc.onload = () => boot(window.SITE); sc.onerror = () => boot({}); document.head.appendChild(sc); };
+    if ("fetch" in window) fetch(url, { cache: "no-cache" }).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+      const sc = document.createElement("script"); sc.text = txt; document.head.appendChild(sc); sc.remove();
+      if (window.SITE) boot(window.SITE); else inject();
+    }).catch(inject);
+    else inject();
   }
 })();
