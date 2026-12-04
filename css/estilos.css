@@ -470,3 +470,7 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 .qf-err { color: var(--ink); font-weight: 600; font-size: .95rem; }
 .quote-form .btn { justify-self: start; }
 @media (max-width: 520px) { .quote-form .btn { width: 100%; justify-content: center; } }
+
+/* habilidades en modo etiquetas (sin niveles ni años) */
+.skill-tags { margin-top: 20px; gap: 10px; }
+.skill-tags li { background: var(--tint); }
