@@ -4,24 +4,22 @@ import { chromium } from "playwright";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://www.slevenlio27.com";
+// Títulos y descripciones: viven en contenido.js (seo) y, si faltan, en js/defaults.js (SITE_DEFAULTS.seo).
 const PAGES = [
-  { file: "index.html", url: "/", title: "Emilio Monzón · Desarrollador web y móvil en Nicaragua",
-    desc: "Construyo la web, el sistema o la app que tu negocio necesita: sitios, tiendas en línea, sistemas con panel de administración y apps Android. Estelí, Nicaragua." },
-  { file: "sobre-mi.html", url: "/sobre-mi", title: "Sobre mí · Emilio Monzón, desarrollador full stack en Estelí",
-    desc: "Conoce a Emilio Monzón, desarrollador full stack de Estelí, Nicaragua: crea aplicaciones web y móviles completas, del diseño a la publicación." },
-  { file: "proyectos.html", url: "/proyectos", title: "Proyectos · Sitios, sistemas y apps en línea · Emilio Monzón",
-    desc: "Proyectos reales: SGE (sistema para salones de belleza), SGC (sistema para distribuidoras y pulperías), Claustro (asistente de IA para docentes), Nutrisev y Facristh." },
-  { file: "habilidades.html", url: "/habilidades", title: "Habilidades y tecnologías · Emilio Monzón, desarrollador web",
-    desc: "Tecnologías y herramientas con las que Emilio Monzón construye sitios web, sistemas con panel de administración y apps Android para negocios en Nicaragua." },
-  { file: "experiencia.html", url: "/experiencia", title: "Experiencia · Emilio Monzón, desarrollador web y móvil",
-    desc: "Experiencia profesional y proyectos de Emilio Monzón: dónde ha trabajado y qué ha construido como desarrollador full stack en Estelí, Nicaragua." },
-  { file: "contacto.html", url: "/contacto", title: "Contacto · Cotiza tu sitio web, sistema o app · Emilio Monzón",
-    desc: "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8603 6776 o por correo para cotizar tu sitio, sistema o app en Nicaragua." },
+  { file: "index.html", url: "/", key: "inicio" },
+  { file: "sobre-mi.html", url: "/sobre-mi", key: "sobre" },
+  { file: "proyectos.html", url: "/proyectos", key: "proyectos" },
+  { file: "habilidades.html", url: "/habilidades", key: "habilidades" },
+  { file: "experiencia.html", url: "/experiencia", key: "experiencia" },
+  { file: "contacto.html", url: "/contacto", key: "contacto" },
 ];
+const DEFAULTS = (() => { const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/defaults.js"), "utf8"), sandbox); return sandbox.window.SITE_DEFAULTS || {}; })();
 const DEFAULT_ICON = `<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2328C8E8'/><text x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%23070B16'>EM</text></svg>">`;
 const NAMES = { "/": "Inicio", "/sobre-mi": "Sobre mí", "/proyectos": "Proyectos", "/habilidades": "Habilidades", "/experiencia": "Experiencia", "/contacto": "Contacto" };
 
@@ -39,6 +37,7 @@ await new Promise(r => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const abs = u => !u ? "" : /^https?:/i.test(u) ? u : `${ORIGIN}/${String(u).replace(/^\//, "")}`;
+const ogImage = site => site.photos && /^img\/subidas\/[\w.-]+$/.test(site.photos.og || "") ? abs(site.photos.og) : `${ORIGIN}/img/og.jpg?v=2`;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function graph(site, page) {
@@ -47,7 +46,7 @@ function graph(site, page) {
   const email = (site.contact && site.contact.email) || (site.socials || []).find(s => s.type === "email")?.url || "";
   const wa = (site.socials || []).find(s => s.type === "whatsapp")?.url || "";
   const phone = (wa.match(/wa\.me\/(\d+)/) || [])[1];
-  const skills = ["tech", "tools"].flatMap(k => ((site.skills || {})[k] || {}).items || []).map(i => i && i.n && (i.n.es || i.n)).filter(x => typeof x === "string" && x);
+  const skills = ["tech", "tools"].flatMap(k => ((site.skills || {})[k] || {}).items || []).filter(i => i && i.show !== false).map(i => i && i.n && (i.n.es || i.n)).filter(x => typeof x === "string" && x);
   const g = [
     { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: site.name, inLanguage: "es", publisher: { "@id": `${ORIGIN}/#person` } },
     { "@type": "Person", "@id": `${ORIGIN}/#person`, name: site.name, jobTitle: t(site.role), url: `${ORIGIN}/`,
@@ -55,7 +54,7 @@ function graph(site, page) {
       address: { "@type": "PostalAddress", addressLocality: "Estelí", addressCountry: "NI" },
       ...(same.length ? { sameAs: same } : {}), ...(skills.length ? { knowsAbout: skills } : {}) },
     { "@type": "ProfessionalService", "@id": `${ORIGIN}/#service`, name: `${site.name} · Desarrollo web y móvil`, url: `${ORIGIN}/`,
-      image: `${ORIGIN}/img/og.jpg`, description: t(site.share), founder: { "@id": `${ORIGIN}/#person` },
+      image: ogImage(site), description: t(site.share), founder: { "@id": `${ORIGIN}/#person` },
       areaServed: { "@type": "Country", name: "Nicaragua" },
       address: { "@type": "PostalAddress", addressLocality: "Estelí", addressCountry: "NI" },
       ...(email ? { email: email.replace(/^mailto:/, "") } : {}), ...(phone ? { telephone: "+" + phone } : {}),
@@ -83,12 +82,35 @@ for (const pg of PAGES) {
   const inner = await p.evaluate(() => document.getElementById("root").innerHTML);
   await p.close();
 
+  const seo = ((siteData.seo || {})[pg.key]) || {}, dseo = ((DEFAULTS.seo || {})[pg.key]) || {};
+  const pick = f => ((seo[f] && seo[f].es) || "").trim() || ((dseo[f] && dseo[f].es) || "").trim();
+  pg.title = pick("title"); pg.desc = pick("desc");
   const fp = path.join(ROOT, pg.file);
   let html = fs.readFileSync(fp, "utf8");
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(pg.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(pg.desc)}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(pg.title)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(pg.desc)}$2`);
+  // Canonical, idiomas alternativos, imagen para compartir y versión del contenido, en un bloque propio.
+  // El sitio solo tiene URL en español: el inglés se activa con JavaScript sobre la misma URL, así que
+  // hreflang declara "es" y "x-default" y no inventa una versión /en.
+  const canon = ORIGIN + (pg.url === "/" ? "/" : pg.url), og = ogImage(siteData), customOg = og.indexOf("/img/subidas/") > 0;
+  const seoBlock = `<!--seo:start--><link rel="canonical" href="${canon}">
+<link rel="alternate" hreflang="es" href="${canon}">
+<link rel="alternate" hreflang="x-default" href="${canon}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(customOg ? `${siteData.name} · ${(siteData.role && siteData.role.es) || ""}` : "Emilio Monzón, desarrollador full stack, con capturas de sus proyectos")}">
+<meta name="twitter:image" content="${og}">
+<meta name="content-v" content="${esc(siteData.v == null ? "" : siteData.v)}"><!--seo:end-->`;
+  if (/<!--seo:start-->/.test(html)) html = html.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => seoBlock);
+  else {
+    html = html.replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<meta property="og:(url|image|image:width|image:height|image:alt)"[^>]*>\n?/g, "").replace(/<meta name="twitter:image"[^>]*>\n?/, "");
+    html = html.replace('<meta name="theme-color"', () => seoBlock + '\n<meta name="theme-color"');
+  }
+  html = html.replace(/(<link rel="preload" as="style" href="https:\/\/fonts[^>]*>\n?)?(<link href="https:\/\/fonts\.googleapis\.com[^>]*rel="stylesheet">)/, (m, pre, sheet) => sheet.replace(/^<link href="([^"]*)" rel="stylesheet">$/, '<link rel="preload" as="style" href="$1">\n$&'));
   const fav = siteData.photos && siteData.photos.favicon;
   const icon = fav && /^img\/subidas\/[\w.-]+$/.test(fav)
     ? `<link rel="icon" href="/${fav}"><link rel="apple-touch-icon" href="/${fav}">` : DEFAULT_ICON;
@@ -100,4 +122,9 @@ for (const pg of PAGES) {
   fs.writeFileSync(fp, html);
   console.log("ok", pg.file, inner.length);
 }
+// sitemap.xml: lastmod con la fecha del último cambio de contenido.js (o la de hoy si no hay git).
+let last = new Date().toISOString().slice(0, 10);
+try { last = execSync("git log -1 --format=%cs -- contenido.js", { cwd: ROOT }).toString().trim() || last; } catch (e) {}
+const sm = path.join(ROOT, "sitemap.xml");
+fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${last}</lastmod>`));
 await browser.close(); server.close();

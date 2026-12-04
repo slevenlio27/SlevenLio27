@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": 3,
+  "v": "mx8kasce",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -25,7 +25,8 @@ window.SITE = {
   "photos": {
     "profile": "img/subidas/whatsapp-image-2026-10-21-at-11-47-27-pm-1792648119784.jpg",
     "about": "img/subidas/img-20231209-wa0052-1795743104598.jpg",
-    "favicon": "img/subidas/gemini-generated-image-83teue83teue83te-1796088058827.png"
+    "favicon": "img/subidas/gemini-generated-image-83teue83teue83te-1796088058827.png",
+    "og": ""
   },
   "socials": [
     {
@@ -402,6 +403,7 @@ window.SITE = {
     }
   ],
   "skills": {
+    "display": "tags",
     "tech": {
       "title": {
         "es": "Lenguajes y Frameworks",
@@ -820,5 +822,71 @@ window.SITE = {
     }
   },
   "stats": [],
-  "testimonials": []
+  "testimonials": [],
+  "fx": {
+    "particles": true,
+    "typer": true
+  },
+  "seo": {
+    "inicio": {
+      "title": {
+        "es": "Emilio Monzón · Desarrollador web y móvil en Nicaragua",
+        "en": "Emilio Monzón · Web and mobile developer in Nicaragua"
+      },
+      "desc": {
+        "es": "Sitios web, sistemas y apps Android para tu negocio en Nicaragua. Alcance y costo acordados antes de empezar. Cotización sin costo desde Estelí.",
+        "en": "Websites, systems and Android apps for your business in Nicaragua. Scope and cost agreed before we start. Free quote from Estelí."
+      }
+    },
+    "sobre": {
+      "title": {
+        "es": "Sobre mí · Emilio Monzón, desarrollador full stack en Estelí",
+        "en": "About · Emilio Monzón, full-stack developer in Estelí"
+      },
+      "desc": {
+        "es": "Conoce a Emilio Monzón, desarrollador full stack de Estelí, Nicaragua: crea aplicaciones web y móviles completas, del diseño a la publicación.",
+        "en": "Meet Emilio Monzón, a full-stack developer from Estelí, Nicaragua who builds complete web and mobile apps, from design to launch."
+      }
+    },
+    "proyectos": {
+      "title": {
+        "es": "Proyectos · Sitios, sistemas y apps en línea · Emilio Monzón",
+        "en": "Projects · Websites, systems and apps · Emilio Monzón"
+      },
+      "desc": {
+        "es": "Proyectos reales: SGE (sistema para salones de belleza), SGC (sistema para distribuidoras y pulperías), Claustro (asistente de IA para docentes), Nutrisev y Facristh.",
+        "en": "Real projects: SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
+      }
+    },
+    "habilidades": {
+      "title": {
+        "es": "Habilidades y tecnologías · Emilio Monzón, desarrollador web",
+        "en": "Skills and technologies · Emilio Monzón, web developer"
+      },
+      "desc": {
+        "es": "Tecnologías y herramientas con las que Emilio Monzón construye sitios web, sistemas con panel de administración y apps Android para negocios en Nicaragua.",
+        "en": "Technologies and tools Emilio Monzón uses to build websites, admin-panel systems and Android apps for businesses in Nicaragua."
+      }
+    },
+    "experiencia": {
+      "title": {
+        "es": "Experiencia · Emilio Monzón, desarrollador web y móvil",
+        "en": "Experience · Emilio Monzón, web and mobile developer"
+      },
+      "desc": {
+        "es": "Experiencia profesional y proyectos de Emilio Monzón: dónde ha trabajado y qué ha construido como desarrollador full stack en Estelí, Nicaragua.",
+        "en": "Professional experience and projects of Emilio Monzón: where he has worked and what he has built as a full-stack developer in Estelí, Nicaragua."
+      }
+    },
+    "contacto": {
+      "title": {
+        "es": "Contacto · Cotiza tu sitio web, sistema o app · Emilio Monzón",
+        "en": "Contact · Get a quote · Emilio Monzón"
+      },
+      "desc": {
+        "es": "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8603 6776 o por correo para cotizar tu sitio, sistema o app en Nicaragua.",
+        "en": "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8603 6776 or by email to get a quote in Nicaragua."
+      }
+    }
+  }
 };
