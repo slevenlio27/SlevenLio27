@@ -106,6 +106,14 @@ window.SITE = {
       "phone2Alt": {
         "es": "App móvil de SGE para el administrador: lista de solicitudes de citas con botones para aprobar o rechazar",
         "en": "SGE mobile app for the owner: list of booking requests with buttons to approve or reject"
+      },
+      "summary": {
+        "es": "Sistema para salones de belleza con agenda por profesional, citas que aprueba el administrador, pagos con recibo y app móvil para clientas.",
+        "en": "Software for beauty salons with a per-stylist schedule, owner-approved bookings, payments with receipts and a mobile app for clients."
+      },
+      "result": {
+        "es": "",
+        "en": ""
       }
     },
     {
@@ -122,7 +130,85 @@ window.SITE = {
       "image": "img/subidas/sgc-inicio.jpg",
       "phone": "",
       "phone2": "",
-      "gallery": [],
+      "gallery": [
+        {
+          "image": "img/subidas/sgc-vender.jpg",
+          "cap": {
+            "es": "Vender",
+            "en": "Sell"
+          },
+          "alt": {
+            "es": "Pantalla Vender del SGC: venta por producto con código de barras, venta rápida y lista de ventas del día",
+            "en": "SGC Sell screen: sale by product with barcode, quick sale and today's sales list"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-pedidos.jpg",
+          "cap": {
+            "es": "Pedidos",
+            "en": "Orders"
+          },
+          "alt": {
+            "es": "Lista de pedidos del SGC con filtros por pulpería, ruta y fecha, y el detalle del pedido seleccionado",
+            "en": "SGC orders list with filters by store, route and date, and the selected order's detail"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-cobros.jpg",
+          "cap": {
+            "es": "Cobros",
+            "en": "Payments"
+          },
+          "alt": {
+            "es": "Pantalla de cobros del SGC: saldo por cobrar de cada pulpería y formulario para registrar un abono",
+            "en": "SGC payments screen: each store's balance due and a form to record a payment"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-caja.jpg",
+          "cap": {
+            "es": "Cierre de caja",
+            "en": "Cash close"
+          },
+          "alt": {
+            "es": "Cierre de caja del SGC: efectivo esperado y entregado por cada repartidor, con botón para cerrar caja",
+            "en": "SGC cash close: expected and handed-in cash for each driver, with a close button"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-reportes.jpg",
+          "cap": {
+            "es": "Reportes",
+            "en": "Reports"
+          },
+          "alt": {
+            "es": "Reportes del SGC: totales de la semana, ventas por día y botón para exportar a Excel",
+            "en": "SGC reports: weekly totals, sales per day and an Excel export button"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-respaldos.jpg",
+          "cap": {
+            "es": "Respaldos",
+            "en": "Backups"
+          },
+          "alt": {
+            "es": "Copias de seguridad del SGC: respaldo en Google Drive, respaldo en la PC y lista de respaldos para restaurar",
+            "en": "SGC backups: Google Drive backup, local backup and a list of backups to restore"
+          }
+        },
+        {
+          "image": "img/subidas/sgc-varias-pcs.jpg",
+          "cap": {
+            "es": "Varias PC",
+            "en": "Several PCs"
+          },
+          "alt": {
+            "es": "Pantalla para usar el SGC en varias PC: cuál es la PC principal y cómo conectar las demás",
+            "en": "Screen for using SGC on several PCs: which one is the main PC and how to connect the others"
+          }
+        }
+      ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
         "version": "0.2.0",
@@ -148,7 +234,19 @@ window.SITE = {
         "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGC%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
       },
       "demo": "",
-      "repo": ""
+      "repo": "",
+      "summary": {
+        "es": "Sistema para distribuidoras y pulperías: pedidos, entregas, crédito, cobros, venta en mostrador y cierre de caja, con o sin internet.",
+        "en": "Software for distributors and corner stores: orders, deliveries, credit, payments, counter sales and cash close, with or without internet."
+      },
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "Pantalla de inicio del SGC con pedidos del día, avisos de inventario y accesos rápidos",
+        "en": "SGC home screen with today's orders, inventory alerts and quick links"
+      }
     },
     {
       "title": {
@@ -166,6 +264,14 @@ window.SITE = {
       "imageAlt": {
         "es": "Claustro en el celular: asistente de IA para docentes que revisa, planifica y organiza el material de clase",
         "en": "Claustro on a phone: an AI assistant for teachers that reviews, plans and organizes class material"
+      },
+      "summary": {
+        "es": "Asistente de IA para docentes universitarios: cada docente conecta su propia cuenta de Gemini y sus conversaciones quedan registradas.",
+        "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged."
+      },
+      "result": {
+        "es": "",
+        "en": ""
       }
     },
     {
@@ -180,7 +286,11 @@ window.SITE = {
       "stack": "React, Vite",
       "image": "img/subidas/506060-1795162133405.jpg",
       "demo": "https://www.nutrisevm.com/",
-      "repo": ""
+      "repo": "",
+      "result": {
+        "es": "",
+        "en": ""
+      }
     },
     {
       "title": {
@@ -194,7 +304,11 @@ window.SITE = {
       "stack": "React, Vite",
       "image": "img/subidas/506062-1795162255724.jpg",
       "demo": "https://facristh.com/",
-      "repo": ""
+      "repo": "",
+      "result": {
+        "es": "",
+        "en": ""
+      }
     },
     {
       "title": {
@@ -276,6 +390,14 @@ window.SITE = {
       "phone2Alt": {
         "es": "Copy Count en el celular: estadísticas con el total de copias, gráfico de copias por día y comparación entre impresoras",
         "en": "Copy Count on a phone: statistics with total copies, a copies-per-day chart and a printer comparison"
+      },
+      "summary": {
+        "es": "Herramienta gratuita y de código abierto para contar las copias de tus impresoras y exportarlas a Excel.",
+        "en": "Free, open source tool to count your printers' copies and export them to Excel."
+      },
+      "result": {
+        "es": "",
+        "en": ""
       }
     }
   ],
@@ -642,7 +764,8 @@ window.SITE = {
     "experiencia": true,
     "contacto": true,
     "ctaBand": true,
-    "stickyCta": true
+    "stickyCta": true,
+    "testimonials": false
   },
   "ui": {
     "es": {
@@ -695,5 +818,7 @@ window.SITE = {
       "cv": "Download CV",
       "tapHint": "Hover or tap a skill to see more."
     }
-  }
+  },
+  "stats": [],
+  "testimonials": []
 };

@@ -37,7 +37,10 @@ window.SITE_DEFAULTS = {
       contactTitle: "Hablemos de tu proyecto", contactAlt: "Otras formas de contacto",
       brief: "Para empezar, cuéntame:", briefItems: ["A qué se dedica tu negocio.", "Qué quieres lograr con la web, el sistema o la app.", "Si tienes una fecha en mente."],
       menu: "Menú", close: "Cerrar menú", themeDark: "Activar modo oscuro", themeLight: "Activar modo claro", langSwitch: "View in English", sections: "Secciones",
-      empty: "Pronto agregaré contenido aquí.", noWa: "Escríbeme por correo"
+      empty: "Pronto agregaré contenido aquí.", noWa: "Escríbeme por correo",
+      testimonialsTitle: "Lo que dicen mis clientes", seeProject: "Ver el proyecto",
+      svcBtn: "Cotizar por WhatsApp", svcIncludes: "Incluye", svcTime: "Tiempo estimado", waService: "Hola, me interesa: {servicio}",
+      caseClient: "Cliente", caseResult: "Resultado", caseYear: "Año", caseDetails: "Ver detalles técnicos"
     },
     en: {
       nav: { inicio: "Home", sobre: "About", proyectos: "Projects", habilidades: "Skills", experiencia: "Experience", contacto: "Contact" },
@@ -74,8 +77,21 @@ window.SITE_DEFAULTS = {
       contactTitle: "Let's talk about your project", contactAlt: "Other ways to reach me",
       brief: "To get started, tell me:", briefItems: ["What your business does.", "What you want the website, system or app to achieve.", "Whether you have a date in mind."],
       menu: "Menu", close: "Close menu", themeDark: "Switch to dark mode", themeLight: "Switch to light mode", langSwitch: "Ver en español", sections: "Sections",
-      empty: "Content coming soon.", noWa: "Email me"
+      empty: "Content coming soon.", noWa: "Email me",
+      testimonialsTitle: "What my clients say", seeProject: "See the project",
+      svcBtn: "Get a quote on WhatsApp", svcIncludes: "Includes", svcTime: "Estimated time", waService: "Hi, I'm interested in: {servicio}",
+      caseClient: "Client", caseResult: "Result", caseYear: "Year", caseDetails: "See technical details"
     }
+  },
+  contactForm: {
+    enabled: true,
+    title: { es: "Pide tu cotización", en: "Request your quote" },
+    intro: { es: "Tres datos y se abre WhatsApp con tu mensaje listo para enviar.", en: "Three details and WhatsApp opens with your message ready to send." },
+    business: { es: "Tu negocio", en: "Your business" },
+    need: { es: "Qué necesitas", en: "What you need" },
+    name: { es: "Tu nombre o WhatsApp", en: "Your name or WhatsApp" },
+    button: { es: "Enviar por WhatsApp", en: "Send on WhatsApp" },
+    template: { es: "Hola, soy {nombre}. Mi negocio: {negocio}. Necesito: {necesidad}", en: "Hi, I'm {nombre}. My business: {negocio}. I need: {necesidad}" }
   },
   theme: {
     dark: { accent: "#28C8E8", accent2: "#8060F0", bg: "#070B16" },
