@@ -76,6 +76,24 @@ window.SITE = {
       "image": "img/subidas/sge-pc-agenda.jpg",
       "phone": "img/subidas/sge-movil-cliente.jpg",
       "phone2": "img/subidas/sge-movil-admin.jpg",
+      "download": {
+        "repo": "slevenlio27/SlevenLio27",
+        "tag": "sge-v{v}",
+        "version": "0.1.0",
+        "file": "SGE_{v}_x64-setup.exe",
+        "label": {
+          "es": "Descargar prueba gratis",
+          "en": "Download the free trial"
+        },
+        "note": {
+          "es": "Es el programa completo: agenda por profesional con aviso de choques, citas, clientas, servicios y precios, pagos con recibo, productos y respaldos. La prueba dura 14 días desde que lo instalas y no pide tarjeta ni registro. Después se sigue usando con una licencia; tus datos no se borran. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
+          "en": "It's the full program: per-stylist schedule with conflict alerts, bookings, clients, services and prices, payments with receipts, products and backups. The trial lasts 14 days from installation and needs no card or sign-up. After that it keeps working with a license; your data is never deleted. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
+        },
+        "meta": {
+          "es": "31 MB · en español",
+          "en": "31 MB · Spanish only"
+        }
+      },
       "cta": {
         "label": {
           "es": "Pedir demo por WhatsApp",
