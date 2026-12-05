@@ -101,7 +101,7 @@ window.SITE_DEFAULTS = {
     { id: "web", label: "Sitio web" }, { id: "sistema", label: "Sistema" }, { id: "movil", label: "App móvil" }, { id: "tienda", label: "Tienda" },
     { id: "panel", label: "Panel / reportes" }, { id: "nube", label: "Nube" }, { id: "auto", label: "Automatización" }, { id: "chat", label: "Atención / chat" }
   ],
-  fx: { particles: true, typer: true, preview: { mode: "slide", seconds: 5 } },
+  fx: { particles: true, typer: true, brandIcons: true, preview: { mode: "slide", seconds: 5 } },
   /* Texto corto bajo el título de cada grupo en Habilidades («lo que construyo con esto»). Se cambia en admin > Habilidades. */
   skills: {
     display: "tags",
