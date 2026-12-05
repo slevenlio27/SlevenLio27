@@ -365,6 +365,7 @@
         + cff("Título", "title") + cff("Texto de apoyo", "intro", true) + `<div class="grid2">` + cff("Etiqueta: negocio", "business") + cff("Etiqueta: necesidad", "need") + cff("Etiqueta: nombre", "name") + cff("Texto del botón", "button") + `</div>` + `<div class="grid2">` + cff("Ejemplo en el campo negocio", "phBusiness") + cff("Ejemplo en el campo necesidad", "phNeed") + cff("Ejemplo en el campo nombre", "phName") + `</div>` + cff("Plantilla del mensaje", "template", true);
       h += `<p class="group-title">Currículum (PDF)</p>${state.contact.cv ? `<p class="hint">${esc(state.contact.cvName || "CV.pdf")}</p>` : ""}` + upload("Subir PDF", "contact.cv", "application/pdf");
       h += `<p class="group-title">Redes</p><p class="hint">Para WhatsApp usa https://wa.me/ seguido de tu número con código de país.</p>`;
+      h += `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Íconos con colores de marca <input type="checkbox" data-fx="brandIcons"${state.fx && state.fx.brandIcons === false ? "" : " checked"}></label>`;
       (state.socials || []).forEach((s, i, a) => {
         h += `<div class="row social"><select aria-label="Red" data-path="socials.${i}.type">${Object.keys(SOCIAL_TYPES).map(k => `<option value="${k}"${s.type === k ? " selected" : ""}>${SOCIAL_TYPES[k]}</option>`).join("")}</select>
           <input type="text" inputmode="url" aria-label="Enlace" data-path="socials.${i}.url" value="${esc(s.url)}" placeholder="${s.type === "email" ? "tu@correo.com" : "https://"}">
