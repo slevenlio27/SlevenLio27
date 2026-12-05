@@ -149,41 +149,30 @@ main { flex: 1; }
 .hero-trust svg { color: var(--accent-text); width: 1em; height: 1em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-/* collage de capturas reales: el elemento memorable */
-.collage { position: relative; aspect-ratio: 1 / .9; }
-.collage .device { position: absolute; margin: 0; }
-.collage .c-wide { top: 4%; left: 0; width: 92%; }
-.collage .c-tall { width: 29%; }
-.collage .c-tall-1 { right: 0; bottom: 0; }
-.collage .c-tall-2 { right: 25%; bottom: 0; z-index: 2; }
-.collage:has(.c-tall-2) .c-tall-1 { bottom: 7%; }
-.collage.phones { aspect-ratio: 1 / .84; }
-.collage.phones .device { width: 33%; top: 9%; }
-.collage.phones .c-left { left: 2%; transform: rotate(-4deg); }
-.collage.phones .c-right { right: 2%; transform: rotate(4deg); }
-.collage.phones .c-mid { left: 31.5%; width: 37%; top: 0; z-index: 2; }
-.collage.phones .c-mid:only-child { left: 31.5%; }
-.ready .collage .device { animation: settle .9s cubic-bezier(.2, .8, .2, 1) both; }
-.ready .collage .c-tall-1 { animation-delay: .12s; }
-.ready .collage .c-tall-2 { animation-delay: .24s; }
-.ready .collage.phones .c-left { animation-name: settle-left; animation-delay: .12s; }
-.ready .collage.phones .c-right { animation-name: settle-right; animation-delay: .24s; }
-/* al pasar el cursor, la captura sube al primer plano y las demás se atenúan.
-   Usa las propiedades individuales scale/translate para no chocar con la animación de entrada (transform). */
-@media (hover: hover) and (pointer: fine) {
-  .collage .device { transition: scale .45s cubic-bezier(.2, .8, .2, 1), translate .45s cubic-bezier(.2, .8, .2, 1), filter .35s ease; cursor: pointer; }
-  .collage .device:hover { z-index: 6; scale: 1.14; translate: 0 -3%; }
-  .collage .device:hover.browser, .collage .device:hover .browser, .collage .device.phone:hover { box-shadow: 0 30px 70px -18px rgba(40, 200, 232, .45), 0 0 0 1px rgba(40, 200, 232, .55); }
-  .collage:has(.device:hover) .device:not(:hover) { scale: .95; filter: brightness(.62) saturate(.8); }
-}
-@media (hover: none) {
-  .collage .device { transition: scale .45s cubic-bezier(.2, .8, .2, 1), translate .45s cubic-bezier(.2, .8, .2, 1), filter .35s ease; }
-  .collage .device.is-front { z-index: 6; scale: 1.14; translate: 0 -3%; }
-  .collage .device.is-front.phone, .collage .device.is-front.browser { box-shadow: 0 30px 70px -18px rgba(40, 200, 232, .45), 0 0 0 1px rgba(40, 200, 232, .55); }
-  .collage.has-front .device:not(.is-front) { scale: .95; filter: brightness(.62) saturate(.8); }
-}
-@keyframes settle-left { from { opacity: 0; transform: translateY(28px) rotate(-4deg); } to { opacity: 1; transform: rotate(-4deg); } }
-@keyframes settle-right { from { opacity: 0; transform: translateY(28px) rotate(4deg); } to { opacity: 1; transform: rotate(4deg); } }
+/* vista previa de la portada: un marco de navegador que muestra cada proyecto */
+.pv { --pv-ease: cubic-bezier(.23, 1, .32, 1); width: 100%; }
+.pv-frame { width: 100%; }
+.pv-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tint); }
+.pv-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.pv-slide.is-active { opacity: 1; z-index: 2; }
+.pv-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transform-origin: 50% 20%; }
+.pv-slide img.tall { height: auto; bottom: auto; object-fit: initial; }
+.pv-title { transition: opacity .16s ease-out; }
+.pv-title.is-swap { opacity: 0; }
+.pv .browser-bar span.pv-title { max-width: 80%; }
+.pv[data-mode="slide"] .pv-slide { transform: translate3d(14%, 0, 0); transition: transform .68s var(--pv-ease), opacity .34s ease-out; }
+.pv[data-mode="slide"] .pv-slide.is-active { transform: none; }
+.pv[data-mode="slide"] .pv-slide.is-prev { opacity: 0; transform: translate3d(-12%, 0, 0) scale(.9); z-index: 1; }
+.pv[data-mode="fade"] .pv-slide { transition: opacity .9s ease; }
+.pv[data-mode="scroll"] .pv-slide { transition: opacity .6s ease; }
+.pv-dots { display: flex; gap: 8px; margin-top: 10px; }
+.pv-dot { flex: 1 1 0; min-width: 0; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; border-radius: 6px; }
+.pv-track { position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; transition: background-color .2s ease; }
+.pv-fill { display: block; height: 100%; border-radius: inherit; background: var(--cta-bg); transform: scaleX(0); transform-origin: left center; }
+.pv-dot.done .pv-fill, .pv-manual .pv-dot[aria-current="true"] .pv-fill { transform: scaleX(1); }
+.pv-dot:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pv-dot:hover .pv-track { background: color-mix(in srgb, var(--pine) 35%, var(--line)); } }
+.ready .pv { animation: settle .9s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes settle { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
 /* marcos */
@@ -351,7 +340,7 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 /* ---------- adaptable ---------- */
 @media (max-width: 980px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  .collage { max-width: 620px; width: 100%; margin-inline: auto; }
+  .pv { max-width: 680px; margin-inline: auto; }
   .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
   .process li:nth-child(2n)::after { display: none; }
   .case, .case.flip { grid-template-columns: minmax(0, 1fr); }
@@ -421,12 +410,6 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 .dl-list { margin-top: 4px; }
 .dl-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--muted); font-size: .92rem; text-underline-offset: 3px; }
 .dl-all:hover { color: var(--ink); }
-
-/* ---------- inicio: la vista previa rota sola ---------- */
-@keyframes swap-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes swap-out { from { opacity: 1; } to { opacity: 0; } }
-.ready .collage .device.is-in { animation: swap-in .5s ease both; }
-.ready .collage .device.is-out { animation: swap-out .28s ease both; }
 
 /* ---------- proyectos: carrusel ---------- */
 .carousel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }

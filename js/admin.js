@@ -280,6 +280,10 @@
       h += `<p class="group-title">Animaciones de la portada</p><p class="hint">Se apagan solas en el celular y para quien tiene activado «reducir movimiento».</p>`
         + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:8px">Fondo de partículas (solo en computadora) <input type="checkbox" data-fx="particles"${state.fx && state.fx.particles === false ? "" : " checked"}></label>`
         + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Frase que se escribe y borra <input type="checkbox" data-fx="typer"${state.fx && state.fx.typer === false ? "" : " checked"}></label>`;
+      const pvc = (state.fx && state.fx.preview) || {}, pvm = pvc.mode || "slide";
+      h += `<p class="group-title">Vista previa de proyectos</p><p class="hint">El marco de navegador de la portada muestra la captura de cada proyecto, uno tras otro. Elige qué proyectos aparecen con «Mostrar en la portada» en la pestaña Proyectos. Con «reducir movimiento» no cambia sola.</p>`
+        + `<div class="grid2"><div class="field"><label>Animación de la vista previa</label><select data-fxp="mode">${[["slide", "Deslizar con profundidad (recomendada)"], ["fade", "Fundido cruzado con zoom suave"], ["scroll", "Desplazamiento vertical (capturas altas)"], ["none", "Sin animación"]].map(([v, l]) => `<option value="${v}"${pvm === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>`
+        + `<div class="field"><label>Segundos entre proyectos (3 a 15)</label><input type="number" min="3" max="15" step="1" data-fxp="seconds" value="${esc(pvc.seconds || 5)}"></div></div>`;
       h += `<p class="group-title">Frase animada</p><p class="hint">Aparece bajo el titular: «inicio» + una palabra que se escribe y borra.</p>` + uf("Inicio de la frase", "rotorPre")
         + `<div class="field"><label>Palabras (una por línea)${tag()}</label><textarea data-list="${uiPath("rotor")}">${esc((get(uiPath("rotor")) || []).join("\n"))}</textarea></div>`;
       h += `<p class="group-title">Servicios</p>` + uf("Título de la sección", "servicesTitle") + `<p class="hint">Cada servicio puede mostrar qué incluye, precio, tiempo y un botón de WhatsApp con el mensaje ya escrito. Lo que dejes vacío no se muestra. Estos datos se escriben por idioma.</p>` + listEditor("services", "", "Servicio", true);
@@ -302,7 +306,7 @@
           + pf("Enlace a la demo", `projects.${i}.demo`, "url", "https://") + pf("Enlace al código", `projects.${i}.repo`, "url", "https://")
           + tf("Botón extra: texto (opcional)", `projects.${i}.cta.label`, false, "Pedir demo por WhatsApp") + pf("Botón extra: enlace", `projects.${i}.cta.url`, "url", "https://wa.me/505…")
           + `<p class="lbl">Ícono (opcional)</p><p class="hint">Aparece junto al nombre. Se recorta cuadrado.</p>` + upload("Subir ícono", `projects.${i}.icon`, "image/*")
-          + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*") + tf("Descripción de la captura (accesibilidad, opcional)", `projects.${i}.imageAlt`, false, "Captura de pantalla de…")
+          + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*") + `<label class="toggle" style="border:0;padding:0;gap:8px;margin:8px 0">Mostrar en la portada (vista previa de Inicio; necesita captura) <input type="checkbox" data-show="projects.${i}.inHero"${p.inHero === false ? "" : " checked"}></label>` + tf("Descripción de la captura (accesibilidad, opcional)", `projects.${i}.imageAlt`, false, "Captura de pantalla de…")
           + `<p class="lbl">Capturas del celular (opcional)</p><p class="hint">Si el proyecto también tiene versión móvil, aparecen en teléfonos junto a la captura principal.</p>`
           + upload("Subir captura del celular", `projects.${i}.phone`, "image/*") + tf("Descripción de la 1.ª captura del celular (accesibilidad)", `projects.${i}.phoneAlt`) + upload("Subir otra del celular", `projects.${i}.phone2`, "image/*") + tf("Descripción de la 2.ª captura del celular (accesibilidad)", `projects.${i}.phone2Alt`)
           + `<p class="lbl">Más pantallas (opcional)</p><p class="hint">Miniaturas debajo de la captura principal; al tocarlas se ven en grande.</p>`
@@ -437,6 +441,12 @@
   function onChange(e) {
     const el = e.target;
     if ("formEnabled" in el.dataset) { set("contact.form.enabled", el.checked); changed(); return; }
+    if (el.dataset.fxp) {
+      state.fx = state.fx || {}; state.fx.preview = state.fx.preview || {};
+      state.fx.preview[el.dataset.fxp] = el.dataset.fxp === "seconds" ? Math.min(15, Math.max(3, parseInt(el.value, 10) || 5)) : el.value;
+      if (el.dataset.fxp === "seconds") el.value = state.fx.preview.seconds;
+      changed(); return;
+    }
     if (el.dataset.fx) { state.fx = state.fx || {}; state.fx[el.dataset.fx] = el.checked; changed(); return; }
     if (el.dataset.svc) {
       const i = +el.dataset.i, langs = ["es", "en"];
@@ -451,7 +461,7 @@
   const blank = {
     stats: () => ({ value: "", label: L() }),
     testimonials: () => ({ name: "", role: L(), quote: L(), photo: "", project: "" }),
-    projects: () => ({ title: L("Nuevo proyecto"), desc: L(), stack: "", image: "", phone: "", phone2: "", demo: "", repo: "" }),
+    projects: () => ({ title: L("Nuevo proyecto"), desc: L(), stack: "", image: "", inHero: true, phone: "", phone2: "", demo: "", repo: "" }),
     experience: () => ({ period: L(), role: L("Nuevo rol"), place: L(), desc: L() }),
     "skills.tech.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L(), show: true }),
     "skills.tools.items": () => ({ n: L("Nueva"), lvl: 2, years: "", note: L(), show: true }),
