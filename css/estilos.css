@@ -206,6 +206,7 @@ main { flex: 1; }
 .block-title { font-size: clamp(1.6rem, 2.6vw, 2.25rem); letter-spacing: -.02em; max-width: 24ch; }
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 28px); margin-top: 36px; align-items: stretch; }
 .services > li { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: clamp(22px, 2.4vw, 30px); box-shadow: var(--shadow-card); }
+.services > li { transition: transform .22s cubic-bezier(.23, 1, .32, 1), box-shadow .22s cubic-bezier(.23, 1, .32, 1), border-color .22s ease; }
 .services > li.svc-featured { border: 1.5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--cta-bg) border-box; box-shadow: var(--shadow); }
 .svc-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: var(--tint); color: var(--pine); }
 .svc-icon svg { width: 24px; height: 24px; }
@@ -228,6 +229,13 @@ main { flex: 1; }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .cta-lead { margin-top: 12px; max-width: 46ch; color: var(--band-muted); }
 
+/* Tarjetas de servicios: acercamiento al pasar el cursor o enfocar con teclado (solo con puntero fino). */
+@media (hover: hover) and (pointer: fine) {
+  .services > li:hover, .services > li:focus-within { transform: scale(1.03); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+  .services > li.svc-featured:hover, .services > li.svc-featured:focus-within { border-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .services > li:hover, .services > li:focus-within { transform: none; } }
+
 /* pie: solo redes */
 .site-footer { border-top: 1px solid var(--line); }
 .cta-band + .site-footer { border-top: 0; }
@@ -235,7 +243,27 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 .footer-row { display: flex; justify-content: center; padding-block: 28px; }
 .socials { display: flex; gap: 10px; }
 .socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--ink); }
+.socials a { transition: background-color .2s ease, border-color .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1); }
 .socials a:hover { border-color: var(--ink); }
+/* Íconos con colores de marca (interruptor «Íconos con colores de marca» en admin) */
+.socials.brand a { --brand: var(--pine); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 38%, var(--line)); }
+.socials.brand a[data-net="whatsapp"] { --brand: #25D366; }
+.socials.brand a[data-net="facebook"] { --brand: #1877F2; }
+.socials.brand a[data-net="instagram"] { --brand: #E4405F; }
+.socials.brand a[data-net="linkedin"] { --brand: #0A66C2; }
+.socials.brand a[data-net="youtube"] { --brand: #FF0000; }
+.socials.brand a[data-net="tiktok"] { --brand: #FE2C55; }
+.socials.brand a[data-net="github"], .socials.brand a[data-net="x"] { --brand: var(--ink); }
+.socials.brand a[data-net="tiktok"] svg { filter: drop-shadow(1.2px 1px 0 #25F4EE); }
+:root[data-theme="light"] .socials.brand a[data-net="whatsapp"] { --brand: #139A48; }
+:root:not([data-theme="light"]) .socials.brand a[data-net="facebook"] { --brand: #4599FF; }
+:root:not([data-theme="light"]) .socials.brand a[data-net="linkedin"] { --brand: #4DA3E8; }
+:root[data-theme="light"] .socials.brand a[data-net="tiktok"] { --brand: #0B1020; }
+:root[data-theme="light"] .socials.brand a[data-net="tiktok"] svg { filter: drop-shadow(1.2px 1px 0 #FE2C55); }
+:root:not([data-theme="light"]) .socials.brand a[data-net="tiktok"] { --brand: #FFFFFF; }
+:root:not([data-theme="light"]) .socials.brand a[data-net="tiktok"] svg { filter: drop-shadow(1.2px 1px 0 #FE2C55) drop-shadow(-1px -.5px 0 #25F4EE); }
+.socials.brand a:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
+@media (hover: hover) and (pointer: fine) { .socials.brand a:hover { transform: translateY(-2px); } }
 
 /* ---------- páginas internas ---------- */
 .page-head { padding-block: clamp(40px, 7vw, 88px) clamp(28px, 4vw, 48px); }
