@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mx8l0zt2",
+  "v": "mx9s4y9r",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -15,7 +15,7 @@ window.SITE = {
     "en": "I’m from Estelí and I love technology. I’m a charismatic, enthusiastic person, passionate about building and contributing to the community that creates tools to make everyday life easier."
   },
   "footer": {
-    "es": "© Emilio Monzón",
+    "es": "SlevenLio27",
     "en": "© Emilio Monzón"
   },
   "share": {
@@ -132,12 +132,12 @@ window.SITE = {
       },
       "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
       "icon": "img/subidas/sgc-icono.png",
-      "image": "img/subidas/sgc-inicio.jpg",
+      "image": "img/subidas/sgc-laptop-celular-cuadrado-1796435736104.jpg",
       "phone": "",
       "phone2": "",
       "gallery": [
         {
-          "image": "img/subidas/sgc-vender.jpg",
+          "image": "",
           "cap": {
             "es": "Vender",
             "en": "Sell"
@@ -148,7 +148,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-pedidos.jpg",
+          "image": "",
           "cap": {
             "es": "Pedidos",
             "en": "Orders"
@@ -159,7 +159,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-cobros.jpg",
+          "image": "",
           "cap": {
             "es": "Cobros",
             "en": "Payments"
@@ -170,7 +170,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-caja.jpg",
+          "image": "",
           "cap": {
             "es": "Cierre de caja",
             "en": "Cash close"
@@ -181,7 +181,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-reportes.jpg",
+          "image": "",
           "cap": {
             "es": "Reportes",
             "en": "Reports"
@@ -192,7 +192,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-respaldos.jpg",
+          "image": "",
           "cap": {
             "es": "Respaldos",
             "en": "Backups"
@@ -203,7 +203,7 @@ window.SITE = {
           }
         },
         {
-          "image": "img/subidas/sgc-varias-pcs.jpg",
+          "image": "",
           "cap": {
             "es": "Varias PC",
             "en": "Several PCs"
@@ -268,7 +268,7 @@ window.SITE = {
         "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged. Includes an admin panel and runs live on Railway."
       },
       "stack": "FastAPI, React, Vite, Supabase, Gemini",
-      "image": "img/subidas/claustro-movil.jpg",
+      "image": "img/subidas/pc-1-inicio-1796436119672.jpg",
       "demo": "https://mi-agente-didactico-production.up.railway.app",
       "repo": "",
       "imageAlt": {
@@ -287,7 +287,8 @@ window.SITE = {
       "industry": {
         "es": "Educación",
         "en": ""
-      }
+      },
+      "phone": "img/subidas/movil-1-inicio-1796436128285.jpg"
     },
     {
       "title": {
@@ -299,13 +300,19 @@ window.SITE = {
         "en": "Supplement store with a shopping cart and booking for nutrition and sports psychology appointments."
       },
       "stack": "React, Vite",
-      "image": "img/subidas/506060-1795162133405.jpg",
+      "image": "img/subidas/nutrisev-portada-pc-1796436390491.jpg",
       "demo": "https://www.nutrisevm.com/",
       "repo": "",
       "result": {
         "es": "",
         "en": ""
-      }
+      },
+      "client": "Ninoska Muñoz",
+      "industry": {
+        "es": "Nutrición",
+        "en": ""
+      },
+      "phone": "img/subidas/nutrisev-portada-movil-1796436398355.jpg"
     },
     {
       "title": {
@@ -317,13 +324,18 @@ window.SITE = {
         "en": "Website for a Managua business that sells lumber wholesale and retail."
       },
       "stack": "React, Vite",
-      "image": "img/subidas/506062-1795162255724.jpg",
+      "image": "img/subidas/facristh-presentacion-escritorio-1796435507911.jpg",
       "demo": "https://facristh.com/",
       "repo": "",
       "result": {
         "es": "",
         "en": ""
-      }
+      },
+      "industry": {
+        "es": "Venta de Madera",
+        "en": ""
+      },
+      "phone": "img/subidas/facristh-presentacion-celular-vertical-1796435674695.jpg"
     },
     {
       "title": {
@@ -337,7 +349,7 @@ window.SITE = {
       "stack": "Go, SQLite, SNMP, JavaScript",
       "image": "img/subidas/copy-count-pc.jpg",
       "phone": "img/subidas/copy-count-movil-1.jpg",
-      "phone2": "img/subidas/copy-count-movil-2.jpg",
+      "phone2": "",
       "demo": "",
       "repo": "https://github.com/slevenlio27/copy-count",
       "features": [
@@ -771,24 +783,6 @@ window.SITE = {
         "es": "Desarrollando sitios web y apps móviles para nuevos clientes  ",
         "en": ""
       }
-    },
-    {
-      "period": {
-        "es": "Nov 2026 a la actualidad",
-        "en": ""
-      },
-      "role": {
-        "es": "SGE y SGC",
-        "en": ""
-      },
-      "place": {
-        "es": "SlevenLio27",
-        "en": ""
-      },
-      "desc": {
-        "es": "Desarrollo de sistemas para manejo y control en salones de bellas SGE, y distribuidoras y pulperías SGC",
-        "en": ""
-      }
     }
   ],
   "sections": {
@@ -829,15 +823,24 @@ window.SITE = {
       "services": [
         {
           "t": "Sitio web o tienda en línea",
-          "d": "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp."
+          "d": "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp.",
+          "icon": "web",
+          "featured": false,
+          "time": "2 a 3 semanas"
         },
         {
           "t": "Sistema con panel de administración",
-          "d": "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador."
+          "d": "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador.",
+          "icon": "sistema",
+          "featured": true,
+          "time": "1 mes"
         },
         {
           "t": "App Android",
-          "d": "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema."
+          "d": "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema.",
+          "icon": "movil",
+          "featured": false,
+          "time": "1 a 2 meses"
         }
       ],
       "process": [
@@ -859,10 +862,10 @@ window.SITE = {
         }
       ],
       "rotor": [
-        "sistemas a medida",
-        "sitios web",
-        "apps Android",
-        "automatizaciones"
+        "Sistemas a Medida",
+        "Sitios Web",
+        "Apps Android",
+        "Automatizaciones"
       ]
     },
     "en": {
@@ -892,15 +895,21 @@ window.SITE = {
       "services": [
         {
           "t": "Website or online store",
-          "d": "A site that shows your products or services, takes orders and connects you with customers on WhatsApp."
+          "d": "A site that shows your products or services, takes orders and connects you with customers on WhatsApp.",
+          "icon": "web",
+          "featured": false
         },
         {
           "t": "System with an admin panel",
-          "d": "Appointments, inventory, users or reports in a web system you manage yourself from the browser."
+          "d": "Appointments, inventory, users or reports in a web system you manage yourself from the browser.",
+          "icon": "sistema",
+          "featured": true
         },
         {
           "t": "Android app",
-          "d": "A mobile app with sign-in and cloud data, connected to your system."
+          "d": "A mobile app with sign-in and cloud data, connected to your system.",
+          "icon": "movil",
+          "featured": false
         }
       ],
       "process": [
