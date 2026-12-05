@@ -17,7 +17,7 @@
     skills: { display: ((window.SITE_DEFAULTS || {}).skills || {}).display || "tags", tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
     sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true, testimonials: false },
     theme: {},
-    fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true, brandIcons: true },
+    fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true, brandIcons: true, preview: { mode: "slide", seconds: 5 } },
     seo: (window.SITE_DEFAULTS || {}).seo || {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
@@ -286,54 +286,104 @@
 
   /* ---------- vistas ---------- */
   const withImage = () => state.projects.filter(p => src(p.image));
-  /* Vista previa de la página principal: tres capturas principales que rotan solas cada 3 s. */
-  const ROTATE_MS = 3000;
-  const collageSlots = shots => {
-    const wides = shots.filter(p => !isPortrait(src(p.image))), talls = shots.filter(p => isPortrait(src(p.image)));
-    const slots = [];
-    if (wides.length) {
-      slots.push({ cls: "c-wide", pool: wides, off: 0, rot: wides.length > 1 });
-      talls.slice(0, 2).forEach((_, k) => slots.push({ cls: "c-tall c-tall-" + (k + 1), pool: talls, off: k, rot: talls.length > Math.min(2, talls.length) }));
-    } else {
-      const fan = ["c-mid", "c-left", "c-right"];
-      shots.slice(0, 3).forEach((_, k) => slots.push({ cls: fan[k], pool: shots, off: k, rot: shots.length > Math.min(3, shots.length) }));
-    }
-    return slots;
+  /* Vista previa de la portada: un solo marco de navegador que muestra la captura de cada proyecto, uno tras otro.
+     Animación y segundos se eligen en el admin (fx.preview). Cada proyecto aparece salvo que tenga inHero === false. */
+  const PV_MODES = ["slide", "fade", "scroll", "none"];
+  const pvCfg = () => {
+    const p = (state.fx && state.fx.preview) || {};
+    const secs = Math.min(15, Math.max(3, parseFloat(p.seconds) || 5));
+    return { mode: PV_MODES.includes(p.mode) ? p.mode : "slide", ms: Math.round(secs * 1000) };
   };
-  let collage = [], rotStep = 0, rotStop = null, projIndex = 0;
+  const heroShots = () => withImage().filter(p => p.inHero !== false);
+  const previewHtml = list => {
+    if (!list.length) return "";
+    const cfg = pvCfg(), many = list.length > 1, u = ui();
+    const slides = list.map((p, i) => {
+      const img = src(p.image), title = t(p.title), r = ratios[img] || 0;
+      const alt = t(p.imageAlt) || ((lang === "es" ? "Captura de " : "Screenshot of ") + title);
+      const tall = cfg.mode === "scroll" && r > .7 ? " tall" : "";
+      return `<div class="pv-slide${i ? "" : " is-active"}" data-title="${esc(title)}"${i ? ' aria-hidden="true"' : ""}><span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span><img class="${tall.trim()}" src="${esc(img)}" alt="${esc(alt)}"${wh(img)} loading="${i ? "lazy" : "eager"}" decoding="async" onerror="this.remove()"></div>`;
+    }).join("");
+    const dots = many ? `<div class="pv-dots" role="group" aria-label="${esc(u.pvLabel)}">${list.map((p, i) => `<button class="pv-dot${i ? "" : " done"}" type="button" data-pv-go="${i}" aria-label="${esc(u.pvGo + t(p.title))}"${i ? "" : ' aria-current="true"'}><span class="pv-track"><span class="pv-fill"></span></span></button>`).join("")}</div>` : "";
+    return `<div class="pv" data-pv data-mode="${cfg.mode}" data-ms="${cfg.ms}">
+  <figure class="device browser pv-frame"><div class="browser-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="pv-title" data-pv-title aria-live="polite" aria-atomic="true">${esc(t(list[0].title))}</span></div>
+  <div class="pv-screen">${slides}</div></figure>${dots}</div>`;
+  };
+  let rotStop = null, projIndex = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const stopRotation = () => { if (rotStop) rotStop(); rotStop = null; };
   const startRotation = () => {
-    stopRotation(); rotStep = 0;
-    const box = document.querySelector("[data-collage]");
-    if (!box || reduceMotion.matches || !collage.some(s => s.rot)) return;
-    collage.forEach(s => s.pool.forEach(p => { const im = new Image(); im.src = src(p.image); }));
-    let hover = false, seen = true;
-    const onIn = () => { hover = true; }, onOut = () => { hover = false; };
-    // Se detiene al pasar el cursor, al tocar una captura (toque = primer plano), al enfocar con teclado, con la pestaña oculta o fuera de pantalla.
-    const canRun = () => !hover && seen && !document.hidden && !reduceMotion.matches && !box.classList.contains("has-front") && !box.contains(document.activeElement);
-    const swap = (i, delay) => {
-      const sl = collage[i], p = sl.pool[(sl.off + rotStep) % sl.pool.length];
-      setTimeout(() => {
-        const el = box.querySelector(`[data-slot="${i}"]`); if (!el) return;
-        el.classList.add("is-out");
-        setTimeout(() => {
-          const tmp = document.createElement("div");
-          tmp.innerHTML = shot(p, { cls: sl.cls + " is-in", eager: true, slot: i });
-          if (el.isConnected) el.replaceWith(tmp.firstElementChild);
-        }, 280);
-      }, delay);
+    stopRotation();
+    const box = document.querySelector("[data-pv]");
+    if (!box) return;
+    const slides = [...box.querySelectorAll(".pv-slide")], dots = [...box.querySelectorAll(".pv-dot")], title = box.querySelector("[data-pv-title]");
+    const n = slides.length; if (n < 2) return;
+    const mode = box.dataset.mode, ms = +box.dataset.ms || 5000, manual = reduceMotion.matches;
+    box.classList.toggle("pv-manual", manual);
+    heroShots().forEach(p => { const im = new Image(); im.src = src(p.image); });
+    let cur = 0, prog = null, titleTimer = 0, hover = false, focus = false, seen = true;
+    const imgAnims = new Map();
+    const canRun = () => !hover && !focus && seen && !document.hidden;
+    const sync = () => { const run = canRun(); if (prog) run ? prog.play() : prog.pause(); imgAnims.forEach(a => run ? a.play() : a.pause()); };
+    const setTitle = txt => {
+      clearTimeout(titleTimer);
+      if (manual || mode === "none") { title.textContent = txt; return; }
+      title.classList.add("is-swap");
+      titleTimer = setTimeout(() => { title.textContent = txt; title.classList.remove("is-swap"); }, 160);
     };
-    const timer = setInterval(() => {
-      if (!canRun()) return;
-      rotStep++;
-      // de atrás hacia adelante: así una captura nunca aparece dos veces a la vez
-      collage.forEach((sl, i) => { if (sl.rot) swap(i, (collage.length - 1 - i) * 140); });
-    }, ROTATE_MS);
+    const go = i => {
+      const prev = cur; cur = i;
+      if (prog) prog.cancel(); prog = null;
+      imgAnims.forEach((a, k) => { if (k !== i && k !== prev) { a.cancel(); imgAnims.delete(k); } });
+      if (imgAnims.has(i)) { imgAnims.get(i).cancel(); imgAnims.delete(i); }
+      slides.forEach((s, k) => {
+        s.classList.toggle("is-active", k === i);
+        s.classList.toggle("is-prev", k === prev && k !== i);
+        s.setAttribute("aria-hidden", k === i ? "false" : "true");
+      });
+      dots.forEach((d, k) => { d.classList.toggle("done", k < i || (manual && k === i)); if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      if (i !== prev) setTitle(slides[i].dataset.title);
+      if (manual) return;
+      const im = slides[i].querySelector("img");
+      if (im && mode === "fade") imgAnims.set(i, im.animate([{ transform: "scale(1)" }, { transform: "scale(1.07)" }], { duration: ms + 900, easing: "linear", fill: "forwards" }));
+      if (im && mode === "scroll" && im.classList.contains("tall")) {
+        const dy = im.offsetHeight - slides[i].clientHeight;
+        if (dy > 6) imgAnims.set(i, im.animate([{ transform: "translateY(0)", offset: 0 }, { transform: "translateY(0)", offset: .14 }, { transform: `translateY(${-dy}px)`, offset: .9 }, { transform: `translateY(${-dy}px)`, offset: 1 }], { duration: ms, easing: "cubic-bezier(.45, 0, .55, 1)", fill: "forwards" }));
+      }
+      const fill = dots[i].querySelector(".pv-fill");
+      prog = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: ms, easing: "linear", fill: "forwards" });
+      prog.finished.then(() => go((cur + 1) % n)).catch(() => {});
+      sync();
+    };
+    const onIn = () => { hover = true; sync(); }, onOut = () => { hover = false; sync(); };
+    const onFocusIn = e => { if (e.target.matches && e.target.matches(":focus-visible")) { focus = true; sync(); } };
+    const onFocusOut = () => { focus = false; sync(); };
+    const onVis = () => sync();
+    const onClick = e => { const b = e.target.closest("[data-pv-go]"); if (b) go(+b.dataset.pvGo); };
+    const onKey = e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const k = (cur + d + n) % n; go(k); dots[k].focus(); e.preventDefault();
+    };
     box.addEventListener("mouseenter", onIn); box.addEventListener("mouseleave", onOut);
-    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }) : null;
+    box.addEventListener("focusin", onFocusIn); box.addEventListener("focusout", onFocusOut);
+    box.addEventListener("click", onClick); box.addEventListener("keydown", onKey);
+    document.addEventListener("visibilitychange", onVis);
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }) : null;
     if (io) io.observe(box);
-    rotStop = () => { clearInterval(timer); box.removeEventListener("mouseenter", onIn); box.removeEventListener("mouseleave", onOut); if (io) io.disconnect(); };
+    const mq = () => { stopRotation(); startRotation(); };
+    reduceMotion.addEventListener && reduceMotion.addEventListener("change", mq);
+    dots.forEach((d, k) => { if (k) d.classList.remove("done"); });
+    go(0);
+    rotStop = () => {
+      clearTimeout(titleTimer);
+      if (prog) prog.cancel(); imgAnims.forEach(a => a.cancel());
+      box.removeEventListener("mouseenter", onIn); box.removeEventListener("mouseleave", onOut);
+      box.removeEventListener("focusin", onFocusIn); box.removeEventListener("focusout", onFocusOut);
+      box.removeEventListener("click", onClick); box.removeEventListener("keydown", onKey);
+      document.removeEventListener("visibilitychange", onVis);
+      reduceMotion.removeEventListener && reduceMotion.removeEventListener("change", mq);
+      if (io) io.disconnect();
+    };
   };
 
   /* ---------- animaciones: fondo vivo, texto que se escribe, contadores y barras ----------
@@ -544,10 +594,7 @@
 
   const views = {
     inicio() {
-      const u = ui(), slots = collageSlots(withImage());
-      collage = slots;
-      const figs = slots.map((sl, i) => shot(sl.pool[sl.off % sl.pool.length], { cls: sl.cls, eager: true, slot: i })).join("");
-      const collageHtml = !slots.length ? "" : `<div class="collage${slots[0].cls === "c-wide" ? "" : " phones"}" data-collage>${figs}</div>`;
+      const u = ui(), collageHtml = previewHtml(heroShots());
       const words = (u.rotor || []).filter(Boolean);
       const kicker = words.length ? `<p class="hero-kicker"><span aria-hidden="true">${esc(u.rotorPre)} <span class="rotor" data-rotor>${esc(words[0])}</span><span class="caret"></span></span><span class="visually-hidden">${esc(u.rotorPre + " " + words.join(", "))}.</span></p>` : "";
       return `
@@ -856,17 +903,6 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => l.remove());
     ["icon", "apple-touch-icon"].forEach(rel => { const l = document.createElement("link"); l.rel = rel; l.href = u; document.head.appendChild(l); });
   };
-  // En pantallas táctiles no hay "hover": un toque lleva la captura al primer plano, otro toque fuera la suelta.
-  document.addEventListener("click", e => {
-    if (!window.matchMedia("(hover: none)").matches) return;
-    const dev = e.target.closest(".collage .device"), col = dev && dev.closest(".collage");
-    document.querySelectorAll(".collage.has-front").forEach(c => { if (c !== col || (dev && dev.classList.contains("is-front"))) { c.classList.remove("has-front"); c.querySelectorAll(".is-front").forEach(d => d.classList.remove("is-front")); } });
-    if (dev && !dev.classList.contains("is-front") && col) {
-      col.classList.add("has-front");
-      col.querySelectorAll(".is-front").forEach(d => d.classList.remove("is-front"));
-      dev.classList.add("is-front");
-    }
-  });
   // Miniaturas de un proyecto: muestran esa pantalla en la captura principal.
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-shot]"), box = b && b.closest(".case-media"), img = box && box.querySelector(".browser-screen img");
