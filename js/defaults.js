@@ -10,7 +10,7 @@ window.SITE_DEFAULTS = {
       heroTitle: "Sitios web, sistemas y apps Android para tu negocio en Nicaragua.",
       heroLead: "Te acompaño desde la primera conversación hasta que tu proyecto está en línea, con alcance y costo acordados antes de empezar.",
       heroTrust: "Cotización sin costo · Respuesta en menos de 24 h",
-      wa: "Pide tu cotización por WhatsApp", seeWork: "Ver casos reales", live: "En línea",
+      wa: "Pide tu cotización por WhatsApp", seeWork: "Ver casos reales", pvLabel: "Proyectos de la portada", pvGo: "Ver el proyecto ", live: "En línea",
       rotorPre: "Desarrollo de", rotor: ["sistemas a medida", "sitios web", "apps Android", "automatizaciones"],
       statProjects: "proyectos", statReady: "en línea o para descargar", statTech: "tecnologías", techTitle: "Con qué los construyo", techOf: "de {n} proyectos", techOne: "de {n} proyecto",
       dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
@@ -50,7 +50,7 @@ window.SITE_DEFAULTS = {
       heroTitle: "Websites, systems and Android apps for your business in Nicaragua.",
       heroLead: "I'm with you from the first conversation until your project is live, with scope and cost agreed before we start.",
       heroTrust: "Free quote · Reply in under 24 h",
-      wa: "Request your quote on WhatsApp", seeWork: "See real cases", live: "Live",
+      wa: "Request your quote on WhatsApp", seeWork: "See real cases", pvLabel: "Homepage projects", pvGo: "Show project ", live: "Live",
       rotorPre: "I build", rotor: ["custom systems", "websites", "Android apps", "automations"],
       statProjects: "projects", statReady: "live or ready to download", statTech: "technologies", techTitle: "What I build them with", techOf: "of {n} projects", techOne: "of {n} project",
       dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
@@ -101,7 +101,7 @@ window.SITE_DEFAULTS = {
     { id: "web", label: "Sitio web" }, { id: "sistema", label: "Sistema" }, { id: "movil", label: "App móvil" }, { id: "tienda", label: "Tienda" },
     { id: "panel", label: "Panel / reportes" }, { id: "nube", label: "Nube" }, { id: "auto", label: "Automatización" }, { id: "chat", label: "Atención / chat" }
   ],
-  fx: { particles: true, typer: true },
+  fx: { particles: true, typer: true, preview: { mode: "slide", seconds: 5 } },
   /* Texto corto bajo el título de cada grupo en Habilidades («lo que construyo con esto»). Se cambia en admin > Habilidades. */
   skills: {
     display: "tags",
