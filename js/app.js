@@ -17,7 +17,7 @@
     skills: { display: ((window.SITE_DEFAULTS || {}).skills || {}).display || "tags", tech: { title: { es: "", en: "" }, items: [] }, tools: { title: { es: "", en: "" }, items: [] }, soft: { title: { es: "", en: "" }, items: [] } },
     sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true, testimonials: false },
     theme: {},
-    fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true },
+    fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true, brandIcons: true },
     seo: (window.SITE_DEFAULTS || {}).seo || {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
@@ -241,9 +241,9 @@
 </header>`;
   };
   const pageHead = (title, lead) => `<header class="page-head wrap"><h1>${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}</header>`;
-  const socials = cls => state.socials.filter(s => socialUrl(s)).length ? `<ul class="socials ${cls || ""}">${state.socials.filter(s => socialUrl(s)).map(s => {
+  const socials = cls => state.socials.filter(s => socialUrl(s)).length ? `<ul class="socials${(state.fx || {}).brandIcons === false ? "" : " brand"} ${cls || ""}">${state.socials.filter(s => socialUrl(s)).map(s => {
     const url = socialUrl(s), lbl = LABELS[s.type] || "Web";
-    return `<li><a href="${esc(url)}" aria-label="${lbl}"${/^mailto:/i.test(url) ? "" : ' target="_blank" rel="noopener"'}>${ICONS[s.type] || ICONS.web}</a></li>`;
+    return `<li><a href="${esc(url)}" aria-label="${lbl}" data-net="${esc(s.type)}"${/^mailto:/i.test(url) ? "" : ' target="_blank" rel="noopener"'}>${ICONS[s.type] || ICONS.web}</a></li>`;
   }).join("")}</ul>` : "";
   /* Bloque de cierre «Hablemos» (todas las páginas menos contacto). */
   const ctaBand = () => {
