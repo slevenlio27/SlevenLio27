@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mx9s4y9r",
+  "v": "mxb1l88f",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -97,7 +97,7 @@ window.SITE = {
       },
       "cta": {
         "label": {
-          "es": "Pedir demo por WhatsApp",
+          "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
         "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGE%2C%20el%20sistema%20para%20salones%20de%20belleza."
@@ -233,7 +233,7 @@ window.SITE = {
       },
       "cta": {
         "label": {
-          "es": "Pedir demo por WhatsApp",
+          "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
         "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGC%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
@@ -826,21 +826,24 @@ window.SITE = {
           "d": "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp.",
           "icon": "web",
           "featured": false,
-          "time": "2 a 3 semanas"
+          "time": "1 Mes",
+          "price": "Desde $100"
         },
         {
           "t": "Sistema con panel de administración",
           "d": "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador.",
           "icon": "sistema",
           "featured": true,
-          "time": "1 mes"
+          "time": "1 a 2 Meses",
+          "price": "Desde $400"
         },
         {
           "t": "App Android",
           "d": "Una aplicación móvil con inicio de sesión y datos en la nube, conectada a tu sistema.",
           "icon": "movil",
           "featured": false,
-          "time": "1 a 2 meses"
+          "time": "1 a 2 meses",
+          "price": "Desde $150"
         }
       ],
       "process": [
