@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxh3ggfi",
+  "v": "mxi1w62c",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -64,6 +64,66 @@ window.SITE = {
     }
   },
   "projects": [
+    {
+      "title": {
+        "es": "SoftPan · Sistema para panaderías y reposterías",
+        "en": "SoftPan · Bakery Management System"
+      },
+      "desc": {
+        "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos.",
+        "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups."
+      },
+      "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
+      "icon": "img/subidas/softpan-icono.png",
+      "image": "img/subidas/softpan-captura.jpg",
+      "phone": "",
+      "phone2": "",
+      "download": {
+        "repo": "slevenlio27/SlevenLio27",
+        "tag": "softpan-v{v}",
+        "version": "0.1.0",
+        "file": "SoftPan_{v}_x64-setup.exe",
+        "url": "descargas/SoftPan_{v}_x64-setup.exe",
+        "label": {
+          "es": "Descargar prueba gratis",
+          "en": "Download the free trial"
+        },
+        "note": {
+          "es": "Es el programa completo: recetas con costo por unidad, producción del día, mermas, fiado por pulpería, gastos del local y utilidad real. La prueba dura 15 días desde que lo instalas y no pide tarjeta ni registro. Después se sigue usando con una licencia; tus datos no se borran. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
+          "en": "It's the full program: recipes with cost per unit, daily production, waste, corner-store credit, shop expenses and real profit. The trial lasts 15 days from installation and needs no card or sign-up. After that it keeps working with a license; your data is never deleted. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
+        },
+        "meta": {
+          "es": "33 MB · en español",
+          "en": "33 MB · Spanish only"
+        }
+      },
+      "cta": {
+        "label": {
+          "es": "Pedir Licencia por WhatsApp",
+          "en": "Request a demo on WhatsApp"
+        },
+        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SoftPan%2C%20el%20sistema%20para%20panader%C3%ADas%20y%20reposter%C3%ADas."
+      },
+      "demo": "",
+      "repo": "",
+      "summary": {
+        "es": "Sistema para panaderías y reposterías: costo por receta, producción del día y mermas, fiado por pulpería y utilidad real con los gastos del local, sin internet y en córdobas.",
+        "en": "Software for bakeries and pastry shops: cost per recipe, daily production and waste, corner-store credit and real profit after shop expenses, offline and in córdobas."
+      },
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "SoftPan: pantalla de Producción del día con lo que conviene hornear, costo de cada pan en Recetas y utilidad real del mes en córdobas",
+        "en": "SoftPan: the Daily production screen with what to bake, each bread's cost in Recipes and the month's real profit in córdobas"
+      },
+      "year": "2026",
+      "industry": {
+        "es": "Panadería",
+        "en": "Bakery"
+      }
+    },
     {
       "title": {
         "es": "SGE · Sistema de Gestión Estética",
@@ -974,8 +1034,8 @@ window.SITE = {
         "en": "Projects · Websites, systems and apps · Emilio Monzón"
       },
       "desc": {
-        "es": "Proyectos reales: SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes, Nutrisev y Facristh.",
-        "en": "Real projects: SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
+        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes, Nutrisev y Facristh.",
+        "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
       }
     },
     "habilidades": {
