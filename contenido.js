@@ -83,6 +83,7 @@ window.SITE = {
         "tag": "softpan-v{v}",
         "version": "0.1.0",
         "file": "SoftPan_{v}_x64-setup.exe",
+        "url": "descargas/SoftPan_{v}_x64-setup.exe",
         "label": {
           "es": "Descargar prueba gratis",
           "en": "Download the free trial"
