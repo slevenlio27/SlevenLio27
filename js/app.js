@@ -132,6 +132,8 @@
     const r = releases[d.repo], name = d.repo.split("/")[1];
     const a = dlAsset(r, d, o); if (a) return { url: a.browser_download_url, tag: r.tag.replace(/^.*?(?=v\d)/, "") };
     const v = String(d.version || "").replace(/^v/, "");
+    // download.url (opcional, p. ej. "descargas/SoftPan_{v}_x64-setup.exe"): el instalador está en este mismo sitio.
+    if (d.url) return { url: String(d.url).replace(/\{v\}/g, v), tag: "v" + v };
     // download.tag (opcional, p. ej. "sge-v{v}") permite publicar varias apps en un mismo repositorio.
     const tag = d.tag ? String(d.tag).replace(/\{v\}/g, v) : "v" + v;
     return { url: `https://github.com/${d.repo}/releases/download/${tag}/${o.file(name, v)}`, tag: "v" + v };
