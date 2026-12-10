@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxb1l88f",
+  "v": "mxh3ggfi",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -827,7 +827,7 @@ window.SITE = {
           "icon": "web",
           "featured": false,
           "time": "1 Mes",
-          "price": "Desde $100"
+          "price": "Desde $200"
         },
         {
           "t": "Sistema con panel de administración",
@@ -843,7 +843,7 @@ window.SITE = {
           "icon": "movil",
           "featured": false,
           "time": "1 a 2 meses",
-          "price": "Desde $150"
+          "price": "Desde $250"
         }
       ],
       "process": [
