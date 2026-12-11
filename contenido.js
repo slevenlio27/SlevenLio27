@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxiwk8c4",
+  "v": "mxjk0ufl",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -72,7 +72,7 @@ window.SITE = {
       "key": "softpan",
       "rate": true,
       "downloadsBase": 0,
-      "downloadsSource": "clicks",
+      "downloadsSource": "contador",
       "desc": {
         "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos.",
         "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups."
