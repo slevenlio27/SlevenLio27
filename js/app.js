@@ -18,6 +18,7 @@
     sections: { sobre: true, proyectos: true, habilidades: true, experiencia: true, contacto: true, ctaBand: true, stickyCta: true, testimonials: false },
     theme: {},
     fx: (window.SITE_DEFAULTS || {}).fx || { particles: true, typer: true, brandIcons: true, preview: { mode: "slide", seconds: 5 } },
+    metrics: (window.SITE_DEFAULTS || {}).metrics || { stars: true, downloads: true, supabaseUrl: "", supabaseKey: "" },
     seo: (window.SITE_DEFAULTS || {}).seo || {},
     ui: (window.SITE_DEFAULTS || {}).ui || { es: {}, en: {} }
   };
@@ -142,9 +143,9 @@
     const l = dlLink(d, o);
     return `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span></a>${o.sub ? `<small class="dl-sub">${esc(o.sub)}</small>` : ""}</span>`;
   };
-  const fileBlock = (d, u) => {
+  const fileBlock = (d, u, p) => {
     const l = dlLink(d, fileOpt(d)), os = detectOS();
-    return `<div class="dl" data-dl>
+    return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
       <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span></div>
       ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
       ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
@@ -152,13 +153,13 @@
   };
   const downloadBlock = p => {
     const d = dlRepo(p); if (!d) return "";
-    if (d.file) return fileBlock(d, ui().dl);
+    if (d.file) return fileBlock(d, ui().dl, p);
     const u = ui().dl, os = detectOS(), l0 = dlLink(d, DL_OPTS[0]);
     const mine = DL_OPTS.filter(o => o.os === os), rest = DL_OPTS.filter(o => !mine.includes(o));
     const lead = os === "mobile" ? `<p class="dl-note">${esc(u.mobile)}</p>`
       : os === "other" ? `<p class="dl-note">${esc(u.other)}</p>`
       : `<div class="dl-main">${mine.map((o, i) => dlButton(d, o, os === "mac" || i === 0)).join("")}</div>${os === "mac" ? `<p class="dl-note">${esc(u.mac)}</p>` : ""}`;
-    return `<div class="dl" data-dl>
+    return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
       ${lead}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l0.tag)}</span> · ${esc(u.free)}</p>
       <details class="dl-more"${os === "mobile" || os === "other" ? " open" : ""}><summary>${esc(u.more)}</summary>
@@ -187,6 +188,173 @@
       .then(j => { if (j && j.tag_name && Array.isArray(j.assets)) { releases[d.repo] = { tag: j.tag_name, assets: j.assets }; refreshDownloads(); } })
       .catch(() => {});
   });
+
+  /* ---------- valoraciones y conteo de descargas ----------
+     Solo para proyectos con `key`. Valoraciones y conteo por clics viven en Supabase (RPC por fetch, sin librería);
+     el conteo «github» suma las descargas de los instaladores de las versiones publicadas.
+     Sin URL y clave de Supabase no se muestra ni se pide nada de valoraciones. El HTML generado (prerender) deja
+     los contenedores vacíos; se llenan aquí, al cargar la página. */
+  const MX_INSTALLER = /\.(exe|msi|dmg|appimage|deb|rpm|zip|apk|tar\.gz)$/i;
+  const mxPrerender = !!window.__PRERENDER__;
+  const mxCfg = () => {
+    const m = state.metrics || {}, url = String(m.supabaseUrl || "").trim().replace(/\/+$/, ""), key = String(m.supabaseKey || "").trim();
+    return { stars: m.stars !== false, downloads: m.downloads !== false, url: /^https:\/\/[^\s/]+/i.test(url) ? url : "", key };
+  };
+  const backend = () => { const c = mxCfg(); return c.url && c.key ? c : null; };
+  const pkey = p => { const k = String((p && p.key) || "").trim(); return /^[\w-]{1,60}$/.test(k) ? k : ""; };
+  const rateOn = p => !!pkey(p) && p.rate === true && mxCfg().stars && !!backend();
+  const dlSource = p => { const s = String(p.downloadsSource || "github"); return s === "clicks" || s === "none" ? s : "github"; };
+  const dlOn = p => !!pkey(p) && mxCfg().downloads && !!dlRepo(p) && dlSource(p) !== "none";
+  let mxWarned = false;
+  const mxWarn = e => { if (!mxWarned) { mxWarned = true; try { console.warn("[valoraciones] no disponible:", e && e.message ? e.message : e); } catch (x) {} } };
+  const rpc = (fn, body, extra) => {
+    const b = backend(); if (!b) return Promise.reject(new Error("sin backend"));
+    return fetch(`${b.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: b.key, Authorization: "Bearer " + b.key, "Content-Type": "application/json" }, body: JSON.stringify(body), ...(extra || {}) })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
+  };
+  const rowOf = r => { const x = Array.isArray(r) ? r[0] : r; return x && typeof x === "object" && x.proyecto ? { prom: x.promedio == null ? null : +x.promedio, votos: +x.votos || 0, desc: +x.descargas || 0 } : null; };
+  let summary = {}, summaryLoaded = false;
+  const fmt = (n, dec) => {
+    const loc = lang === "es" ? "es" : "en";
+    try { return new Intl.NumberFormat(loc, dec ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : { useGrouping: "always" }).format(n); }
+    catch (e) { try { return new Intl.NumberFormat(loc).format(n); } catch (x) { return String(n); } }
+  };
+  const loadSummary = () => {
+    if (mxPrerender || summaryLoaded || !backend() || !state.projects.some(p => pkey(p) && (rateOn(p) || (dlOn(p) && dlSource(p) === "clicks")))) return;
+    summaryLoaded = true;
+    rpc("portafolio_resumen", {}).then(rows => {
+      (Array.isArray(rows) ? rows : []).forEach(x => { const r = rowOf(x); if (r) summary[x.proyecto] = r; });
+      paintMetrics();
+    }).catch(e => { summaryLoaded = false; mxWarn(e); });
+  };
+  // Descargas de GitHub: una consulta por repositorio, guardada una hora en sessionStorage (la API sin token permite 60 por hora).
+  const ghRel = {};
+  const loadGhCounts = () => {
+    if (mxPrerender) return;
+    const repos = new Set(state.projects.filter(p => dlOn(p) && dlSource(p) === "github").map(p => dlRepo(p).repo));
+    repos.forEach(repo => {
+      if (ghRel[repo] !== undefined) return;
+      const ck = "mx-gh:" + repo;
+      try { const c = JSON.parse(sessionStorage.getItem(ck) || "null"); if (c && Date.now() - c.t < (c.d ? 36e5 : 6e5)) { ghRel[repo] = c.d; return; } } catch (e) {}
+      ghRel[repo] = null;
+      fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error("GitHub HTTP " + r.status)))
+        .then(j => {
+          const d = (Array.isArray(j) ? j : []).filter(r => r && !r.draft).map(r => ({ tag: String(r.tag_name || ""), n: (r.assets || []).filter(a => MX_INSTALLER.test(a.name || "")).reduce((s, a) => s + (+a.download_count || 0), 0) }));
+          ghRel[repo] = d; try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+          paintMetrics();
+        })
+        .catch(e => { ghRel[repo] = false; try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d: null })); } catch (x) {} mxWarn(e); });
+    });
+  };
+  const ghTotal = p => {
+    const d = dlRepo(p), list = ghRel[d.repo]; if (!Array.isArray(list)) return null;
+    const prefix = d.tag ? String(d.tag).split("{v}")[0] : "";
+    return list.filter(r => r.tag.startsWith(prefix)).reduce((s, r) => s + r.n, 0);
+  };
+  // Lo que se muestra de un proyecto: { rating: {avg, votes} | null, dl: total | null }
+  const mxInfo = p => {
+    const k = pkey(p), s = summary[k], out = { rating: null, dl: null };
+    if (rateOn(p) && s && s.votos > 0 && s.prom != null) out.rating = { avg: s.prom, votes: s.votos };
+    if (dlOn(p)) {
+      const base = Math.max(0, Math.floor(+p.downloadsBase || 0)), src = dlSource(p);
+      const n = src === "clicks" ? (backend() && s ? s.desc : 0) : (ghTotal(p) || 0);
+      if (base + n > 0) out.dl = base + n;
+    }
+    return out;
+  };
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9l-5.7 3.2 1.2-6.4L2.8 9.3l6.4-.8L12 2.6z"/></svg>';
+  const mxSummaryHtml = (p, chip) => {
+    const m = ui().mx, i = mxInfo(p), bits = [];
+    if (i.rating) bits.push(`<span class="mx-item mx-rating"><span class="mx-star">${STAR}</span><strong>${esc(fmt(i.rating.avg, 1))}</strong><span class="visually-hidden"> ${esc(m.of5)}</span>${chip ? "" : `<span class="mx-sub">· ${esc(fmt(i.rating.votes) + " " + (i.rating.votes === 1 ? m.vote : m.votes))}</span>`}</span>`);
+    if (i.dl) bits.push(`<span class="mx-item mx-dl">${ICONS.down}<strong>${esc(fmt(i.dl))}</strong><span class="${chip ? "visually-hidden" : "mx-sub"}"> ${esc(i.dl === 1 ? m.dl : m.dls)}</span></span>`);
+    return bits.join("");
+  };
+  const mxRaterHtml = p => {
+    const m = ui().mx, k = pkey(p), mine = myVote(k);
+    return `<div class="rate" data-rate="${esc(k)}"><p class="rate-q" id="rate-q-${esc(k)}">${esc(m.rateQ)}</p>
+      <div class="stars" role="radiogroup" aria-labelledby="rate-q-${esc(k)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star${n <= mine ? " on" : ""}" role="radio" aria-checked="${n === mine}" tabindex="${n === (mine || 1) ? 0 : -1}" data-star="${n}" style="--i:${n - 1}" aria-label="${esc(m.star.replace("{n}", n))}">${STAR}</button>`).join("")}</div>
+      <p class="rate-msg" role="status" aria-live="polite">${esc(mine ? m.yours.replace("{n}", mine) : "")}</p></div>`;
+  };
+  // Llena los contenedores (resumen, insignias y valoración) con los datos que haya; lo que no tenga datos queda oculto.
+  const paintMetrics = () => {
+    if (mxPrerender) return;
+    const byKey = {}; state.projects.forEach(p => { const k = pkey(p); if (k && !byKey[k]) byKey[k] = p; });
+    document.querySelectorAll("[data-mx-sum],[data-mx-chip]").forEach(el => {
+      const p = byKey[el.dataset.mxSum || el.dataset.mxChip]; if (!p) return;
+      const h = mxSummaryHtml(p, "mxChip" in el.dataset);
+      if (el.innerHTML !== h) el.innerHTML = h;
+      el.hidden = !h;
+    });
+    document.querySelectorAll("[data-mx-rate]").forEach(el => {
+      const p = byKey[el.dataset.mxRate], on = !!p && rateOn(p);
+      if (on && !el.firstElementChild) el.innerHTML = mxRaterHtml(p);
+      el.hidden = !on;
+    });
+  };
+  /* Voto de este navegador: un identificador anónimo y la calificación propia quedan en localStorage. */
+  let voterMem = "";
+  const voter = () => {
+    let id = ""; try { id = localStorage.getItem("mx-voter") || ""; } catch (e) {}
+    if (!id) id = voterMem;
+    if (!id) {
+      id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+      voterMem = id; try { localStorage.setItem("mx-voter", id); } catch (e) {}
+    }
+    return id;
+  };
+  const myVote = k => { try { const n = parseInt(localStorage.getItem("mx-vote:" + k), 10); return n >= 1 && n <= 5 ? n : 0; } catch (e) { return 0; } };
+  const starFill = (box, n) => box.querySelectorAll(".star").forEach((b, i) => b.classList.toggle("on", i < n));
+  const castVote = async (box, n) => {
+    const k = box.dataset.rate, stars = box.querySelector(".stars"), msg = box.querySelector(".rate-msg"), m = ui().mx, before = myVote(k);
+    if (box.dataset.busy) return;
+    box.dataset.busy = "1"; stars.setAttribute("aria-busy", "true");
+    try {
+      const row = rowOf(await rpc("portafolio_votar", { p_proyecto: k, p_voter: voter(), p_estrellas: n }));
+      try { localStorage.setItem("mx-vote:" + k, String(n)); } catch (e) {}
+      if (row) summary[k] = row;
+      stars.querySelectorAll(".star").forEach((b, i) => { b.setAttribute("aria-checked", String(i + 1 === n)); b.tabIndex = i + 1 === n ? 0 : -1; });
+      starFill(box, n);
+      const pick = stars.querySelector(`[data-star="${n}"]`);
+      if (pick && !reduceMotion.matches) { pick.classList.remove("pop"); void pick.offsetWidth; pick.classList.add("pop"); }
+      msg.textContent = before ? m.changed : m.thanks;
+      paintMetrics();
+    } catch (e) { mxWarn(e); starFill(box, before); msg.textContent = m.fail; }
+    delete box.dataset.busy; stars.removeAttribute("aria-busy");
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".rate .star");
+    if (b) { castVote(b.closest(".rate"), +b.dataset.star); return; }
+    // Descargas con conteo por clics: se avisa sin esperar y sin tocar el enlace, para no frenar nunca la descarga.
+    const a = e.target.closest && e.target.closest("[data-dl-opt]"), box = a && a.closest("[data-dl]"), k = box && box.dataset.dlKey;
+    if (!k || preview || mxPrerender || !backend()) return;
+    const p = state.projects.find(x => pkey(x) === k);
+    if (!p || !dlOn(p) || dlSource(p) !== "clicks") return;
+    const now = Date.now(); if (now - (box._mxAt || 0) < 3000) return; box._mxAt = now;
+    try {
+      rpc("portafolio_sumar_descarga", { p_proyecto: k }, { keepalive: true }).then(n => {
+        const v = Array.isArray(n) ? n[0] : n;
+        if (typeof v === "number" && isFinite(v)) { summary[k] = Object.assign(summary[k] || { prom: null, votos: 0 }, { desc: v }); paintMetrics(); }
+      }).catch(mxWarn);
+    } catch (x) { mxWarn(x); }
+  });
+  // Estrellas con teclado (flechas, Inicio y Fin mueven el foco; Espacio o Intro califican) y vista previa al pasar o enfocar.
+  document.addEventListener("keydown", e => {
+    const b = e.target.closest && e.target.closest(".rate .star"); if (!b) return;
+    const box = b.closest(".rate"), all = [...box.querySelectorAll(".star")], i = all.indexOf(b);
+    const to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: 4 }[e.key];
+    if (to == null) return;
+    e.preventDefault(); const nb = all[Math.max(0, Math.min(4, to))];
+    all.forEach(x => { x.tabIndex = x === nb ? 0 : -1; }); nb.focus();
+  });
+  const preFill = (e, n) => { const b = e.target.closest && e.target.closest(".rate .star"); if (b) starFill(b.closest(".rate"), n === null ? +b.dataset.star : n); };
+  const restore = e => { const box = e.target.closest && e.target.closest(".rate"); if (box && !box.contains(e.relatedTarget)) starFill(box, myVote(box.dataset.rate)); };
+  document.addEventListener("animationend", e => { const b = e.target.closest && e.target.closest(".star.pop"); if (b) b.classList.remove("pop"); });
+  document.addEventListener("mouseover", e => preFill(e, null));
+  document.addEventListener("focusin", e => preFill(e, null));
+  document.addEventListener("mouseout", restore);
+  document.addEventListener("focusout", restore);
+  const loadMetrics = () => { paintMetrics(); loadSummary(); loadGhCounts(); };
 
   /* ---------- marcos de capturas ---------- */
   // width y height reservan el espacio de la imagen antes de que cargue (evita saltos de diseño).
@@ -304,7 +472,7 @@
       const img = src(p.image), title = t(p.title), r = ratios[img] || 0;
       const alt = t(p.imageAlt) || ((lang === "es" ? "Captura de " : "Screenshot of ") + title);
       const tall = cfg.mode === "scroll" && r > .7 ? " tall" : "";
-      return `<div class="pv-slide${i ? "" : " is-active"}" data-title="${esc(title)}"${i ? ' aria-hidden="true"' : ""}><span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span><img class="${tall.trim()}" src="${esc(img)}" alt="${esc(alt)}"${wh(img)} loading="${i ? "lazy" : "eager"}" decoding="async" onerror="this.remove()"></div>`;
+      return `<div class="pv-slide${i ? "" : " is-active"}" data-title="${esc(title)}"${i ? ' aria-hidden="true"' : ""}><span class="shot-initials" aria-hidden="true">${esc(initials(title))}</span><img class="${tall.trim()}" src="${esc(img)}" alt="${esc(alt)}"${wh(img)} loading="${i ? "lazy" : "eager"}" decoding="async" onerror="this.remove()">${pkey(p) ? `<span class="mx-chip" data-mx-chip="${esc(pkey(p))}" hidden></span>` : ""}</div>`;
     }).join("");
     const dots = many ? `<div class="pv-dots" role="group" aria-label="${esc(u.pvLabel)}">${list.map((p, i) => `<button class="pv-dot${i ? "" : " done"}" type="button" data-pv-go="${i}" aria-label="${esc(u.pvGo + t(p.title))}"${i ? "" : ' aria-current="true"'}><span class="pv-track"><span class="pv-fill"></span></span></button>`).join("")}</div>` : "";
     return `<div class="pv" data-pv data-mode="${cfg.mode}" data-ms="${cfg.ms}">
@@ -654,12 +822,14 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${demo ? `<p class="case-live"><span class="dot" aria-hidden="true"></span><span>${esc(u.live)}</span></p>` : ""}
       ${src(p.icon) ? `<div class="case-head"><img class="case-icon" src="${esc(src(p.icon))}" alt="" width="56" height="56" onerror="this.remove()"><h2>${esc(t(p.title))}</h2></div>` : `<h2>${esc(t(p.title))}</h2>`}
       ${caseMeta(p)}
+      ${pkey(p) ? `<div class="mx" data-mx-sum="${esc(pkey(p))}" hidden></div>` : ""}
       ${t(p.summary) ? `<p class="case-desc">${esc(t(p.summary))}</p>${t(p.result) ? `<p class="case-result"><strong>${esc(u.caseResult)}</strong><span>${esc(t(p.result))}</span></p>` : ""}
       ${t(p.desc) || featureList(p) ? `<details class="case-details"><summary>${esc(u.caseDetails)}</summary>${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}</details>` : ""}`
         : `${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}`}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn ${cta ? "btn-ghost" : "btn-cta"}" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
       ${downloadBlock(p)}
+      ${pkey(p) ? `<div class="mx-rate" data-mx-rate="${esc(pkey(p))}" hidden></div>` : ""}
     </div>
   </article>`;
       }).join("");
@@ -836,7 +1006,7 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     document.getElementById("root").innerHTML = `${header()}<main id="main" class="page page-${page}">${views[page]()}</main>${ctaBand()}${footer()}${stickyBar()}`;
     document.body.classList.toggle("has-sticky", !!document.querySelector("[data-sticky]"));
     wire(); startRotation(); startCarousel(); startFx();
-    loadReleases(); refreshDownloads();
+    loadReleases(); refreshDownloads(); loadMetrics();
   }
 
   /* ---------- comportamiento ---------- */

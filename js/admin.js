@@ -103,7 +103,7 @@
   /* ---------- editor ---------- */
   const SECTIONS = { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" };
   const SOCIAL_TYPES = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Sitio web", email: "Correo" };
-  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["buscadores", "Buscadores"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
+  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["valoraciones", "Valoraciones"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["buscadores", "Buscadores"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
   let tab = "general", lang = "es", frame = null, frameReady = false, device = "desktop";
   const dirty = () => JSON.stringify(state) !== JSON.stringify(saved);
 
@@ -304,6 +304,12 @@
           + tf("Resultado (sin inventar cifras)", `projects.${i}.result`, true, "Qué cambió para el cliente")
           + `<div class="grid2">` + pf("Cliente", `projects.${i}.client`) + pf("Año", `projects.${i}.year`, "text", "2026") + `</div>` + tf("Rubro", `projects.${i}.industry`, false, "Salones de belleza")
           + pf("Enlace a la demo", `projects.${i}.demo`, "url", "https://") + pf("Enlace al código", `projects.${i}.repo`, "url", "https://")
+          + `<p class="lbl">Valoraciones y descargas (opcional)</p><p class="hint">Necesitan una «Clave del proyecto» y la configuración de la pestaña Valoraciones. Sin clave, el proyecto no muestra estrellas ni conteo.</p>`
+          + pf("Clave del proyecto (letras, números y guiones; no la cambies después)", `projects.${i}.key`, "text", "mi-proyecto")
+          + `<label class="toggle" style="border:0;padding:0;gap:8px;margin:4px 0 8px">Permitir valoraciones (estrellas) <input type="checkbox" data-show="projects.${i}.rate"${p.rate === true ? " checked" : ""}></label>`
+          + (p.download && p.download.repo ? `<div class="grid2"><div class="field"><label>Descargas iniciales</label><input type="number" min="0" step="1" data-int data-path="projects.${i}.downloadsBase" value="${esc(p.downloadsBase || 0)}"></div>`
+            + `<div class="field"><label>Origen del conteo de descargas</label><select data-path="projects.${i}.downloadsSource">${[["github", "GitHub (suma las descargas de las versiones publicadas)"], ["clicks", "Clics (cuenta cada clic en un botón de descarga)"], ["none", "No mostrar descargas"]].map(([v, l]) => `<option value="${v}"${(p.downloadsSource || "github") === v ? " selected" : ""}>${l}</option>`).join("")}</select></div></div>`
+            + `<p class="hint">«Descargas iniciales» se suma al conteo mostrado (útil si ya había descargas antes de activar esto). Usa «Clics» si el instalador está en este mismo sitio y no en GitHub.</p>` : `<p class="hint">El conteo de descargas está disponible en proyectos con descarga.</p>`)
           + tf("Botón extra: texto (opcional)", `projects.${i}.cta.label`, false, "Pedir demo por WhatsApp") + pf("Botón extra: enlace", `projects.${i}.cta.url`, "url", "https://wa.me/505…")
           + `<p class="lbl">Ícono (opcional)</p><p class="hint">Aparece junto al nombre. Se recorta cuadrado.</p>` + upload("Subir ícono", `projects.${i}.icon`, "image/*")
           + `<p class="lbl">Captura</p>` + upload("Subir captura", `projects.${i}.image`, "image/*") + `<label class="toggle" style="border:0;padding:0;gap:8px;margin:8px 0">Mostrar en la portada (vista previa de Inicio; necesita captura) <input type="checkbox" data-show="projects.${i}.inHero"${p.inHero === false ? "" : " checked"}></label>` + tf("Descripción de la captura (accesibilidad, opcional)", `projects.${i}.imageAlt`, false, "Captura de pantalla de…")
@@ -315,6 +321,19 @@
           + `<button class="btn small" type="button" data-add="projects.${i}.gallery">Agregar pantalla</button></div>`;
       });
       h += `<button class="btn small" type="button" data-add="projects">Agregar proyecto</button>`;
+    }
+    if (tab === "valoraciones") {
+      const mc = state.metrics || {}, mxOn = k => mc[k] !== false;
+      h += `<p class="hint">Estrellas de valoración y conteo de descargas en la página Proyectos (y una insignia discreta en la portada). Funcionan con una base de datos de Supabase; si dejas la URL o la clave vacías, no se muestra ninguna valoración. Cada proyecto se activa en la pestaña Proyectos con su «Clave del proyecto».</p>`;
+      h += `<p class="group-title">Qué mostrar</p>`
+        + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:8px">Mostrar valoración por estrellas <input type="checkbox" data-metric="stars"${mxOn("stars") ? " checked" : ""}></label>`
+        + `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:12px">Mostrar conteo de descargas <input type="checkbox" data-metric="downloads"${mxOn("downloads") ? " checked" : ""}></label>`;
+      h += `<p class="group-title">Conexión con Supabase</p>`
+        + pf("URL de Supabase", "metrics.supabaseUrl", "url", "https://xxxxxxxx.supabase.co")
+        + pf("Clave pública (publishable/anon) de Supabase", "metrics.supabaseKey", "text", "sb_publishable_…")
+        + `<p class="hint">La clave pública está hecha para verse en el navegador: no pongas nunca la clave secreta (service_role). Las tablas deben estar protegidas con RLS y las funciones portafolio_resumen, portafolio_votar y portafolio_sumar_descarga creadas.</p>`;
+      h += `<p class="group-title">Proyectos con valoración</p>`
+        + ((state.projects || []).map(p => `<p class="hint"><strong>${esc((p.title || {}).es || "Proyecto")}</strong>: ${p.key ? `clave «${esc(p.key)}»` : "sin clave"} · estrellas ${p.rate === true ? "activadas" : "desactivadas"}${p.download && p.download.repo ? ` · descargas: ${p.downloadsSource === "clicks" ? "por clics" : p.downloadsSource === "none" ? "ocultas" : "GitHub"}${+p.downloadsBase ? ` (+${esc(p.downloadsBase)} iniciales)` : ""}` : ""}</p>`).join("") || `<p class="hint">Aún no hay proyectos.</p>`);
     }
     if (tab === "testimonios") {
       h += `<p class="hint">Solo con testimonios reales y con permiso de la persona. La sección se activa en la pestaña Secciones; mientras esté oculta o vacía, no aparece en el sitio.</p>`;
@@ -404,6 +423,7 @@
     }
     if (tab === "botones") {
       h += `<p class="hint">Textos fijos de la interfaz, por idioma.</p>`;
+      h += `<p class="group-title">Valoraciones y descargas</p><div class="grid2">${uf("Título de las estrellas", "mx.rateQ")}${uf("Etiqueta de cada estrella ({n} = número)", "mx.star")}${uf("Voto (singular)", "mx.vote")}${uf("Votos (plural)", "mx.votes")}${uf("Descarga (singular)", "mx.dl")}${uf("Descargas (plural)", "mx.dls")}${uf("«de 5» (lectores de pantalla)", "mx.of5")}${uf("Tras calificar", "mx.thanks")}${uf("Tras cambiar la calificación", "mx.changed")}${uf("Si ya calificó ({n} = número)", "mx.yours")}${uf("Si hubo un error", "mx.fail")}</div>`;
       h += `<p class="group-title">Proyectos</p><div class="grid2">${uf("Botón demo", "demo")}${uf("Botón código", "repo")}</div>`;
       h += `<p class="group-title">Contacto</p><div class="grid2">${uf("Botón correo", "mail")}${uf("Botón copiar", "copy")}${uf("Al copiar", "copied")}${uf("Botón CV", "cv")}</div>`;
       h += `<p class="group-title">Habilidades</p><div class="grid2">${[0, 1, 2, 3].map(i => uf(`Nivel ${i + 1}`, `levels.${i}`)).join("")}${uf("Año (singular)", "yearOne")}${uf("Años (plural)", "yearMany")}</div>${uf("Indicación al pie de habilidades personales", "tapHint")}`;
@@ -434,6 +454,7 @@
     if (el.dataset.path) {
       let v = el.value;
       if ("num" in el.dataset) v = parseInt(v, 10) || 1;
+      if ("int" in el.dataset) v = Math.max(0, parseInt(v, 10) || 0);
       set(el.dataset.path, v); changed();
       if (el.dataset.path === "skills.display") paint();
       if (el.tagName === "SELECT" && el.dataset.path.startsWith("socials")) paint();
@@ -441,6 +462,7 @@
   }
   function onChange(e) {
     const el = e.target;
+    if (el.dataset.metric) { state.metrics = state.metrics || {}; state.metrics[el.dataset.metric] = el.checked; changed(); return; }
     if ("formEnabled" in el.dataset) { set("contact.form.enabled", el.checked); changed(); return; }
     if (el.dataset.fxp) {
       state.fx = state.fx || {}; state.fx.preview = state.fx.preview || {};
