@@ -563,6 +563,6 @@ main + .site-footer { margin-top: clamp(64px, 9vw, 120px); }
 .stars[aria-busy="true"] .star { cursor: progress; }
 .rate-msg { min-height: 1.4em; margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
 @keyframes mx-pop { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
-@media (hover: hover) { .star:hover svg { transform: scale(1.08); } }
+@media (hover: hover) { .star:hover svg { transform: scale(1.08); } .star:hover:active svg { transform: scale(.92); } }
 @media (prefers-reduced-motion: reduce) { .star svg { transition: none; } .star.pop svg { animation: none; } .star:hover svg, .star:active svg { transform: none; } }
 @media (max-width: 760px) { .mx-chip { left: 6px; bottom: 6px; padding: 3px 9px; font-size: .74rem; } }
