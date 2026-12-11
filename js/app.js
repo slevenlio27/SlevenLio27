@@ -143,10 +143,16 @@
     const l = dlLink(d, o);
     return `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span></a>${o.sub ? `<small class="dl-sub">${esc(o.sub)}</small>` : ""}</span>`;
   };
+  // download.extra (opcional): archivos sueltos al lado del instalador, p. ej. el manual en PDF.
+  // [{ url: "descargas/Manual.pdf", label: {es, en}, sub: {es, en} }]; se descargan directo (atributo download).
+  const dlExtras = d => (Array.isArray(d.extra) ? d.extra : []).map(x => {
+    const url = String((x && x.url) || ""); if (!url || /^\s*(javascript|data):/i.test(url)) return "";
+    return `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(url)}" download="${esc(url.split("/").pop())}">${ICONS.down}<span>${esc(t(x.label) || url.split("/").pop())}</span></a>${t(x.sub) ? `<small class="dl-sub">${esc(t(x.sub))}</small>` : ""}</span>`;
+  }).join("");
   const fileBlock = (d, u, p) => {
     const l = dlLink(d, fileOpt(d)), os = detectOS();
     return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
-      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span></div>
+      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span>${dlExtras(d)}</div>
       ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
       ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l.tag)}</span>${t(d.meta) ? ` · ${esc(t(d.meta))}` : ""}</p></div>`;
