@@ -312,6 +312,17 @@ window.SITE = {
         "meta": {
           "es": "32 MB · en español",
           "en": "32 MB · Spanish only"
+        },
+        "manual": {
+          "url": "descargas/Manual-de-usuario-SGC.pdf",
+          "label": {
+            "es": "Manual de usuario",
+            "en": "Download the user manual"
+          },
+          "sub": {
+            "es": "PDF · 8.7 MB",
+            "en": "PDF · 8.7 MB · Spanish"
+          }
         }
       },
       "cta": {
