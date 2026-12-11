@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxiwk8c4",
+  "v": "mxjk0ufl",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -1048,8 +1048,8 @@ window.SITE = {
   "metrics": {
     "stars": true,
     "downloads": true,
-    "supabaseUrl": "",
-    "supabaseKey": ""
+    "supabaseUrl": "https://prythlqcjtydumlvnllp.supabase.co",
+    "supabaseKey": "sb_publishable_07sStm3kd667AInAj3pd3g_XsPo6nfP"
   },
   "seo": {
     "inicio": {
