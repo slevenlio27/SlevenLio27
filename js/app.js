@@ -232,10 +232,11 @@
   const loadGhCounts = () => {
     if (mxPrerender) return;
     const repos = new Set(state.projects.filter(p => dlOn(p) && dlSource(p) === "github").map(p => dlRepo(p).repo));
+    let cached = false;
     repos.forEach(repo => {
       if (ghRel[repo] !== undefined) return;
       const ck = "mx-gh:" + repo;
-      try { const c = JSON.parse(sessionStorage.getItem(ck) || "null"); if (c && Date.now() - c.t < (c.d ? 36e5 : 6e5)) { ghRel[repo] = c.d; return; } } catch (e) {}
+      try { const c = JSON.parse(sessionStorage.getItem(ck) || "null"); if (c && Date.now() - c.t < (c.d ? 36e5 : 6e5)) { ghRel[repo] = c.d; cached = true; return; } } catch (e) {}
       ghRel[repo] = null;
       fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
         .then(r => r.ok ? r.json() : Promise.reject(new Error("GitHub HTTP " + r.status)))
@@ -246,6 +247,7 @@
         })
         .catch(e => { ghRel[repo] = false; try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d: null })); } catch (x) {} mxWarn(e); });
     });
+    if (cached) paintMetrics();
   };
   const ghTotal = p => {
     const d = dlRepo(p), list = ghRel[d.repo]; if (!Array.isArray(list)) return null;
