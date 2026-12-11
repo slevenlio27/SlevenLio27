@@ -147,7 +147,7 @@
   // Manual de usuario (opcional, download.manual = { url, label, sub }): botón al lado del instalador.
   const manualItem = d => {
     const m = d.manual, url = m && safeUrl(m.url); if (!url) return "";
-    return `<span class="dl-item"><a class="btn btn-ghost dl-manual" href="${esc(url)}" download rel="noopener">${ICONS.book}<span>${esc(t(m.label) || ui().dl.manual)}</span></a>${t(m.sub) ? `<small class="dl-sub">${esc(t(m.sub))}</small>` : ""}</span>`;
+    return `<span class="dl-item"><a class="btn btn-ghost dl-manual" href="${esc(url)}"${/^https?:/i.test(url) ? ' target="_blank"' : " download"} rel="noopener">${ICONS.book}<span>${esc(t(m.label) || ui().dl.manual)}</span></a>${t(m.sub) ? `<small class="dl-sub">${esc(t(m.sub))}</small>` : ""}</span>`;
   };
   const fileBlock = (d, u, p) => {
     const l = dlLink(d, fileOpt(d)), os = detectOS();
@@ -166,7 +166,7 @@
       : os === "other" ? `<p class="dl-note">${esc(u.other)}</p>`
       : `<div class="dl-main">${mine.map((o, i) => dlButton(d, o, os === "mac" || i === 0)).join("")}</div>${os === "mac" ? `<p class="dl-note">${esc(u.mac)}</p>` : ""}`;
     return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
-      ${lead}
+      ${lead}${manualItem(d) ? `<div class="dl-main">${manualItem(d)}</div>` : ""}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l0.tag)}</span> · ${esc(u.free)}</p>
       <details class="dl-more"${os === "mobile" || os === "other" ? " open" : ""}><summary>${esc(u.more)}</summary>
         <div class="dl-list">${(os === "mobile" || os === "other" ? DL_OPTS : rest).map(o => dlButton(d, o, false)).join("")}</div>
