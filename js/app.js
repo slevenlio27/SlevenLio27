@@ -308,6 +308,8 @@
   const castVote = async (box, n) => {
     const k = box.dataset.rate, stars = box.querySelector(".stars"), msg = box.querySelector(".rate-msg"), m = ui().mx, before = myVote(k);
     if (box.dataset.busy) return;
+    // En la vista previa del admin no se envían votos reales: solo se muestra cómo se vería.
+    if (preview) { starFill(box, n); msg.textContent = m.thanks; return; }
     box.dataset.busy = "1"; stars.setAttribute("aria-busy", "true");
     try {
       const row = rowOf(await rpc("portafolio_votar", { p_proyecto: k, p_voter: voter(), p_estrellas: n }));
