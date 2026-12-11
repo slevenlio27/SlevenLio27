@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxiceveb",
+  "v": "mxiwk8c4",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador Full Stack",
@@ -88,6 +88,17 @@ window.SITE = {
         "version": "0.1.0",
         "file": "SoftPan_{v}_x64-setup.exe",
         "url": "descargas/SoftPan_{v}_x64-setup.exe",
+        "manual": {
+          "url": "descargas/Manual-de-usuario-SoftPan.pdf",
+          "label": {
+            "es": "Manual de usuario",
+            "en": "Download the user manual"
+          },
+          "sub": {
+            "es": "PDF · 6.2 MB",
+            "en": "PDF · 6.2 MB · Spanish"
+          }
+        },
         "label": {
           "es": "Descargar prueba gratis",
           "en": "Download the free trial"
@@ -302,19 +313,17 @@ window.SITE = {
           "es": "32 MB · en español",
           "en": "32 MB · Spanish only"
         },
-        "extra": [
-          {
-            "url": "descargas/Manual-de-usuario-SGC.pdf",
-            "label": {
-              "es": "Descargar manual en PDF",
-              "en": "Download the user manual (PDF)"
-            },
-            "sub": {
-              "es": "Manual de usuario · 9 MB",
-              "en": "User manual · 9 MB · Spanish only"
-            }
+        "manual": {
+          "url": "descargas/Manual-de-usuario-SGC.pdf",
+          "label": {
+            "es": "Manual de usuario",
+            "en": "Download the user manual"
+          },
+          "sub": {
+            "es": "PDF · 8.7 MB",
+            "en": "PDF · 8.7 MB · Spanish"
           }
-        ]
+        }
       },
       "cta": {
         "label": {
