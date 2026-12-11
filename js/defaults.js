@@ -14,6 +14,7 @@ window.SITE_DEFAULTS = {
       rotorPre: "Desarrollo de", rotor: ["sistemas a medida", "sitios web", "apps Android", "automatizaciones"],
       statProjects: "proyectos", statReady: "en línea o para descargar", statTech: "tecnologías", techTitle: "Con qué los construyo", techOf: "de {n} proyectos", techOne: "de {n} proyecto",
       dl: { get: "Descargar para", free: "Gratis y de código abierto", mobile: "Copy Count es una herramienta de escritorio: ábrela desde tu computadora con Windows, macOS o Linux y descárgala ahí.", mac: "En Mac elige tu chip (no se puede detectar desde el navegador). Si no sabes cuál es, abre el menú Apple > Acerca de este Mac.", other: "Elige la descarga para tu sistema:", more: "Otras descargas", all: "Todas las versiones en GitHub", features: "Qué incluye", ver: "Versión", win: "Windows 10 y 11 · 64 bits · instalador .exe", desktop: "Se instala en una computadora con Windows. Abre esta página desde la PC del negocio para descargarlo ahí." },
+      mx: { rateQ: "Califica este proyecto", star: "Calificar con {n} de 5 estrellas", of5: "de 5", vote: "voto", votes: "votos", dl: "descarga", dls: "descargas", yours: "Tu calificación: {n} de 5. Puedes cambiarla.", thanks: "¡Gracias por calificar!", changed: "Calificación actualizada. ¡Gracias!", fail: "No se pudo enviar tu calificación. Inténtalo de nuevo en un momento." },
       servicesTitle: "Qué puedo hacer por tu negocio",
       services: [
         { t: "Sitio web o tienda en línea", icon: "web", d: "Una página que muestra tus productos o servicios, recibe pedidos y te conecta con tus clientes por WhatsApp." },
@@ -54,6 +55,7 @@ window.SITE_DEFAULTS = {
       rotorPre: "I build", rotor: ["custom systems", "websites", "Android apps", "automations"],
       statProjects: "projects", statReady: "live or ready to download", statTech: "technologies", techTitle: "What I build them with", techOf: "of {n} projects", techOne: "of {n} project",
       dl: { get: "Download for", free: "Free and open source", mobile: "Copy Count is a desktop tool: open this page on your Windows, macOS or Linux computer to download it.", mac: "On a Mac pick your chip (browsers can't detect it). If unsure, open the Apple menu > About This Mac.", other: "Pick the download for your system:", more: "Other downloads", all: "All releases on GitHub", features: "What it includes", ver: "Version", win: "Windows 10 and 11 · 64-bit · .exe installer", desktop: "It installs on a Windows computer. Open this page on the business PC to download it there." },
+      mx: { rateQ: "Rate this project", star: "Rate {n} out of 5 stars", of5: "out of 5", vote: "vote", votes: "votes", dl: "download", dls: "downloads", yours: "Your rating: {n} out of 5. You can change it.", thanks: "Thanks for rating!", changed: "Rating updated. Thank you!", fail: "We couldn't send your rating. Please try again in a moment." },
       servicesTitle: "What I can build for your business",
       services: [
         { t: "Website or online store", icon: "web", d: "A site that shows your products or services, takes orders and connects you with customers on WhatsApp." },
@@ -102,6 +104,8 @@ window.SITE_DEFAULTS = {
     { id: "panel", label: "Panel / reportes" }, { id: "nube", label: "Nube" }, { id: "auto", label: "Automatización" }, { id: "chat", label: "Atención / chat" }
   ],
   fx: { particles: true, typer: true, brandIcons: true, preview: { mode: "slide", seconds: 5 } },
+  /* Valoraciones por estrellas y conteo de descargas. supabaseUrl y supabaseKey (clave pública) se llenan en admin > Valoraciones; vacíos = sin valoraciones. */
+  metrics: { stars: true, downloads: true, supabaseUrl: "", supabaseKey: "" },
   /* Texto corto bajo el título de cada grupo en Habilidades («lo que construyo con esto»). Se cambia en admin > Habilidades. */
   skills: {
     display: "tags",
