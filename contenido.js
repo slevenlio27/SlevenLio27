@@ -299,7 +299,7 @@ window.SITE = {
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",
