@@ -209,7 +209,7 @@
   const backend = () => { const c = mxCfg(); return c.url && c.key ? c : null; };
   const pkey = p => { const k = String((p && p.key) || "").trim(); return /^[\w-]{1,60}$/.test(k) ? k : ""; };
   const rateOn = p => !!pkey(p) && p.rate === true && mxCfg().stars && !!backend();
-  const dlSource = p => { const s = String(p.downloadsSource || "github"); return s === "clicks" || s === "none" ? s : "github"; };
+  const dlSource = p => { const s = String(p.downloadsSource || "github"); return s === "clicks" || s === "contador" || s === "none" ? s : "github"; };
   const dlOn = p => !!pkey(p) && mxCfg().downloads && !!dlRepo(p) && dlSource(p) !== "none";
   let mxWarned = false;
   const mxWarn = e => { if (!mxWarned) { mxWarned = true; try { console.warn("[valoraciones] no disponible:", e && e.message ? e.message : e); } catch (x) {} } };
@@ -232,6 +232,22 @@
       (Array.isArray(rows) ? rows : []).forEach(x => { const r = rowOf(x); if (r) summary[x.proyecto] = r; });
       paintMetrics();
     }).catch(e => { summaryLoaded = false; mxWarn(e); });
+  };
+  // Contador simple (downloadsSource "contador"): sin base de datos propia, usa el servicio gratuito Abacus
+  // (abacus.jasoncameron.dev). /get lee el total y /hit suma 1. El contador se borra si pasa 6 meses sin visitas.
+  const CTR_API = "https://abacus.jasoncameron.dev", CTR_NS = "slevenlio27-com";
+  const ctrKey = k => "descargas-" + k;
+  const ctr = {};
+  const loadCounters = () => {
+    if (mxPrerender) return;
+    state.projects.filter(p => dlOn(p) && dlSource(p) === "contador").forEach(p => {
+      const k = pkey(p); if (ctr[k] !== undefined) return;
+      ctr[k] = null;
+      fetch(`${CTR_API}/get/${CTR_NS}/${ctrKey(k)}`, { cache: "no-store" })
+        .then(r => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject(new Error("contador HTTP " + r.status)))
+        .then(j => { ctr[k] = +j.value || 0; paintMetrics(); })
+        .catch(e => { ctr[k] = undefined; mxWarn(e); });
+    });
   };
   // Descargas de GitHub: una consulta por repositorio, guardada una hora en sessionStorage (la API sin token permite 60 por hora).
   const ghRel = {};
@@ -266,7 +282,7 @@
     if (rateOn(p) && s && s.votos > 0 && s.prom != null) out.rating = { avg: s.prom, votes: s.votos };
     if (dlOn(p)) {
       const base = Math.max(0, Math.floor(+p.downloadsBase || 0)), src = dlSource(p);
-      const n = src === "clicks" ? (backend() && s ? s.desc : 0) : (ghTotal(p) || 0);
+      const n = src === "clicks" ? (backend() && s ? s.desc : 0) : src === "contador" ? (ctr[k] || 0) : (ghTotal(p) || 0);
       if (base + n > 0) out.dl = base + n;
     }
     return out;
@@ -337,9 +353,23 @@
     if (b) { castVote(b.closest(".rate"), +b.dataset.star); return; }
     // Descargas con conteo por clics: se avisa sin esperar y sin tocar el enlace, para no frenar nunca la descarga.
     const a = e.target.closest && e.target.closest("[data-dl-opt]"), box = a && a.closest("[data-dl]"), k = box && box.dataset.dlKey;
-    if (!k || preview || mxPrerender || !backend()) return;
+    if (!k || preview || mxPrerender) return;
     const p = state.projects.find(x => pkey(x) === k);
-    if (!p || !dlOn(p) || dlSource(p) !== "clicks") return;
+    if (!p || !dlOn(p)) return;
+    if (dlSource(p) === "contador") {
+      // Una vez por navegador cada 10 minutos, para que tocar el botón varias veces no infle el total.
+      const sk = "mx-ctr:" + k; let last = 0; try { last = +localStorage.getItem(sk) || 0; } catch (x) {}
+      const now = Date.now(); if (now - last < 6e5 || now - (box._mxAt || 0) < 3000) return; box._mxAt = now;
+      try { localStorage.setItem(sk, String(now)); } catch (x) {}
+      try {
+        fetch(`${CTR_API}/hit/${CTR_NS}/${ctrKey(k)}`, { keepalive: true, cache: "no-store" })
+          .then(r => r.ok ? r.json() : Promise.reject(new Error("contador HTTP " + r.status)))
+          .then(j => { const v = +j.value; if (isFinite(v)) { ctr[k] = v; paintMetrics(); } })
+          .catch(mxWarn);
+      } catch (x) { mxWarn(x); }
+      return;
+    }
+    if (dlSource(p) !== "clicks" || !backend()) return;
     const now = Date.now(); if (now - (box._mxAt || 0) < 3000) return; box._mxAt = now;
     try {
       rpc("portafolio_sumar_descarga", { p_proyecto: k }, { keepalive: true }).then(n => {
@@ -364,7 +394,7 @@
   document.addEventListener("focusin", e => preFill(e, null));
   document.addEventListener("mouseout", restore);
   document.addEventListener("focusout", restore);
-  const loadMetrics = () => { paintMetrics(); loadSummary(); loadGhCounts(); };
+  const loadMetrics = () => { paintMetrics(); loadSummary(); loadGhCounts(); loadCounters(); };
 
   /* ---------- marcos de capturas ---------- */
   // width y height reservan el espacio de la imagen antes de que cargue (evita saltos de diseño).
