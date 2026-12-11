@@ -71,6 +71,7 @@
     web: svg('<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>'),
     email: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
     copy: svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
+    book: svg('<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M9 7h6"/>'),
     down: svg('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
     out: svg('<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
     moon: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'),
@@ -143,10 +144,15 @@
     const l = dlLink(d, o);
     return `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="${o.id}" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(main ? ui().dl.get + " " + o.label : o.label)}</span></a>${o.sub ? `<small class="dl-sub">${esc(o.sub)}</small>` : ""}</span>`;
   };
+  // Manual de usuario (opcional, download.manual = { url, label, sub }): botón al lado del instalador.
+  const manualItem = d => {
+    const m = d.manual, url = m && safeUrl(m.url); if (!url) return "";
+    return `<span class="dl-item"><a class="btn btn-ghost dl-manual" href="${esc(url)}" download rel="noopener">${ICONS.book}<span>${esc(t(m.label) || ui().dl.manual)}</span></a>${t(m.sub) ? `<small class="dl-sub">${esc(t(m.sub))}</small>` : ""}</span>`;
+  };
   const fileBlock = (d, u, p) => {
     const l = dlLink(d, fileOpt(d)), os = detectOS();
     return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
-      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span></div>
+      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span>${manualItem(d)}</div>
       ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
       ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l.tag)}</span>${t(d.meta) ? ` · ${esc(t(d.meta))}` : ""}</p></div>`;
