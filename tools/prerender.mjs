@@ -71,6 +71,8 @@ function graph(site, page) {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ locale: "es-NI", viewport: { width: 1280, height: 900 } });
 await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+// Las cifras de valoraciones y descargas cambian con el tiempo: el HTML estático las deja vacías y la página las llena al cargar.
+await ctx.addInitScript(() => { window.__PRERENDER__ = true; });
 const siteData = (await (async () => { const p = await ctx.newPage(); await p.goto(base + "/contenido.js"); const txt = await p.evaluate(() => document.body.innerText); await p.close();
   return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1)); })());
 
