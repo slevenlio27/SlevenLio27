@@ -1,9 +1,9 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxjk0ufl",
+  "v": "mxkxdad0",
   "name": "Emilio Monzón",
   "role": {
-    "es": "Desarrollador Full Stack",
+    "es": "Desarrollador de Software a la medida",
     "en": "Full-stack developer"
   },
   "hello": {
@@ -31,7 +31,7 @@ window.SITE = {
   "socials": [
     {
       "type": "whatsapp",
-      "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto."
+      "url": "https://wa.me/50586167163"
     },
     {
       "type": "github",
@@ -66,13 +66,13 @@ window.SITE = {
   "projects": [
     {
       "title": {
-        "es": "SoftPan · Sistema para panaderías y reposterías",
+        "es": "SoftPan · Sistema para Panaderías y reposterías",
         "en": "SoftPan · Bakery Management System"
       },
       "key": "softpan",
       "rate": true,
       "downloadsBase": 0,
-      "downloadsSource": "contador",
+      "downloadsSource": "github",
       "desc": {
         "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos.",
         "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups."
@@ -222,50 +222,6 @@ window.SITE = {
         {
           "image": "",
           "cap": {
-            "es": "Vender",
-            "en": "Sell"
-          },
-          "alt": {
-            "es": "Pantalla Vender del SGC: venta por producto con código de barras, venta rápida y lista de ventas del día",
-            "en": "SGC Sell screen: sale by product with barcode, quick sale and today's sales list"
-          }
-        },
-        {
-          "image": "",
-          "cap": {
-            "es": "Pedidos",
-            "en": "Orders"
-          },
-          "alt": {
-            "es": "Lista de pedidos del SGC con filtros por pulpería, ruta y fecha, y el detalle del pedido seleccionado",
-            "en": "SGC orders list with filters by store, route and date, and the selected order's detail"
-          }
-        },
-        {
-          "image": "",
-          "cap": {
-            "es": "Cobros",
-            "en": "Payments"
-          },
-          "alt": {
-            "es": "Pantalla de cobros del SGC: saldo por cobrar de cada pulpería y formulario para registrar un abono",
-            "en": "SGC payments screen: each store's balance due and a form to record a payment"
-          }
-        },
-        {
-          "image": "",
-          "cap": {
-            "es": "Cierre de caja",
-            "en": "Cash close"
-          },
-          "alt": {
-            "es": "Cierre de caja del SGC: efectivo esperado y entregado por cada repartidor, con botón para cerrar caja",
-            "en": "SGC cash close: expected and handed-in cash for each driver, with a close button"
-          }
-        },
-        {
-          "image": "",
-          "cap": {
             "es": "Reportes",
             "en": "Reports"
           },
@@ -351,85 +307,6 @@ window.SITE = {
         "es": "Ventas",
         "en": ""
       }
-    },
-    {
-      "title": {
-        "es": "Claustro",
-        "en": "Claustro"
-      },
-      "desc": {
-        "es": "Asistente de IA para docentes universitarios: cada docente conecta su propia cuenta de Gemini y las conversaciones quedan registradas. Incluye panel de administración y está en línea en Railway.",
-        "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged. Includes an admin panel and runs live on Railway."
-      },
-      "stack": "FastAPI, React, Vite, Supabase, Gemini",
-      "image": "img/subidas/pc-1-inicio-1796436119672.jpg",
-      "demo": "https://mi-agente-didactico-production.up.railway.app",
-      "repo": "",
-      "imageAlt": {
-        "es": "Claustro en el celular: asistente de IA para docentes que revisa, planifica y organiza el material de clase",
-        "en": "Claustro on a phone: an AI assistant for teachers that reviews, plans and organizes class material"
-      },
-      "summary": {
-        "es": "Asistente de IA para docentes universitarios: cada docente conecta su propia cuenta de Gemini y sus conversaciones quedan registradas.",
-        "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged."
-      },
-      "result": {
-        "es": "",
-        "en": ""
-      },
-      "year": "2026",
-      "industry": {
-        "es": "Educación",
-        "en": ""
-      },
-      "phone": "img/subidas/movil-1-inicio-1796436128285.jpg"
-    },
-    {
-      "title": {
-        "es": "Nutrisev",
-        "en": "Nutrisev"
-      },
-      "desc": {
-        "es": "Tienda de suplementos con carrito de compras y agenda de citas de nutrición y psicología deportiva.",
-        "en": "Supplement store with a shopping cart and booking for nutrition and sports psychology appointments."
-      },
-      "stack": "React, Vite",
-      "image": "img/subidas/nutrisev-portada-pc-1796436390491.jpg",
-      "demo": "https://www.nutrisevm.com/",
-      "repo": "",
-      "result": {
-        "es": "",
-        "en": ""
-      },
-      "client": "Ninoska Muñoz",
-      "industry": {
-        "es": "Nutrición",
-        "en": ""
-      },
-      "phone": "img/subidas/nutrisev-portada-movil-1796436398355.jpg"
-    },
-    {
-      "title": {
-        "es": "Facristh",
-        "en": "Facristh"
-      },
-      "desc": {
-        "es": "Página web para un negocio de Managua que vende madera al por mayor y al detalle.",
-        "en": "Website for a Managua business that sells lumber wholesale and retail."
-      },
-      "stack": "React, Vite",
-      "image": "img/subidas/facristh-presentacion-escritorio-1796435507911.jpg",
-      "demo": "https://facristh.com/",
-      "repo": "",
-      "result": {
-        "es": "",
-        "en": ""
-      },
-      "industry": {
-        "es": "Venta de Madera",
-        "en": ""
-      },
-      "phone": "img/subidas/facristh-presentacion-celular-vertical-1796435674695.jpg"
     },
     {
       "title": {
@@ -523,7 +400,90 @@ window.SITE = {
       "result": {
         "es": "",
         "en": ""
+      },
+      "industry": {
+        "es": "Oficina",
+        "en": ""
       }
+    },
+    {
+      "title": {
+        "es": "Claustro",
+        "en": "Claustro"
+      },
+      "desc": {
+        "es": "Asistente de IA para docentes universitarios: cada docente conecta su propia cuenta de Gemini y las conversaciones quedan registradas. Incluye panel de administración y está en línea en Railway.",
+        "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged. Includes an admin panel and runs live on Railway."
+      },
+      "stack": "FastAPI, React, Vite, Supabase, Gemini",
+      "image": "img/subidas/pc-1-inicio-1796436119672.jpg",
+      "demo": "https://mi-agente-didactico-production.up.railway.app",
+      "repo": "",
+      "imageAlt": {
+        "es": "Claustro en el celular: asistente de IA para docentes que revisa, planifica y organiza el material de clase",
+        "en": "Claustro on a phone: an AI assistant for teachers that reviews, plans and organizes class material"
+      },
+      "summary": {
+        "es": "Asistente de IA para docentes universitarios: cada docente conecta su propia cuenta de Gemini y sus conversaciones quedan registradas.",
+        "en": "AI assistant for university teachers: each teacher connects their own Gemini account and conversations are logged."
+      },
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "year": "2026",
+      "industry": {
+        "es": "Educación",
+        "en": ""
+      },
+      "phone": "img/subidas/movil-1-inicio-1796436128285.jpg"
+    },
+    {
+      "title": {
+        "es": "Nutrisev",
+        "en": "Nutrisev"
+      },
+      "desc": {
+        "es": "Tienda de suplementos con carrito de compras y agenda de citas de nutrición y psicología deportiva.",
+        "en": "Supplement store with a shopping cart and booking for nutrition and sports psychology appointments."
+      },
+      "stack": "React, Vite",
+      "image": "img/subidas/nutrisev-portada-pc-1796436390491.jpg",
+      "demo": "https://www.nutrisevm.com/",
+      "repo": "",
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "client": "Ninoska Muñoz",
+      "industry": {
+        "es": "Nutrición",
+        "en": ""
+      },
+      "phone": "img/subidas/nutrisev-portada-movil-1796436398355.jpg"
+    },
+    {
+      "title": {
+        "es": "Facristh",
+        "en": "Facristh"
+      },
+      "desc": {
+        "es": "Página web para un negocio de Managua que vende madera al por mayor y al detalle.",
+        "en": "Website for a Managua business that sells lumber wholesale and retail."
+      },
+      "stack": "React, Vite",
+      "image": "img/subidas/facristh-presentacion-escritorio-1796435507911.jpg",
+      "demo": "https://facristh.com/",
+      "repo": "",
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "industry": {
+        "es": "Venta de Madera",
+        "en": ""
+      },
+      "phone": "img/subidas/facristh-presentacion-celular-vertical-1796435674695.jpg"
     }
   ],
   "skills": {
@@ -929,7 +889,7 @@ window.SITE = {
         },
         {
           "t": "Sistema con panel de administración",
-          "d": "Citas, inventario, usuarios o reportes en un sistema web que tú mismo administras desde el navegador.",
+          "d": "Citas, inventario, usuarios o reportes en un sistema nativo que tú mismo administras desde tu pc.",
           "icon": "sistema",
           "featured": true,
           "time": "1 a 2 Meses",
@@ -1078,7 +1038,7 @@ window.SITE = {
         "en": "Projects · Websites, systems and apps · Emilio Monzón"
       },
       "desc": {
-        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes, Nutrisev y Facristh.",
+        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes.",
         "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
       }
     },
@@ -1108,7 +1068,7 @@ window.SITE = {
         "en": "Contact · Get a quote · Emilio Monzón"
       },
       "desc": {
-        "es": "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8603 6776 o por correo para cotizar tu sitio, sistema o app en Nicaragua.",
+        "es": "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8616 7163 o por correo para cotizar tu sitio, sistema o app en Nicaragua.",
         "en": "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8603 6776 or by email to get a quote in Nicaragua."
       }
     }
