@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxld2x43",
+  "v": "mxm0c5lf",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador de Software a la medida",
