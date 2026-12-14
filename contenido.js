@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxkxdad0",
+  "v": "mxld2x43",
   "name": "Emilio Monzón",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -301,6 +301,175 @@ window.SITE = {
       "imageAlt": {
         "es": "Pantalla de inicio del SGC con pedidos del día, avisos de inventario y accesos rápidos",
         "en": "SGC home screen with today's orders, inventory alerts and quick links"
+      },
+      "year": "2026",
+      "industry": {
+        "es": "Ventas",
+        "en": ""
+      }
+    },
+    {
+      "title": {
+        "es": "SAL · Sistema de Administración de Licorerías",
+        "en": "SAL · Liquor Store Management System"
+      },
+      "key": "sal",
+      "rate": true,
+      "downloadsBase": 0,
+      "downloadsSource": "github",
+      "desc": {
+        "es": "Sistema para licorerías que funciona en la PC del local, con o sin internet. Punto de venta con lector de código de barras que cobra en córdobas, dólares, tarjeta, transferencia o crédito, por unidad o por caja. Caja por cajero con arqueo al cierre. Inventario con código automático por producto y por lote, fechas de vencimiento y avisos de productos por agotarse o por vencer. Compras a proveedores, clientes con límite de crédito, 12 reportes en PDF o Excel, facturas tamaño carta y tickets térmicos. Perfiles de dueño, cajero y bodega, acceso desde el celular por el WiFi del local, respaldos en Google Drive y actualizaciones automáticas.",
+        "en": "Software for liquor stores that runs on the shop's own PC, with or without internet. A point of sale with barcode scanning that takes córdobas, dollars, card, bank transfer or credit, by the unit or by the case. One cash drawer per cashier with an end-of-shift count. Inventory with automatic product and lot codes, expiry dates and alerts for low or expiring stock. Supplier purchases, customers with credit limits, 12 reports in PDF or Excel, letter-size invoices and thermal receipts. Owner, cashier and warehouse roles, phone access over the shop's WiFi, Google Drive backups and automatic updates."
+      },
+      "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
+      "icon": "img/subidas/sal-icono.png",
+      "image": "img/subidas/sal-laptop-celular-cuadrado.jpg",
+      "phone": "",
+      "phone2": "",
+      "gallery": [
+        {
+          "image": "img/subidas/sal-vender.jpg",
+          "cap": {
+            "es": "Punto de venta",
+            "en": "Point of sale"
+          },
+          "alt": {
+            "es": "Punto de venta de SAL: venta en curso con ron, una caja de cerveza y hielo, y el pago en córdobas, dólares, tarjeta, transferencia o crédito",
+            "en": "SAL point of sale: a sale in progress with rum, a case of beer and ice, paid in córdobas, dollars, card, transfer or credit"
+          }
+        },
+        {
+          "image": "img/subidas/sal-inventario.jpg",
+          "cap": {
+            "es": "Inventario",
+            "en": "Inventory"
+          },
+          "alt": {
+            "es": "Inventario de SAL: alertas de productos bajo el mínimo y de lotes por vencer",
+            "en": "SAL inventory: alerts for products below minimum and lots about to expire"
+          }
+        },
+        {
+          "image": "img/subidas/sal-reportes.jpg",
+          "cap": {
+            "es": "Reportes",
+            "en": "Reports"
+          },
+          "alt": {
+            "es": "Reporte de ventas por producto en SAL, con botones para exportar a PDF y CSV",
+            "en": "SAL sales-by-product report with PDF and CSV export buttons"
+          }
+        },
+        {
+          "image": "img/subidas/sal-caja.jpg",
+          "cap": {
+            "es": "Caja",
+            "en": "Cash drawer"
+          },
+          "alt": {
+            "es": "Caja abierta en SAL: efectivo en córdobas y dólares, tarjeta, transferencia y movimientos del día",
+            "en": "Open cash drawer in SAL: cash in córdobas and dollars, card, transfer and the day's movements"
+          }
+        }
+      ],
+      "features": [
+        {
+          "es": "Cobra en córdobas y dólares, con vuelto automático",
+          "en": "Takes córdobas and dollars, with automatic change"
+        },
+        {
+          "es": "Venta por unidad o por caja, con lector de código de barras",
+          "en": "Sell by the unit or by the case, with a barcode scanner"
+        },
+        {
+          "es": "Caja por cajero con arqueo al cierre",
+          "en": "One cash drawer per cashier with an end-of-shift count"
+        },
+        {
+          "es": "Códigos automáticos por producto y por lote",
+          "en": "Automatic product and lot codes"
+        },
+        {
+          "es": "Lotes con fecha de vencimiento y avisos",
+          "en": "Lots with expiry dates and alerts"
+        },
+        {
+          "es": "Compras a proveedores y cuentas por pagar",
+          "en": "Supplier purchases and accounts payable"
+        },
+        {
+          "es": "Clientes con crédito, abonos y estado de cuenta",
+          "en": "Customers with credit, payments and statements"
+        },
+        {
+          "es": "12 reportes en PDF o Excel",
+          "en": "12 reports in PDF or Excel"
+        },
+        {
+          "es": "Factura tamaño carta y ticket térmico",
+          "en": "Letter-size invoice and thermal receipt"
+        },
+        {
+          "es": "Perfiles de dueño, cajero y bodega",
+          "en": "Owner, cashier and warehouse roles"
+        },
+        {
+          "es": "Acceso desde el celular por el WiFi del local",
+          "en": "Phone access over the shop's WiFi"
+        },
+        {
+          "es": "Respaldos en Google Drive y actualizaciones automáticas",
+          "en": "Google Drive backups and automatic updates"
+        }
+      ],
+      "download": {
+        "repo": "slevenlio27/sal-descargas",
+        "version": "1.0.0",
+        "file": "SAL_{v}_x64-setup.exe",
+        "label": {
+          "es": "Descargar prueba gratis",
+          "en": "Download the free trial"
+        },
+        "note": {
+          "es": "Es el programa completo, con 7 días de prueba gratis desde que lo instalas; no pide tarjeta ni registro. Después se sigue usando con una licencia por PC: 1 mes US$50, 6 meses US$270, 1 año US$500 o de por vida US$1,200. Si la licencia vence, tienes 5 días de gracia y tus datos no se borran. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
+          "en": "It's the full program, with a 7-day free trial from installation; no card or sign-up needed. After that it keeps working with a per-PC license: 1 month US$50, 6 months US$270, 1 year US$500 or lifetime US$1,200. If the license expires you get 5 grace days and your data is never deleted. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
+        },
+        "meta": {
+          "es": "36 MB · en español",
+          "en": "36 MB · Spanish only"
+        },
+        "manual": {
+          "url": "descargas/Manual-de-usuario-SAL.pdf",
+          "label": {
+            "es": "Manual de usuario",
+            "en": "Download the user manual"
+          },
+          "sub": {
+            "es": "PDF · 3.2 MB",
+            "en": "PDF · 3.2 MB · Spanish"
+          }
+        }
+      },
+      "cta": {
+        "label": {
+          "es": "Pedir Licencia por WhatsApp",
+          "en": "Request a demo on WhatsApp"
+        },
+        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20informaci%C3%B3n%20de%20SAL%2C%20el%20sistema%20para%20licorer%C3%ADas."
+      },
+      "demo": "",
+      "repo": "",
+      "summary": {
+        "es": "Sistema para licorerías: punto de venta en córdobas y dólares, caja, inventario con lotes y vencimientos, crédito y reportes, con o sin internet.",
+        "en": "Software for liquor stores: point of sale in córdobas and dollars, cash drawer, inventory with lots and expiry dates, credit and reports, with or without internet."
+      },
+      "result": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "SAL en una laptop con la lista de productos y sus códigos, y en un celular con las alertas de inventario",
+        "en": "SAL on a laptop showing the product list with its codes, and on a phone showing inventory alerts"
       },
       "year": "2026",
       "industry": {
@@ -1038,8 +1207,8 @@ window.SITE = {
         "en": "Projects · Websites, systems and apps · Emilio Monzón"
       },
       "desc": {
-        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, Claustro para docentes.",
-        "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh."
+        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, SAL para licorerías, Claustro para docentes.",
+        "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SGC (system for distributors and corner shops), SAL (liquor store management system), Claustro (AI assistant for teachers), Nutrisev and Facristh."
       }
     },
     "habilidades": {
