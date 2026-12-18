@@ -1,7 +1,7 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxm0c5lf",
-  "name": "Emilio Monzón",
+  "v": "mxssbuz4",
+  "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
     "en": "Full-stack developer"
@@ -1096,7 +1096,8 @@ window.SITE = {
         "Sitios Web",
         "Apps Android",
         "Automatizaciones"
-      ]
+      ],
+      "seeWork": "Proyectos"
     },
     "en": {
       "nav": {
@@ -1172,7 +1173,10 @@ window.SITE = {
   "testimonials": [],
   "fx": {
     "particles": true,
-    "typer": true
+    "typer": true,
+    "preview": {
+      "seconds": 4
+    }
   },
   "metrics": {
     "stars": true,
