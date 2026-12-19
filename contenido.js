@@ -74,8 +74,8 @@ window.SITE = {
       "downloadsBase": 0,
       "downloadsSource": "github",
       "desc": {
-        "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos.",
-        "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups."
+        "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos. Novedad en la versión 0.2.0: los vendedores toman pedidos desde el celular por el WiFi del local (sin instalar nada), con precios y existencias en vivo, cobro en efectivo o transferencia, ticket en impresora Bluetooth, pedidos guardados aunque se caiga la señal, encargos con anticipo y la ruta de reparto del día; todo llega a Caja en la PC.",
+        "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups. New in version 0.2.0: sellers take orders from their phones over the shop's Wi-Fi (nothing to install), with live prices and stock, cash or transfer payments, tickets on a Bluetooth printer, orders kept even when the signal drops, advance-paid special orders and the day's delivery route; everything reaches the Cashier on the PC."
       },
       "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
       "icon": "img/subidas/softpan-icono.png",
@@ -85,7 +85,7 @@ window.SITE = {
       "download": {
         "repo": "slevenlio27/SlevenLio27",
         "tag": "softpan-v{v}",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "file": "SoftPan_{v}_x64-setup.exe",
         "url": "descargas/SoftPan_{v}_x64-setup.exe",
         "manual": {
@@ -104,12 +104,12 @@ window.SITE = {
           "en": "Download the free trial"
         },
         "note": {
-          "es": "Es el programa completo: recetas con costo por unidad, producción del día, mermas, fiado por pulpería, gastos del local y utilidad real. La prueba dura 15 días desde que lo instalas y no pide tarjeta ni registro. Después se sigue usando con una licencia; tus datos no se borran. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
-          "en": "It's the full program: recipes with cost per unit, daily production, waste, corner-store credit, shop expenses and real profit. The trial lasts 15 days from installation and needs no card or sign-up. After that it keeps working with a license; your data is never deleted. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
+          "es": "Es el programa completo: recetas con costo por unidad, producción del día, mermas, fiado por pulpería, gastos del local, utilidad real y pedidos desde el celular de tus vendedores. La prueba dura 15 días desde que lo instalas y no pide tarjeta ni registro. Después se sigue usando con una licencia; tus datos no se borran. Si Windows muestra «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas».",
+          "en": "It's the full program: recipes with cost per unit, daily production, waste, corner-store credit, shop expenses, real profit and orders from your sellers' phones. The trial lasts 15 days from installation and needs no card or sign-up. After that it keeps working with a license; your data is never deleted. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
         },
         "meta": {
-          "es": "33 MB · en español",
-          "en": "33 MB · Spanish only"
+          "es": "35 MB · en español",
+          "en": "35 MB · Spanish only"
         }
       },
       "cta": {
