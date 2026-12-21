@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxssbuz4",
+  "v": "mxxuw8sv",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -72,7 +72,7 @@ window.SITE = {
       "key": "softpan",
       "rate": true,
       "downloadsBase": 0,
-      "downloadsSource": "github",
+      "downloadsSource": "contador",
       "desc": {
         "es": "Sistema de escritorio para panaderías y reposterías de Nicaragua que funciona en la PC del negocio, sin internet y todo en córdobas (C$). Calcula el costo de cada receta al centavo (harina por quintal, costo por libra, sub-recetas) y sugiere a cuánto vender. Registra la producción del día y las mermas, lleva el fiado de cada pulpería sin cuaderno y suma los gastos del local (alquiler, luz, agua, internet, gas, planilla) para mostrar la utilidad real del mes. Sirve para panadería con reparto o de mostrador, con usuarios y permisos (cajero, panadero, repartidor), reportes en Excel y respaldos. Novedad en la versión 0.2.0: los vendedores toman pedidos desde el celular por el WiFi del local (sin instalar nada), con precios y existencias en vivo, cobro en efectivo o transferencia, ticket en impresora Bluetooth, pedidos guardados aunque se caiga la señal, encargos con anticipo y la ruta de reparto del día; todo llega a Caja en la PC.",
         "en": "Desktop software for bakeries and pastry shops in Nicaragua that runs on the shop's own PC, offline and all in córdobas (C$). It works out each recipe's cost to the cent (flour by the sack, cost per pound, sub-recipes) and suggests a selling price. It records the day's production and waste, keeps each corner store's credit without a notebook and adds up the shop's expenses (rent, power, water, internet, gas, payroll) to show the month's real profit. It works for bakeries that deliver or sell at the counter, with users and permissions (cashier, baker, driver), Excel reports and backups. New in version 0.2.0: sellers take orders from their phones over the shop's Wi-Fi (nothing to install), with live prices and stock, cash or transfer payments, tickets on a Bluetooth printer, orders kept even when the signal drops, advance-paid special orders and the day's delivery route; everything reaches the Cashier on the PC."
@@ -337,39 +337,6 @@ window.SITE = {
             "es": "Punto de venta de SAL: venta en curso con ron, una caja de cerveza y hielo, y el pago en córdobas, dólares, tarjeta, transferencia o crédito",
             "en": "SAL point of sale: a sale in progress with rum, a case of beer and ice, paid in córdobas, dollars, card, transfer or credit"
           }
-        },
-        {
-          "image": "img/subidas/sal-inventario.jpg",
-          "cap": {
-            "es": "Inventario",
-            "en": "Inventory"
-          },
-          "alt": {
-            "es": "Inventario de SAL: alertas de productos bajo el mínimo y de lotes por vencer",
-            "en": "SAL inventory: alerts for products below minimum and lots about to expire"
-          }
-        },
-        {
-          "image": "img/subidas/sal-reportes.jpg",
-          "cap": {
-            "es": "Reportes",
-            "en": "Reports"
-          },
-          "alt": {
-            "es": "Reporte de ventas por producto en SAL, con botones para exportar a PDF y CSV",
-            "en": "SAL sales-by-product report with PDF and CSV export buttons"
-          }
-        },
-        {
-          "image": "img/subidas/sal-caja.jpg",
-          "cap": {
-            "es": "Caja",
-            "en": "Cash drawer"
-          },
-          "alt": {
-            "es": "Caja abierta en SAL: efectivo en córdobas y dólares, tarjeta, transferencia y movimientos del día",
-            "en": "Open cash drawer in SAL: cash in córdobas and dollars, card, transfer and the day's movements"
-          }
         }
       ],
       "features": [
@@ -485,7 +452,7 @@ window.SITE = {
       "key": "copy-count",
       "rate": true,
       "downloadsBase": 0,
-      "downloadsSource": "github",
+      "downloadsSource": "contador",
       "desc": {
         "es": "Herramienta gratuita y de código abierto para contar las copias de tus impresoras. Funciona en tu propia computadora y se maneja desde el navegador: lee los contadores por red (SNMP) o los capturas a mano, separa color de blanco y negro, resume el día y exporta todo a Excel. Pensada para negocios pequeños, papelerías y centros de copiado. Se abre igual desde la PC y desde el celular, conectado a la misma red.",
         "en": "Free, open source tool to count your printers' copies. It runs on your own computer and you use it from the browser: it reads the counters over the network (SNMP) or you enter them by hand, separates color from black & white, summarizes the day and exports everything to Excel. Built for small businesses, stationery shops and copy centers. It opens the same on a PC or on a phone connected to the same network."
