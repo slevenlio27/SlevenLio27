@@ -47,6 +47,16 @@ Consejos:
 - Las fotos se reducen y comprimen automáticamente antes de subirse.
 - Si editas desde dos dispositivos, publica desde uno y recarga el otro antes de seguir.
 
+## Páginas legales
+
+`sgc/*.html` y `privacidad.html` se generan; no se editan a mano. Los textos de SGC salen de la carpeta `legal/` del repositorio de SGC y el de esta página, de `legal/privacidad-web.md`:
+
+```bash
+node tools/legal-sgc.mjs ../sistema-de-gestion-comercial-sgc/legal
+```
+
+Lo marcado como privado en esos documentos no se publica; el generador se detiene si queda algo de eso o si un texto sigue incompleto. Los enlaces salen en la ficha de SGC (campo `legal` del proyecto en `contenido.js`) y al pie de cada página.
+
 ## Dominio propio (opcional)
 
 1. En **Settings → Pages → Custom domain** escribe tu dominio y guarda.

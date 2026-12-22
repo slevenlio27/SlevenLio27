@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxyweyk9",
+  "v": "mxz9lgl1",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -337,7 +337,37 @@ window.SITE = {
       "industry": {
         "es": "Ventas",
         "en": ""
-      }
+      },
+      "legal": [
+        {
+          "label": {
+            "es": "Términos y condiciones",
+            "en": "Terms and conditions (Spanish)"
+          },
+          "url": "/sgc/terminos"
+        },
+        {
+          "label": {
+            "es": "Política de privacidad",
+            "en": "Privacy policy (Spanish)"
+          },
+          "url": "/sgc/privacidad"
+        },
+        {
+          "label": {
+            "es": "Privacidad en Android",
+            "en": "Android privacy policy (Spanish)"
+          },
+          "url": "/sgc/privacidad-android"
+        },
+        {
+          "label": {
+            "es": "Avisos legales",
+            "en": "Legal notices (Spanish)"
+          },
+          "url": "/sgc/avisos-legales"
+        }
+      ]
     },
     {
       "title": {
