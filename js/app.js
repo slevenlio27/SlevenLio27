@@ -149,12 +149,27 @@
     const m = d.manual, url = m && safeUrl(m.url); if (!url) return "";
     return `<span class="dl-item"><a class="btn btn-ghost dl-manual" href="${esc(url)}"${/^https?:/i.test(url) ? ' target="_blank"' : " download"} rel="noopener">${ICONS.book}<span>${esc(t(m.label) || ui().dl.manual)}</span></a>${t(m.sub) ? `<small class="dl-sub">${esc(t(m.sub))}</small>` : ""}</span>`;
   };
+  // App para Android (opcional, download.android = { file, ready, label, sub, note, soon }): segundo botón, con enlace fijo a la
+  // última versión. Aparece solo cuando esa versión trae el .apk; mientras tanto se ve «soon». Con ready: true se muestra siempre.
+  const droid = d => d.android && /^[\w.-]+\.apk$/i.test(d.android.file || "") ? d.android : null;
+  const droidOn = d => { const a = droid(d), r = releases[d.repo]; return !!a && (a.ready === true || !!(r && r.assets.some(x => x.name === a.file))); };
+  const isAndroid = () => /Android/i.test(navigator.userAgent || "");
+  const droidItem = d => {
+    const a = droid(d); if (!a) return "";
+    return `<span class="dl-item" data-dl-droid="on"${droidOn(d) ? "" : " hidden"}><a class="btn btn-ghost dl-opt" href="https://github.com/${esc(d.repo)}/releases/latest/download/${esc(a.file)}" rel="noopener" data-dl-opt="android" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(a.label) || ui().dl.get + " Android")}</span></a>${t(a.sub) ? `<small class="dl-sub">${esc(t(a.sub))}</small>` : ""}</span>`;
+  };
+  const droidNotes = d => {
+    const a = droid(d), on = droidOn(d); if (!a) return "";
+    return `${t(a.note) ? `<p class="dl-note" data-dl-droid="on"${on ? "" : " hidden"}>${esc(t(a.note))}</p>` : ""}${t(a.soon) ? `<p class="dl-note" data-dl-droid="off"${on ? " hidden" : ""}>${esc(t(a.soon))}</p>` : ""}`;
+  };
   const fileBlock = (d, u, p) => {
-    const l = dlLink(d, fileOpt(d)), os = detectOS();
+    const l = dlLink(d, fileOpt(d)), os = detectOS(), onDroid = isAndroid() && !!droid(d);
+    const win = `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span>`;
     return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
-      <div class="dl-main"><span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span>${manualItem(d)}</div>
+      <div class="dl-main">${onDroid ? droidItem(d) + win : win + droidItem(d)}${manualItem(d)}</div>
       ${t(d.note) ? `<p class="dl-note">${esc(t(d.note))}</p>` : ""}
-      ${os !== "windows" ? `<p class="dl-note">${esc(u.desktop)}</p>` : ""}
+      ${droidNotes(d)}
+      ${os !== "windows" ? `<p class="dl-note"${onDroid ? ` data-dl-droid="off"${droidOn(d) ? " hidden" : ""}` : ""}>${esc(u.desktop)}</p>` : ""}
       <p class="dl-meta"><span data-dl-ver>${esc(u.ver + " " + l.tag)}</span>${t(d.meta) ? ` · ${esc(t(d.meta))}` : ""}</p></div>`;
   };
   const downloadBlock = p => {
@@ -180,9 +195,13 @@
       const o = a.dataset.dlOpt === "file" ? fileOpt(d) : DL_OPTS.find(x => x.id === a.dataset.dlOpt), as = o && dlAsset(releases[d.repo], d, o);
       if (as) a.href = as.browser_download_url;
     });
+    document.querySelectorAll("[data-dl-droid]").forEach(el => {
+      const a = el.closest("[data-dl]").querySelector('[data-dl-opt="android"]'), d = a && dlRepo(state.projects.find(p => dlRepo(p) && dlRepo(p).repo === a.dataset.dlRepo) || {});
+      if (d) el.hidden = (el.dataset.dlDroid === "on") !== droidOn(d);
+    });
     // La etiqueta de versión sale del enlace del botón principal, para que nunca discrepen.
     document.querySelectorAll("[data-dl-ver]").forEach(el => {
-      const a = el.closest("[data-dl]").querySelector("[data-dl-opt]"), m = a && /\/download\/([^/]+)\//.exec(a.href);
+      const a = el.closest("[data-dl]").querySelector('[data-dl-opt]:not([data-dl-opt="android"])'), m = a && /\/download\/([^/]+)\//.exec(a.href);
       if (m) el.textContent = ui().dl.ver + " " + m[1].replace(/^.*?(?=v\d)/, "");
     });
   };
