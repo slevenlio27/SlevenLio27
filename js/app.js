@@ -508,9 +508,14 @@
     const mt = document.querySelector('meta[name="theme-color"]');
     if (mt) mt.setAttribute("content", HEX.test(th.bg || "") ? th.bg : "#070B16");
   };
+  // Enlaces a los documentos legales de un proyecto (campo opcional `legal` en contenido.js).
+  const legalLinks = p => {
+    const ls = (Array.isArray(p.legal) ? p.legal : []).filter(l => l && /^\/[\w/-]+$/.test(l.url || "") && t(l.label));
+    return ls.length ? `<ul class="case-legal">${ls.map(l => `<li><a href="${esc(l.url)}">${esc(t(l.label))}</a></li>`).join("")}</ul>` : "";
+  };
   const footer = () => {
     const list = socials();
-    return list ? `<footer class="site-footer"><div class="wrap footer-row">${list}</div></footer>` : "";
+    return `<footer class="site-footer"><div class="wrap footer-row">${list}<a class="footer-legal" href="/privacidad">${lang === "es" ? "Política de privacidad" : "Privacy policy (Spanish)"}</a></div></footer>`;
   };
 
   /* ---------- vistas ---------- */
@@ -888,6 +893,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn ${cta ? "btn-ghost" : "btn-cta"}" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
       ${downloadBlock(p)}
+      ${legalLinks(p)}
       ${pkey(p) ? `<div class="mx-rate" data-mx-rate="${esc(pkey(p))}" hidden></div>` : ""}
     </div>
   </article>`;
