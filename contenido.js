@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxxuw8sv",
+  "v": "mxy51z60",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -210,15 +210,26 @@ window.SITE = {
       "downloadsBase": 0,
       "downloadsSource": "github",
       "desc": {
-        "es": "Sistema para distribuidoras y pulperías que funciona en las PC del negocio, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
-        "en": "Software for wholesale distributors and corner stores that runs on the business's own PCs, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. Reports export to Excel, automatic backups go to Google Drive, several PCs share the same database and licenses are per PC."
+        "es": "Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
+        "en": "Software for wholesale distributors and corner stores that runs on the business's own PCs and on Android phones and tablets, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. The Android app works on its own, with no computer, or synced with the PC: it scans barcodes with the camera, searches by voice, prints on Bluetooth thermal printers and sends receipts and account statements over WhatsApp. Reports export to Excel, automatic backups go to Google Drive, several PCs share the same database and licenses are per PC."
       },
-      "stack": "Tauri, React, TypeScript, Rust, PostgreSQL",
+      "stack": "Tauri, React, TypeScript, Rust, PostgreSQL, Android",
       "icon": "img/subidas/sgc-icono.png",
       "image": "img/subidas/sgc-laptop-celular-cuadrado-1796435736104.jpg",
       "phone": "",
       "phone2": "",
       "gallery": [
+        {
+          "image": "img/subidas/sgc-android.jpg",
+          "cap": {
+            "es": "App Android",
+            "en": "Android app"
+          },
+          "alt": {
+            "es": "SGC en tres celulares Android: inicio con los pedidos y cobros del día, productos con lector de códigos y búsqueda por voz, y cobros por pulpería",
+            "en": "SGC on three Android phones: home with the day's orders and payments, products with barcode scanner and voice search, and payments per store"
+          }
+        },
         {
           "image": "",
           "cap": {
@@ -266,8 +277,28 @@ window.SITE = {
           "en": "One installer includes both: the demo with sample data (on the sign-in screen, tap “Ver la demo con datos de ejemplo”) and a 15-day free trial with your own data. After that it keeps working with a license. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
         },
         "meta": {
-          "es": "32 MB · en español",
-          "en": "32 MB · Spanish only"
+          "es": "Windows: 32 MB · en español",
+          "en": "Windows: 32 MB · Spanish only"
+        },
+        "android": {
+          "file": "SGC_android.apk",
+          "ready": false,
+          "label": {
+            "es": "Descargar para Android",
+            "en": "Download for Android"
+          },
+          "sub": {
+            "es": "Celular y tablet · archivo .apk · unos 64 MB",
+            "en": "Phone and tablet · .apk file · about 64 MB"
+          },
+          "note": {
+            "es": "En Android también trae la demo y 15 días de prueba gratis. Al abrir el archivo, Android pide permiso para instalar apps desde el navegador: actívalo y toca «Instalar». Para actualizar, instala la versión nueva encima, sin desinstalar la anterior, para no perder tus datos.",
+            "en": "The Android app also includes the demo and a 15-day free trial. When you open the file, Android asks for permission to install apps from the browser: allow it and tap “Install”. To update, install the new version over the old one without uninstalling it, so you keep your data."
+          },
+          "soon": {
+            "es": "La app para Android (celular y tablet) se podrá descargar aquí muy pronto.",
+            "en": "The Android app (phone and tablet) will be available to download here very soon."
+          }
         },
         "manual": {
           "url": "descargas/Manual-de-usuario-SGC.pdf",
@@ -291,8 +322,8 @@ window.SITE = {
       "demo": "",
       "repo": "",
       "summary": {
-        "es": "Sistema para distribuidoras y pulperías: pedidos, entregas, crédito, cobros, venta en mostrador y cierre de caja, con o sin internet.",
-        "en": "Software for distributors and corner stores: orders, deliveries, credit, payments, counter sales and cash close, with or without internet."
+        "es": "Sistema para distribuidoras y pulperías: pedidos, entregas, crédito, cobros, venta en mostrador y cierre de caja, en la PC y en Android, con o sin internet.",
+        "en": "Software for distributors and corner stores: orders, deliveries, credit, payments, counter sales and cash close, on PC and Android, with or without internet."
       },
       "result": {
         "es": "",
