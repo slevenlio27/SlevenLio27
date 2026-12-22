@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxyui196",
+  "v": "mxyweyk9",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -307,8 +307,8 @@ window.SITE = {
             "en": "Download the user manual"
           },
           "sub": {
-            "es": "PDF · 8.7 MB",
-            "en": "PDF · 8.7 MB · Spanish"
+            "es": "PDF · 13.4 MB",
+            "en": "PDF · 13.4 MB · Spanish"
           }
         }
       },
