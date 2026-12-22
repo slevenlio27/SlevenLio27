@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxy51z60",
+  "v": "mxyui196",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -266,7 +266,7 @@ window.SITE = {
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.2.1",
+        "version": "0.4.0",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",
@@ -277,12 +277,12 @@ window.SITE = {
           "en": "One installer includes both: the demo with sample data (on the sign-in screen, tap “Ver la demo con datos de ejemplo”) and a 15-day free trial with your own data. After that it keeps working with a license. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
         },
         "meta": {
-          "es": "Windows: 32 MB · en español",
-          "en": "Windows: 32 MB · Spanish only"
+          "es": "Windows: 37 MB · en español",
+          "en": "Windows: 37 MB · Spanish only"
         },
         "android": {
           "file": "SGC_android.apk",
-          "ready": false,
+          "ready": true,
           "label": {
             "es": "Descargar para Android",
             "en": "Download for Android"
