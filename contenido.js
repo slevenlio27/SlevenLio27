@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxz9lgl1",
+  "v": "mxzdj5ls",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -266,7 +266,7 @@ window.SITE = {
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.4.0",
+        "version": "0.4.2",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",
