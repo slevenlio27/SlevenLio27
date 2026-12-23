@@ -1,9 +1,9 @@
 // Genera las páginas legales a partir de documentos en Markdown:
 //   sgc/terminos, sgc/privacidad, sgc/privacidad-android y sgc/avisos-legales,
-//   desde la carpeta legal/ del repositorio de SGC, y
+//   desde la carpeta legal/ del repositorio de SurtiNica, y
 //   privacidad (la de esta página web), desde legal/privacidad-web.md.
 //
-// Uso: node tools/legal-sgc.mjs <ruta a la carpeta legal/ de SGC>
+// Uso: node tools/legal-sgc.mjs <ruta a la carpeta legal/ de SurtiNica>
 //
 // Lo marcado en los documentos entre <!--privado--> y <!--/privado--> NO se
 // publica. Este repositorio es público: no escribas aquí esos datos, ni
@@ -14,16 +14,16 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://www.slevenlio27.com";
-const PROYECTO = "/proyectos#p-sgc-sistema-de-gestion-comercial";
+const PROYECTO = "/proyectos#p-surtinica-sistema-de-gestion-comercial";
 const DOCS = [
-  { md: "terminos-y-condiciones.md", url: "/sgc/terminos", titulo: "Términos y condiciones", en: "Terms and conditions of SGC",
-    desc: "Términos y condiciones de la licencia de uso de SGC, el sistema para distribuidoras y pulperías." },
-  { md: "politica-de-privacidad.md", url: "/sgc/privacidad", titulo: "Política de privacidad", en: "Privacy policy of SGC",
-    desc: "Qué datos trata SGC, dónde quedan y quién puede verlos." },
-  { md: "privacidad-android.md", url: "/sgc/privacidad-android", titulo: "Privacidad en Android", tituloPagina: "Política de privacidad de SGC para Android", en: "Privacy policy of SGC for Android",
-    desc: "Política de privacidad de la app SGC para Android (ni.sgc.app): qué datos guarda, cuándo salen del celular y cómo borrarlos." },
-  { md: "avisos-legales.md", url: "/sgc/avisos-legales", titulo: "Avisos legales", en: "Legal notices of SGC",
-    desc: "Límites de SGC: datos, facturación, impuestos y marcas de terceros." },
+  { md: "terminos-y-condiciones.md", url: "/sgc/terminos", titulo: "Términos y condiciones", en: "Terms and conditions of SurtiNica",
+    desc: "Términos y condiciones de la licencia de uso de SurtiNica, el sistema para distribuidoras y pulperías." },
+  { md: "politica-de-privacidad.md", url: "/sgc/privacidad", titulo: "Política de privacidad", en: "Privacy policy of SurtiNica",
+    desc: "Qué datos trata SurtiNica, dónde quedan y quién puede verlos." },
+  { md: "privacidad-android.md", url: "/sgc/privacidad-android", titulo: "Privacidad en Android", tituloPagina: "Política de privacidad de SurtiNica para Android", en: "Privacy policy of SurtiNica for Android",
+    desc: "Política de privacidad de la app SurtiNica para Android (ni.sgc.app): qué datos guarda, cuándo salen del celular y cómo borrarlos." },
+  { md: "avisos-legales.md", url: "/sgc/avisos-legales", titulo: "Avisos legales", en: "Legal notices of SurtiNica",
+    desc: "Límites de SurtiNica: datos, facturación, impuestos y marcas de terceros." },
 ];
 const WEB = { md: "privacidad-web.md", url: "/privacidad", titulo: "Política de privacidad", en: "Privacy policy of this website",
   desc: "Qué datos usa la página www.slevenlio27.com y con qué servicios se conecta." };
@@ -35,7 +35,7 @@ const FAVICON = (() => {
 })();
 
 const dir = process.argv[2];
-if (!dir) { console.error("Uso: node tools/legal-sgc.mjs <ruta a legal/ de SGC>"); process.exit(1); }
+if (!dir) { console.error("Uso: node tools/legal-sgc.mjs <ruta a legal/ de SurtiNica>"); process.exit(1); }
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const urlDe = md => { const d = DOCS.find(x => x.md === md); return d ? d.url : null; };
@@ -106,7 +106,7 @@ export function html(md) {
 
 function pagina(doc, cuerpo) {
   const url = ORIGIN + doc.url, deSgc = doc !== WEB;
-  const title = doc.tituloPagina ? `${doc.tituloPagina} · Emilio Monzón` : deSgc ? `${doc.titulo} · SGC · Emilio Monzón` : `${doc.titulo} · Emilio Monzón`;
+  const title = doc.tituloPagina ? `${doc.tituloPagina} · Emilio Monzón` : deSgc ? `${doc.titulo} · SurtiNica · Emilio Monzón` : `${doc.titulo} · Emilio Monzón`;
   const nav = DOCS.map(d => `<li><a href="${d.url}"${d === doc ? ' aria-current="page"' : ""}>${esc(d.titulo)}</a></li>`).join("");
   return `<!DOCTYPE html>
 <html lang="es">
@@ -128,7 +128,7 @@ function pagina(doc, cuerpo) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/estilos.css">
-<link rel="icon" href="${deSgc ? "/img/subidas/sgc-icono.png" : FAVICON}">
+<link rel="icon" href="${deSgc ? "/img/subidas/surtinica-icono.png" : FAVICON}">
 <style>
 .legal-top { display: flex; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .legal-top .volver { color: var(--muted); text-decoration: none; font-size: .95rem; }
@@ -157,10 +157,10 @@ function pagina(doc, cuerpo) {
 <body>
 <header class="wrap legal-top">
   <a class="brand" href="/" aria-label="Emilio Monzón, Inicio"><span class="brand-mark" aria-hidden="true">EM</span><span class="brand-name">Emilio Monzón</span></a>
-  <a class="volver" href="${deSgc ? PROYECTO : "/"}">← ${deSgc ? "Volver a SGC" : "Volver al inicio"}</a>
+  <a class="volver" href="${deSgc ? PROYECTO : "/"}">← ${deSgc ? "Volver a SurtiNica" : "Volver al inicio"}</a>
 </header>
 <main id="main" class="wrap">
-${deSgc ? `  <nav class="legal-nav" aria-label="Documentos legales de SGC"><ul>${nav}</ul></nav>\n` : ""}  <article class="legal">
+${deSgc ? `  <nav class="legal-nav" aria-label="Documentos legales de SurtiNica"><ul>${nav}</ul></nav>\n` : ""}  <article class="legal">
     <p class="idioma" lang="en">${esc(doc.en)}. This document is available in Spanish only.</p>
 ${cuerpo}
   </article>
