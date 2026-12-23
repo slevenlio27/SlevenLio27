@@ -126,7 +126,7 @@ window.SITE_DEFAULTS = {
     },
     proyectos: {
       title: { es: "Proyectos · Sitios, sistemas y apps en línea · Emilio Monzón", en: "Projects · Websites, systems and apps · Emilio Monzón" },
-      desc: { es: "Proyectos reales: SGE (sistema para salones de belleza), SGC (sistema para distribuidoras y pulperías), Claustro (asistente de IA para docentes), Nutrisev y Facristh.", en: "Real projects: SGE (salon management system), SGC (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh." }
+      desc: { es: "Proyectos reales: SGE (sistema para salones de belleza), SurtiNica (sistema para distribuidoras y pulperías), Claustro (asistente de IA para docentes), Nutrisev y Facristh.", en: "Real projects: SGE (salon management system), SurtiNica (system for distributors and corner shops), Claustro (AI assistant for teachers), Nutrisev and Facristh." }
     },
     habilidades: {
       title: { es: "Habilidades y tecnologías · Emilio Monzón, desarrollador web", en: "Skills and technologies · Emilio Monzón, web developer" },
