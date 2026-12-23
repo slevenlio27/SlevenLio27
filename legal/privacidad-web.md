@@ -7,7 +7,7 @@
 
 - Esta página no pide que usted cree una cuenta ni tiene formularios.
 - No usa cookies propias, no tiene anuncios y no vende datos.
-- Los programas que se descargan de aquí tienen su propia política. La de SGC está en [Política de privacidad de SGC](politica-de-privacidad.md).
+- Los programas que se descargan de aquí tienen su propia política. La de SurtiNica está en [Política de privacidad de SurtiNica](politica-de-privacidad.md).
 
 ## 2. Quién es el responsable
 
