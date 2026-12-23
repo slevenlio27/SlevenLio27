@@ -980,7 +980,10 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     const fs = (Array.isArray(p.features) ? p.features : []).map(f => t(f)).filter(Boolean);
     return fs.length ? `<h3 class="case-label">${esc(ui().dl.features)}</h3><ul class="case-features">${fs.map(f => `<li>${ICONS.check}<span>${esc(f)}</span></li>`).join("")}</ul>` : "";
   };
-  const slug = p => "p-" + (t(p.title) || "proyecto").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slugOf = s => "p-" + s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = p => slugOf(t(p.title) || "proyecto");
+  // `oldTitles` (opcional): nombres anteriores del proyecto, para que los enlaces #p-… ya compartidos sigan abriendo su ficha.
+  const oldSlugs = p => (Array.isArray(p.oldTitles) ? p.oldTitles : []).map(slugOf);
 
 
   /* Carrusel de la página de proyectos: desliza (móvil), flechas o teclado (PC); la ficha cambia con cada proyecto. */
@@ -1045,7 +1048,7 @@ ${techBars(list)}${testimonialsBlock(false)}`;
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     // Abre el proyecto indicado en la URL (#p-...), si existe.
-    const hashId = location.hash && decodeURIComponent(location.hash.slice(1)), hi = slides.findIndex(sl => sl.id === hashId);
+    const hashId = location.hash && decodeURIComponent(location.hash.slice(1)), hi = slides.findIndex((sl, i) => sl.id === hashId || (state.projects[i] && oldSlugs(state.projects[i]).includes(hashId)));
     if (hi >= 0) idx = hi;
     vp.scrollTo({ left: left(idx), behavior: "auto" }); mark(); fade();
     carStop = () => { tabBar.removeEventListener("scroll", fade); cancelAnimationFrame(raf); if (ro) ro.disconnect(); vp.removeEventListener("scroll", onScroll); vp.removeEventListener("focusin", onFocus); root.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };

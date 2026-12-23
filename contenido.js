@@ -202,32 +202,36 @@ window.SITE = {
     },
     {
       "title": {
-        "es": "SGC · Sistema de Gestión Comercial",
-        "en": "SGC · Business Management System"
+        "es": "SurtiNica · Sistema de Gestión Comercial",
+        "en": "SurtiNica · Business Management System"
       },
       "key": "sgc",
+      "oldTitles": [
+        "SGC · Sistema de Gestión Comercial",
+        "SGC · Business Management System"
+      ],
       "rate": true,
       "downloadsBase": 0,
       "downloadsSource": "github",
       "desc": {
-        "es": "Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
-        "en": "Software for wholesale distributors and corner stores that runs on the business's own PCs and on Android phones and tablets, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. The Android app works on its own, with no computer, or synced with the PC: it scans barcodes with the camera, searches by voice, prints on Bluetooth thermal printers and sends receipts and account statements over WhatsApp. Reports export to Excel, automatic backups go to Google Drive, several PCs share the same database and licenses are per PC."
+        "es": "Antes se llamaba SGC. Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
+        "en": "Formerly called SGC. Software for wholesale distributors and corner stores that runs on the business's own PCs and on Android phones and tablets, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. The Android app works on its own, with no computer, or synced with the PC: it scans barcodes with the camera, searches by voice, prints on Bluetooth thermal printers and sends receipts and account statements over WhatsApp. Reports export to Excel, automatic backups go to Google Drive, several PCs share the same database and licenses are per PC."
       },
       "stack": "Tauri, React, TypeScript, Rust, PostgreSQL, Android",
-      "icon": "img/subidas/sgc-icono.png",
-      "image": "img/subidas/sgc-laptop-celular-cuadrado-1796435736104.jpg",
+      "icon": "img/subidas/surtinica-icono.png",
+      "image": "img/subidas/surtinica-pc-y-android.jpg",
       "phone": "",
       "phone2": "",
       "gallery": [
         {
-          "image": "img/subidas/sgc-android.jpg",
+          "image": "img/subidas/surtinica-android.jpg",
           "cap": {
             "es": "App Android",
             "en": "Android app"
           },
           "alt": {
-            "es": "SGC en tres celulares Android: inicio con los pedidos y cobros del día, productos con lector de códigos y búsqueda por voz, y cobros por pulpería",
-            "en": "SGC on three Android phones: home with the day's orders and payments, products with barcode scanner and voice search, and payments per store"
+            "es": "SurtiNica en tres celulares Android: inicio con los pedidos y cobros del día, productos con lector de códigos y búsqueda por voz, y cobros por pulpería",
+            "en": "SurtiNica on three Android phones: home with the day's orders and payments, products with barcode scanner and voice search, and payments per store"
           }
         },
         {
@@ -237,8 +241,8 @@ window.SITE = {
             "en": "Reports"
           },
           "alt": {
-            "es": "Reportes del SGC: totales de la semana, ventas por día y botón para exportar a Excel",
-            "en": "SGC reports: weekly totals, sales per day and an Excel export button"
+            "es": "Reportes de SurtiNica: totales de la semana, ventas por día y botón para exportar a Excel",
+            "en": "SurtiNica reports: weekly totals, sales per day and an Excel export button"
           }
         },
         {
@@ -248,8 +252,8 @@ window.SITE = {
             "en": "Backups"
           },
           "alt": {
-            "es": "Copias de seguridad del SGC: respaldo en Google Drive, respaldo en la PC y lista de respaldos para restaurar",
-            "en": "SGC backups: Google Drive backup, local backup and a list of backups to restore"
+            "es": "Copias de seguridad de SurtiNica: respaldo en Google Drive, respaldo en la PC y lista de respaldos para restaurar",
+            "en": "SurtiNica backups: Google Drive backup, local backup and a list of backups to restore"
           }
         },
         {
@@ -259,14 +263,14 @@ window.SITE = {
             "en": "Several PCs"
           },
           "alt": {
-            "es": "Pantalla para usar el SGC en varias PC: cuál es la PC principal y cómo conectar las demás",
-            "en": "Screen for using SGC on several PCs: which one is the main PC and how to connect the others"
+            "es": "Pantalla para usar SurtiNica en varias PC: cuál es la PC principal y cómo conectar las demás",
+            "en": "Screen for using SurtiNica on several PCs: which one is the main PC and how to connect the others"
           }
         }
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.4.2",
+        "version": "0.4.3",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",
@@ -307,8 +311,8 @@ window.SITE = {
             "en": "Download the user manual"
           },
           "sub": {
-            "es": "PDF · 13.4 MB",
-            "en": "PDF · 13.4 MB · Spanish"
+            "es": "PDF · 14.1 MB",
+            "en": "PDF · 14.1 MB · Spanish"
           }
         }
       },
@@ -317,7 +321,7 @@ window.SITE = {
           "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
-        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGC%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
+        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SurtiNica%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
       },
       "demo": "",
       "repo": "",
@@ -330,8 +334,8 @@ window.SITE = {
         "en": ""
       },
       "imageAlt": {
-        "es": "Pantalla de inicio del SGC con pedidos del día, avisos de inventario y accesos rápidos",
-        "en": "SGC home screen with today's orders, inventory alerts and quick links"
+        "es": "Pantalla de inicio de SurtiNica con pedidos del día, avisos de inventario y accesos rápidos",
+        "en": "SurtiNica home screen with today's orders, inventory alerts and quick links"
       },
       "year": "2026",
       "industry": {
@@ -1239,8 +1243,8 @@ window.SITE = {
         "en": "Projects · Websites, systems and apps · Emilio Monzón"
       },
       "desc": {
-        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SGC para distribuidoras y pulperías, SAL para licorerías, Claustro para docentes.",
-        "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SGC (system for distributors and corner shops), SAL (liquor store management system), Claustro (AI assistant for teachers), Nutrisev and Facristh."
+        "es": "Proyectos reales: SoftPan para panaderías y reposterías, SGE para salones de belleza, SurtiNica para distribuidoras y pulperías, SAL para licorerías, Claustro para docentes.",
+        "en": "Real projects: SoftPan (bakery management system), SGE (salon management system), SurtiNica (system for distributors and corner shops), SAL (liquor store management system), Claustro (AI assistant for teachers), Nutrisev and Facristh."
       }
     },
     "habilidades": {
