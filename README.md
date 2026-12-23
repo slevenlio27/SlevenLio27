@@ -49,13 +49,13 @@ Consejos:
 
 ## Páginas legales
 
-`sgc/*.html` y `privacidad.html` se generan; no se editan a mano. Los textos de SGC salen de la carpeta `legal/` del repositorio de SGC y el de esta página, de `legal/privacidad-web.md`:
+`sgc/*.html` y `privacidad.html` se generan; no se editan a mano. Los textos de SurtiNica salen de la carpeta `legal/` del repositorio de SurtiNica y el de esta página, de `legal/privacidad-web.md`:
 
 ```bash
 node tools/legal-sgc.mjs ../sistema-de-gestion-comercial-sgc/legal
 ```
 
-Lo marcado como privado en esos documentos no se publica; el generador se detiene si queda algo de eso o si un texto sigue incompleto. Los enlaces salen en la ficha de SGC (campo `legal` del proyecto en `contenido.js`) y al pie de cada página.
+Lo marcado como privado en esos documentos no se publica; el generador se detiene si queda algo de eso o si un texto sigue incompleto. Los enlaces salen en la ficha de SurtiNica (campo `legal` del proyecto en `contenido.js`) y al pie de cada página.
 
 ## Dominio propio (opcional)
 
