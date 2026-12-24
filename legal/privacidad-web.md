@@ -1,7 +1,7 @@
 # Política de privacidad de esta página web
 
 **Página:** www.slevenlio27.com\
-**Fecha:** 22 de diciembre de 2026
+**Fecha:** 24 de diciembre de 2026
 
 ## 1. Resumen
 
@@ -11,7 +11,7 @@
 
 ## 2. Quién es el responsable
 
-La página es de **Norman Emilio Peralta Monzon**, en Condega, Estelí, Nicaragua. Para preguntas sobre privacidad: **slevenlio27@gmail.com**.
+La página es de **SlevenLio27**. Para preguntas sobre privacidad: **slevenlio27@gmail.com** o WhatsApp **+505 8616 7163**.
 
 ## 3. Qué se guarda en su navegador
 
