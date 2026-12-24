@@ -85,13 +85,9 @@ window.SITE = {
       "download": {
         "repo": "slevenlio27/SlevenLio27",
         "tag": "softpan-v{v}",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "file": "SoftPan_{v}_x64-setup.exe",
         "url": "descargas/SoftPan_{v}_x64-setup.exe",
-        "paused": {
-          "es": "Estamos preparando una versión nueva del instalador. Pídela por WhatsApp y te avisamos cuando esté lista.",
-          "en": "We're preparing a new version of the installer. Ask for it on WhatsApp and we'll let you know when it's ready."
-        },
         "manual": {
           "url": "descargas/Manual-de-usuario-SoftPan.pdf",
           "label": {
