@@ -53,7 +53,7 @@
   /* ---------- helpers ---------- */
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = u => (u && !/^\s*(javascript|vbscript|data:text)/i.test(u)) ? String(u).trim() : "";
-  const src = u => assetMap[u] || safeUrl(u);
+  const src = u => safeUrl(assetMap[u] || u);
   const initials = n => (n || "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   const paras = s => s.split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("");
@@ -1167,7 +1167,10 @@ ${techBars(list)}${testimonialsBlock(false)}`;
   };
   if (preview) {
     window.addEventListener("message", e => {
-      if (e.source !== window.parent || !e.data || e.data.type !== "portfolio-state") return;
+      // Solo se acepta el mensaje si viene del mismo sitio (el panel admin en
+      // una pestaña que contiene esta página). Así, si otra web la mete en un
+      // marco, no puede inyectar contenido ni ejecutar código aquí.
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== "portfolio-state") return;
       assetMap = e.data.assets || {};
       if (e.data.lang && e.data.lang !== lang) lang = e.data.lang;
       const y = window.scrollY;
