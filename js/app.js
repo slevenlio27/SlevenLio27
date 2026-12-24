@@ -162,7 +162,9 @@
     const a = droid(d), on = droidOn(d); if (!a) return "";
     return `${t(a.note) ? `<p class="dl-note" data-dl-droid="on"${on ? "" : " hidden"}>${esc(t(a.note))}</p>` : ""}${t(a.soon) ? `<p class="dl-note" data-dl-droid="off"${on ? " hidden" : ""}>${esc(t(a.soon))}</p>` : ""}`;
   };
+  // download.paused = { es, en } (opcional): quita el botón del instalador y muestra ese aviso; el manual sigue disponible.
   const fileBlock = (d, u, p) => {
+    if (d.paused) return `<div class="dl">${manualItem(d) ? `<div class="dl-main">${manualItem(d)}</div>` : ""}<p class="dl-note">${esc(t(d.paused))}</p></div>`;
     const l = dlLink(d, fileOpt(d)), os = detectOS(), onDroid = isAndroid() && !!droid(d);
     const win = `<span class="dl-item"><a class="btn btn-ghost dl-opt" href="${esc(l.url)}" rel="noopener" data-dl-opt="file" data-dl-repo="${esc(d.repo)}">${ICONS.down}<span>${esc(t(d.label) || u.get + " Windows")}</span></a><small class="dl-sub">${esc(u.win)}</small></span>`;
     return `<div class="dl" data-dl data-dl-key="${esc(pkey(p))}">
