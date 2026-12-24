@@ -57,6 +57,12 @@ node tools/legal-sgc.mjs ../sistema-de-gestion-comercial-sgc/legal
 
 Lo marcado como privado en esos documentos no se publica; el generador se detiene si queda algo de eso o si un texto sigue incompleto. Los enlaces salen en la ficha de SurtiNica (campo `legal` del proyecto en `contenido.js`) y al pie de cada página.
 
+## Página de SurtiNica
+
+`surtinica.html` (en `/surtinica`) es una página propia, escrita a mano: no sale de `contenido.js` ni del panel. Usa `css/surtinica.css`, `js/surtinica.js`, `img/surtinica/` y `videos/surtinica/`. Se enlaza desde la ficha del proyecto con el campo `page` de `contenido.js`.
+
+Los botones apuntan solos a la última versión publicada en `sgc-descargas`. En cada versión nueva conviene cambiar el número de respaldo en `surtinica.html` y en `download.version` de `contenido.js`. Cuando la app salga en Google Play, busca «Próximamente en Google Play» en `surtinica.html` y pon el enlace.
+
 ## Dominio propio (opcional)
 
 1. En **Settings → Pages → Custom domain** escribe tu dominio y guarda.
