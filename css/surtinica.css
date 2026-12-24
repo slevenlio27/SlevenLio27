@@ -1,0 +1,154 @@
+/* Página de SurtiNica (/surtinica). Colores del ícono y de los videos: toldo verde y blanco sobre naranja. */
+:root {
+  --naranja: #FF7A00; --naranja-sombra: #E56C00; --verde: #1F6F4A; --hondo: #123B28; --ambar: #FFB020;
+  --tinta: #17211B; --gris: #55625A; --papel: #F2F4F1; --linea: #D3DAD4;
+  --titulo: "Space Grotesk", system-ui, sans-serif; --texto: "Archivo", system-ui, sans-serif;
+  --borde: clamp(18px, 4.5vw, 56px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); }
+h3 { font-size: 1.5rem; letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+.ancho { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--borde); }
+.saltar { position: absolute; left: 12px; top: -80px; z-index: 9; background: #fff; padding: 12px 16px; border-radius: 8px; }
+.saltar:focus { top: 12px; }
+
+/* ---------- rótulo y toldo ---------- */
+.rotulo { background: var(--hondo); color: #fff; }
+.rotulo :focus-visible, .conexion :focus-visible, .pie :focus-visible { outline-color: var(--ambar); }
+.rotulo .ancho { display: flex; align-items: center; gap: 8px 28px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 700 1.4rem/1 var(--titulo); letter-spacing: -.02em; text-decoration: none; }
+.marca img { width: 40px; height: 40px; }
+.rotulo nav { display: flex; gap: 4px; }
+.rotulo nav a { padding: 12px; text-decoration: none; font-weight: 500; }
+.rotulo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.toldo { display: block; width: 100%; height: 74px; margin-bottom: -1px; }
+
+/* ---------- portada ---------- */
+.portada { background: var(--naranja); overflow: hidden; }
+.portada .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-top: 28px; }
+.portada h1 { font-size: clamp(2.5rem, 5.1vw, 4.4rem); line-height: .98; letter-spacing: -.04em; }
+.portada .entrada { margin-top: 20px; font-size: 1.2rem; line-height: 1.45; max-width: 34ch; }
+.portada-texto { padding-bottom: 56px; }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.boton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 10px 16px; border-radius: 12px; background: var(--tinta); color: #fff; font: 600 1.06rem/1.2 var(--texto); text-decoration: none; text-align: center; transition: background-color .15s ease; }
+.boton:hover { background: var(--hondo); }
+.boton:active { transform: translateY(1px); }
+.boton svg { width: 24px; height: 24px; flex: none; }
+.botones .boton span { text-align: left; }
+.tienda { margin-top: 16px; font-weight: 500; }
+.tienda strong { font-weight: 600; }
+
+/* PC y celular sobre el mostrador, con los datos del mismo negocio */
+.mostrador { align-self: end; }
+.tipo { display: flex; width: max-content; max-width: 100%; margin: 0 auto 22px; padding: 4px; border: 2px solid var(--tinta); border-radius: 12px; }
+.tipo button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 7px; background: none; color: var(--tinta); font: 600 1rem/1 var(--texto); cursor: pointer; }
+.tipo button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.equipos { position: relative; padding-right: 9%; }
+.pantalla { position: relative; overflow: hidden; background: var(--papel); }
+.pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.portada .pantalla img { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; }
+.portada .pantalla img.ver { opacity: 1; }
+.pc-tapa { padding: 2.2% 2.2% 2.6%; background: #1B1F1D; border-radius: 18px 18px 0 0; margin-inline: 4%; }
+.pc .pantalla { aspect-ratio: 16 / 10; border-radius: 5px; }
+.pc-base { height: 18px; background: #D8DEDA; border-radius: 3px 3px 12px 12px; border-bottom: 5px solid #A9B3AD; }
+.cel { position: absolute; right: 0; bottom: 3px; width: 27%; padding: 1.3%; background: #0E1110; border-radius: 26px; box-shadow: 0 0 0 3px var(--naranja); }
+/* la franja blanca de arriba hace de barra de estado del teléfono */
+.cel .pantalla { aspect-ratio: 390 / 830; border-radius: 19px; background: #fff; }
+.cel .pantalla img, .portada .cel .pantalla img { position: absolute; inset: auto 0 0; height: auto; }
+.tabla { height: 26px; background: var(--hondo); }
+
+/* ---------- cada equipo ---------- */
+.seccion { padding-block: clamp(64px, 8vw, 112px); }
+.bajada { margin-top: 18px; max-width: 62ch; font-size: 1.15rem; color: var(--gris); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 88px); margin-top: 52px; }
+.dos .vista { height: 330px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: var(--verde); border-radius: 20px; }
+.dos .vista.v-cel { background: var(--ambar); align-items: flex-start; }
+.v-pc .pc-tapa { width: 86%; margin: 0; padding-bottom: 0; }
+.v-pc .pantalla { aspect-ratio: 16 / 9.4; border-radius: 5px 5px 0 0; }
+.v-cel .cel { position: static; width: 250px; flex: none; margin-top: 32px; padding: 9px; border-radius: 36px; box-shadow: none; }
+.v-cel .cel .pantalla { border-radius: 28px; }
+.dos h3 { margin-top: 28px; font-size: 1.9rem; }
+.dos li { padding-block: 16px; border-bottom: 1px solid var(--linea); color: var(--gris); }
+.dos li:last-child { border-bottom: 0; }
+.dos li strong { display: block; color: var(--tinta); font-weight: 600; font-size: 1.12rem; }
+
+/* ---------- conexión ---------- */
+.conexion { background: var(--hondo); color: #fff; }
+.modos { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: clamp(28px, 4vw, 56px); margin-top: 48px; align-items: start; }
+.modos svg { display: block; height: 92px; width: auto; max-width: 100%; margin-bottom: 22px; }
+.modos p { margin-top: 10px; color: #D5E3DA; }
+.licencia { margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .25); max-width: 80ch; color: #D5E3DA; }
+.licencia strong { color: #fff; font-weight: 600; }
+
+/* ---------- videos ---------- */
+.videos { background: var(--papel); }
+.grupos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: 44px; }
+.reels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+.reel { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--hondo); }
+.reel video { width: 100%; height: 100%; object-fit: cover; }
+.reel button { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; border-radius: 16px; }
+.reel button:focus-visible { outline-offset: -6px; }
+.reel button span { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ambar); color: var(--tinta); }
+.reel button:hover span { background: #fff; }
+.reel button svg { width: 24px; height: 24px; margin-left: 3px; }
+.reel button[hidden] { display: none; }
+.reels figcaption { margin-top: 12px; line-height: 1.4; }
+.reels figcaption strong { display: block; font-weight: 600; }
+.reels figcaption span { color: var(--gris); }
+
+/* ---------- descargar ---------- */
+.dos.bajar { margin-top: 44px; }
+.bajar h3 { margin-top: 0; }
+.bajar .boton { margin-top: 20px; }
+.bajar .dato { margin-top: 10px; font-size: .97rem; color: var(--gris); }
+.bajar ol { margin: 20px 0 0; padding-left: 1.3em; }
+.bajar ol li { padding: 4px 0 4px 4px; border: 0; color: var(--tinta); }
+.guia { display: inline-block; margin-top: 18px; padding-block: 8px; font-weight: 600; text-underline-offset: 4px; }
+.guia small { font-size: .95rem; font-weight: 400; color: var(--gris); }
+.pedir { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 56px; padding: 28px 32px; border-radius: 20px; background: var(--ambar); }
+.pedir p { max-width: 56ch; font-size: 1.1rem; }
+.pedir .boton { flex: none; padding-inline: 24px; }
+
+.pie { background: var(--hondo); color: #D5E3DA; font-size: .97rem; }
+.pie .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 32px; }
+.pie ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.pie a { display: inline-block; padding-block: 8px; text-underline-offset: 4px; }
+
+@media (max-width: 940px) {
+  .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .portada-texto { padding-bottom: 36px; }
+  .portada .entrada { max-width: 46ch; }
+  .mostrador { width: 100%; max-width: 640px; margin-inline: auto; }
+  .modos { grid-template-columns: 1fr 1fr; }
+  .modos > :last-child { grid-column: 1 / -1; }
+  .grupos { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .rotulo nav a:not(.fijo) { display: none; }
+  .portada .ancho { padding-top: 14px; }
+  .botones { gap: 10px; }
+  .boton { padding-inline: 10px; }
+  .botones .boton span { text-align: center; }
+  .botones .boton { flex-direction: column; gap: 6px; min-height: 84px; font-size: 1rem; }
+  .equipos { padding-right: 5%; }
+  .pc-tapa { margin-inline: 2%; border-radius: 12px 12px 0 0; }
+  .pc-base { height: 12px; border-bottom-width: 4px; }
+  .equipos .cel { width: 31%; border-radius: 17px; }
+  .equipos .cel .pantalla { border-radius: 13px; }
+  .dos { grid-template-columns: 1fr; gap: 56px; }
+  .dos .vista { height: 270px; }
+  .reels { gap: 12px; }
+  .pedir { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+  .modos svg { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
