@@ -138,7 +138,7 @@ window.SITE_DEFAULTS = {
     },
     contacto: {
       title: { es: "Contacto · Cotiza tu sitio web, sistema o app · Emilio Monzón", en: "Contact · Get a quote · Emilio Monzón" },
-      desc: { es: "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8603 6776 o por correo para cotizar tu sitio, sistema o app en Nicaragua.", en: "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8603 6776 or by email to get a quote in Nicaragua." }
+      desc: { es: "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8616 7163 o por correo para cotizar tu sitio, sistema o app en Nicaragua.", en: "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8616 7163 or by email to get a quote in Nicaragua." }
     }
   },
   theme: {

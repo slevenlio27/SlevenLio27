@@ -117,7 +117,7 @@ window.SITE = {
           "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
-        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SoftPan%2C%20el%20sistema%20para%20panader%C3%ADas%20y%20reposter%C3%ADas."
+        "url": "https://wa.me/50586167163?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SoftPan%2C%20el%20sistema%20para%20panader%C3%ADas%20y%20reposter%C3%ADas."
       },
       "demo": "",
       "repo": "",
@@ -179,7 +179,7 @@ window.SITE = {
           "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
-        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGE%2C%20el%20sistema%20para%20salones%20de%20belleza."
+        "url": "https://wa.me/50586167163?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SGE%2C%20el%20sistema%20para%20salones%20de%20belleza."
       },
       "demo": "",
       "repo": "",
@@ -328,7 +328,7 @@ window.SITE = {
           "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
-        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SurtiNica%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
+        "url": "https://wa.me/50586167163?text=Hola%20Emilio%2C%20quiero%20una%20demo%20de%20SurtiNica%2C%20el%20sistema%20para%20distribuidoras%20y%20pulper%C3%ADas."
       },
       "demo": "",
       "repo": "",
@@ -494,7 +494,7 @@ window.SITE = {
           "es": "Pedir Licencia por WhatsApp",
           "en": "Request a demo on WhatsApp"
         },
-        "url": "https://wa.me/50586036776?text=Hola%20Emilio%2C%20quiero%20informaci%C3%B3n%20de%20SAL%2C%20el%20sistema%20para%20licorer%C3%ADas."
+        "url": "https://wa.me/50586167163?text=Hola%20Emilio%2C%20quiero%20informaci%C3%B3n%20de%20SAL%2C%20el%20sistema%20para%20licorer%C3%ADas."
       },
       "demo": "",
       "repo": "",
@@ -1281,7 +1281,7 @@ window.SITE = {
       },
       "desc": {
         "es": "Cuéntame qué necesita tu negocio y lo construimos. Escríbeme por WhatsApp al +505 8616 7163 o por correo para cotizar tu sitio, sistema o app en Nicaragua.",
-        "en": "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8603 6776 or by email to get a quote in Nicaragua."
+        "en": "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8616 7163 or by email to get a quote in Nicaragua."
       }
     }
   }
