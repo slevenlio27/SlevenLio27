@@ -49,7 +49,7 @@
       <div class="field"><label for="o">Usuario de GitHub</label><input id="o" type="text" value="${esc(owner)}" required autocapitalize="off" spellcheck="false"></div>
       <div class="field"><label for="r">Repositorio</label><input id="r" type="text" value="${esc(repo)}" required autocapitalize="off" spellcheck="false" placeholder="usuario.github.io"></div>
       <div class="field"><label for="tk">Token de acceso</label><input id="tk" type="password" required autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></div>
-      <label class="check"><input id="rem" type="checkbox"> Recordar en este dispositivo</label>
+      <p class="sub" style="margin:0">Por seguridad, el token no se guarda en este equipo: se te pedirá otra vez cuando cierres y vuelvas a abrir el navegador.</p>
       <button class="btn primary" type="submit" style="width:100%">Entrar</button>
       <details class="help"><summary>¿Cómo creo el token?</summary><ol>
         <li>En GitHub abre Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
@@ -63,8 +63,10 @@
       e.preventDefault();
       const btn = f.querySelector("button[type=submit]");
       btn.disabled = true; btn.textContent = "Verificando…";
-      const o = f.querySelector("#o").value.trim(), r = f.querySelector("#r").value.trim(), tk = f.querySelector("#tk").value.trim(), rem = f.querySelector("#rem").checked;
-      try { await login(o, r, tk); store.set("gh-owner", o, true); store.set("gh-repo", r, true); store.set("gh-token", tk, rem); }
+      const o = f.querySelector("#o").value.trim(), r = f.querySelector("#r").value.trim(), tk = f.querySelector("#tk").value.trim();
+      // El token nunca va a localStorage: solo a sessionStorage (se borra al
+      // cerrar el navegador), para acotar el daño si se colara un XSS (F13).
+      try { await login(o, r, tk); store.set("gh-owner", o, true); store.set("gh-repo", r, true); store.set("gh-token", tk, false); }
       catch (err) { showLogin(err.message); }
     });
   }
@@ -606,6 +608,10 @@
   }
 
   /* ---------- inicio ---------- */
+  // Borra cualquier token que una versión anterior hubiera dejado guardado en
+  // el equipo con "Recordar"; de aquí en adelante el token solo vive en la
+  // sesión del navegador (F13).
+  try { localStorage.removeItem("gh-token"); } catch (e) {}
   const tk = store.get("gh-token"), o = store.get("gh-owner"), r = store.get("gh-repo");
   if (tk && o && r) {
     app.innerHTML = `<div class="login"><p class="sub">Conectando con GitHub…</p></div>`;
