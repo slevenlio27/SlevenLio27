@@ -1,6 +1,6 @@
 // Contenido del portafolio. Lo genera admin.html al publicar; no hace falta editarlo a mano.
 window.SITE = {
-  "v": "mxzdj5ls",
+  "v": "my128x9r",
   "name": "Emilio Monzon (SlevenLio27)",
   "role": {
     "es": "Desarrollador de Software a la medida",
@@ -212,6 +212,13 @@ window.SITE = {
       ],
       "rate": true,
       "downloadsBase": 0,
+      "page": {
+        "url": "/surtinica",
+        "label": {
+          "es": "Conocer SurtiNica",
+          "en": "See the SurtiNica page (Spanish)"
+        }
+      },
       "downloadsSource": "github",
       "desc": {
         "es": "Antes se llamaba SGC. Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldos automáticos en Google Drive, varias PC conectadas a la misma base y licencias por PC.",
@@ -270,7 +277,7 @@ window.SITE = {
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.4.3",
+        "version": "0.4.7",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",

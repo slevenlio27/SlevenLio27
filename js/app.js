@@ -879,6 +879,8 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       const short = p => t(p.title).split(/\s·\s/)[0];
       const slides = list.map((p, i) => {
         const demo = safeUrl(p.demo), repo = safeUrl(p.repo), cta = safeUrl(p.cta && p.cta.url);
+        // `page` (opcional, { url, label }): página propia del proyecto en este mismo sitio.
+        const own = p.page && /^\/[\w/-]+$/.test(p.page.url || "") && t(p.page.label) ? `<a class="btn btn-ghost" href="${esc(p.page.url)}"><span>${esc(t(p.page.label))}</span></a>` : "";
         const stack = (p.stack || "").split(",").map(x => x.trim()).filter(Boolean);
         return `<article class="case slide${i % 2 ? " flip" : ""}" id="${slug(p)}" role="group" aria-roledescription="slide" aria-label="${i + 1} ${esc(u.of)} ${list.length}" data-slide="${i}">
     <div class="case-media${gallery(p).length ? " has-thumbs" : ""}">${phones(p).length ? `<div class="duo">${shot(p)}${phones(p).map((u, k) => `<figure class="device phone duo-phone duo-phone-${k + 1}"><div class="phone-screen"><img src="${esc(u)}" alt="${esc(t(k ? p.phone2Alt : p.phoneAlt) || ((lang === "es" ? "Versión móvil de " : "Mobile version of ") + t(p.title) + (phones(p).length > 1 ? " (" + (k + 1) + ")" : "")))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></div></figure>`).join("")}</div>` : shot(p)}${thumbs(p)}</div>
@@ -891,7 +893,7 @@ ${soft.length ? `<section class="block wrap" aria-labelledby="traits-title">
       ${t(p.desc) || featureList(p) ? `<details class="case-details"><summary>${esc(u.caseDetails)}</summary>${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}</details>` : ""}`
         : `${t(p.desc) ? `<p class="case-desc">${esc(t(p.desc))}</p>` : ""}${featureList(p)}`}
       ${stack.length ? `<h3 class="case-label">${esc(u.built)}</h3><ul class="tags">${stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${demo || repo || cta ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${demo ? `<a class="btn ${cta ? "btn-ghost" : "btn-cta"}" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
+      ${demo || repo || cta || own ? `<div class="case-links">${cta ? `<a class="btn btn-cta" href="${esc(cta)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/i.test(cta) ? ICONS.whatsapp : ""}<span>${esc(t(p.cta.label) || u.demo)}</span></a>` : ""}${own}${demo ? `<a class="btn ${cta ? "btn-ghost" : "btn-cta"}" href="${esc(demo)}" target="_blank" rel="noopener">${esc(u.demo)}${ICONS.out}</a>` : ""}${repo ? `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${ICONS.github}${esc(u.repo)}</a>` : ""}</div>` : ""}
       ${downloadBlock(p)}
       ${legalLinks(p)}
       ${pkey(p) ? `<div class="mx-rate" data-mx-rate="${esc(pkey(p))}" hidden></div>` : ""}
