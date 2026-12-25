@@ -105,10 +105,18 @@
   /* ---------- editor ---------- */
   const SECTIONS = { inicio: "Inicio", sobre: "Sobre mí", proyectos: "Proyectos", habilidades: "Habilidades", experiencia: "Experiencia", contacto: "Contacto" };
   const SOCIAL_TYPES = { whatsapp: "WhatsApp", github: "GitHub", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", x: "X", youtube: "YouTube", tiktok: "TikTok", web: "Sitio web", email: "Correo" };
-  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["valoraciones", "Valoraciones"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["buscadores", "Buscadores"], ["colores", "Colores"], ["botones", "Textos de interfaz"]];
+  const TABS = [["general", "General"], ["secciones", "Secciones"], ["inicio", "Inicio"], ["proyectos", "Proyectos"], ["valoraciones", "Valoraciones"], ["testimonios", "Testimonios"], ["habilidades", "Habilidades"], ["experiencia", "Experiencia"], ["contacto", "Contacto"], ["fotos", "Fotos"], ["buscadores", "Buscadores"], ["colores", "Colores"], ["botones", "Textos de interfaz"], ["surtinica", "SurtiNica"]];
   let tab = "general", lang = "es", frame = null, frameReady = false, device = "desktop";
   const dirty = () => JSON.stringify(state) !== JSON.stringify(saved);
 
+  const previewUrl = () => (tab === "surtinica" ? "surtinica.html" : "index.html") + "?preview=1";
+  // La pestaña SurtiNica muestra su propia página; las demás, el portafolio. replace() no llena el historial.
+  let framePage = "";
+  function swapPreview() {
+    if (framePage === previewUrl()) return;
+    framePage = previewUrl(); frameReady = false;
+    frame.contentWindow.location.replace(new URL(framePage, location.href).href);
+  }
   function showEditor() {
     app.innerHTML = `<div class="shell">
       <header class="topbar">
@@ -129,11 +137,11 @@
         </section>
         <section class="preview" aria-label="Vista previa">
           <div class="preview-bar"><div class="seg dev" role="group" aria-label="Dispositivo"><button type="button" data-device="desktop" aria-pressed="true">Escritorio</button><button type="button" data-device="mobile" aria-pressed="false">Móvil</button></div></div>
-          <div class="frame-wrap"><iframe title="Vista previa del portafolio" src="index.html?preview=1"></iframe></div>
+          <div class="frame-wrap"><iframe title="Vista previa del portafolio" src="${previewUrl()}"></iframe></div>
         </section>
       </div>
     </div>`;
-    frame = app.querySelector("iframe");
+    frame = app.querySelector("iframe"); framePage = previewUrl(); frameReady = false;
     const shell = app.querySelector(".shell"), panel = app.querySelector(".panel");
     app.querySelector("[data-toggle-preview]").addEventListener("click", e => {
       const onP = shell.classList.toggle("show-preview");
@@ -160,7 +168,7 @@
     app.querySelector(".tabs").addEventListener("click", e => {
       const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab;
       app.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-      paint(); panel.scrollTop = 0;
+      paint(); panel.scrollTop = 0; swapPreview();
     });
     panel.addEventListener("input", onInput);
     panel.addEventListener("change", onChange);
@@ -172,13 +180,14 @@
     if (!frame || e.source !== frame.contentWindow || !e.data || e.data.type !== "portfolio-ready") return;
     frameReady = true; sendPreview();
   });
-  let sendTimer = null;
+  let sendTimer = null, animar = false;
   function sendPreview() {
     clearTimeout(sendTimer);
     sendTimer = setTimeout(() => {
       if (!frame || !frameReady) return;
       const assets = { ...recent }; for (const k in pending) assets[k] = pending[k].dataUrl;
-      frame.contentWindow.postMessage({ type: "portfolio-state", state, assets, lang }, "*");
+      frame.contentWindow.postMessage({ type: "portfolio-state", state, assets, lang, animar }, "*");
+      animar = false;
     }, 120);
   }
   function setStatus(msg, kind) { const s = app.querySelector(".topbar .status"); if (s) { s.textContent = msg; s.className = "status" + (kind ? " " + kind : ""); } }
@@ -431,10 +440,46 @@
       h += `<p class="group-title">Contacto</p><div class="grid2">${uf("Botón correo", "mail")}${uf("Botón copiar", "copy")}${uf("Al copiar", "copied")}${uf("Botón CV", "cv")}</div>`;
       h += `<p class="group-title">Habilidades</p><div class="grid2">${[0, 1, 2, 3].map(i => uf(`Nivel ${i + 1}`, `levels.${i}`)).join("")}${uf("Año (singular)", "yearOne")}${uf("Años (plural)", "yearMany")}</div>${uf("Indicación al pie de habilidades personales", "tapHint")}`;
     }
+    if (tab === "surtinica") h = surtinicaPanel();
     panel.innerHTML = h;
     panel.querySelectorAll("[data-wc]").forEach(x => wordCount(x.dataset.wc));
     panel.querySelectorAll("[data-cc]").forEach(x => charCount(x.dataset.cc));
   }
+  /* Página /surtinica: solo en español, así que los textos son cadenas simples. */
+  const ST = "surtinica";
+  const ta = (label, path) => `<div class="field"><label>${label}</label><textarea data-path="${path}">${esc(get(path) || "")}</textarea></div>`;
+  const stLineas = (label, path) => `<div class="field"><label>${label}</label><textarea data-list="${path}">${esc((get(path) || []).join("\n"))}</textarea></div>`;
+  const stLista = (path, noun, a, b, al, bl) => (get(path) || []).map((x, i, all) => `<div class="card"><div class="card-top">${noun} ${i + 1}${tools(path, i, all.length)}</div>`
+    + pf(al, `${path}.${i}.${a}`) + ta(bl, `${path}.${i}.${b}`) + `</div>`).join("") + `<button class="btn small" type="button" data-add="${path}">Agregar ${noun.toLowerCase()}</button>`;
+  function surtinicaPanel() {
+    // Los ajustes que falten se ponen en las dos copias para que no cuenten como cambios.
+    for (const root of [state, saved]) {
+      const s = root[ST] = root[ST] || {};
+      s.anim = Object.assign({ entrada: true, siempre: false, cierre: true, ritmo: "normal" }, s.anim);
+      for (const [a, b] of [["equipos", "pc"], ["equipos", "cel"], ["preguntas", "lista"]]) { s[a] = s[a] || {}; s[a][b] = s[a][b] || []; }
+    }
+    const g = t => `<p class="group-title">${t}</p>`;
+    const check = (label, k) => `<label class="toggle" style="border:0;padding:0;gap:8px;margin-bottom:8px">${label} <input type="checkbox" data-show="${ST}.anim.${k}"${get(`${ST}.anim.${k}`) ? " checked" : ""}></label>`;
+    let h = `<p class="hint">Textos de la página /surtinica. Está solo en español: «Idioma que editas» no cambia nada aquí. Si borras un texto, la página conserva el que tenía escrito.</p>`;
+    h += g("Animaciones") + check("Animación al abrir", "entrada") + check("Repetirla en cada visita (si no, una vez)", "siempre") + check("Animación al salir al portafolio", "cierre")
+      + `<div class="field"><label>Ritmo</label><select data-path="${ST}.anim.ritmo">${[["rapido", "Rápido"], ["normal", "Normal"], ["app", "Como en la app (más pausado)"]].map(([v, l]) => `<option value="${v}"${get(`${ST}.anim.ritmo`) === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>`
+      + `<button class="btn small" type="button" data-animar>Ver la animación</button><p class="hint">Se reproduce en la vista previa. No se mueve si este equipo tiene activado «reducir movimiento».</p>`;
+    h += g("Portada") + ta("Titular (los espacios entre «en la PC» y «en tu celular» no parten la línea)", `${ST}.portada.titulo`) + ta("Texto de apoyo", `${ST}.portada.entrada`)
+      + pf("Línea de la tienda: parte destacada", `${ST}.portada.destacado`) + pf("Línea de la tienda: resto", `${ST}.portada.resto`);
+    h += g("El mismo sistema en los dos") + pf("Título", `${ST}.equipos.titulo`) + ta("Bajada", `${ST}.equipos.bajada`) + pf("Título de la PC", `${ST}.equipos.pcTitulo`)
+      + stLista(`${ST}.equipos.pc`, "Punto de la PC", "t", "d", "Título", "Descripción") + `<div style="height:14px"></div>` + pf("Título del celular", `${ST}.equipos.celTitulo`)
+      + stLista(`${ST}.equipos.cel`, "Punto del celular", "t", "d", "Título", "Descripción");
+    h += g("Conexión") + pf("Título", `${ST}.conexion.titulo`) + [0, 1, 2].map(i => `<div class="card">` + pf(`Modo ${i + 1}`, `${ST}.conexion.modos.${i}.t`) + ta("Descripción", `${ST}.conexion.modos.${i}.d`) + `</div>`).join("")
+      + pf("Licencia: inicio en negrita", `${ST}.licencia.titulo`) + ta("Licencia: texto", `${ST}.licencia.texto`);
+    h += g("Videos") + pf("Título", `${ST}.videos.titulo`) + [0, 1].map(i => `<div class="card">` + pf(`Título del grupo ${i + 1}`, `${ST}.videos.grupos.${i}.titulo`)
+      + [0, 1].map(j => pf(`Video ${j + 1}: título`, `${ST}.videos.grupos.${i}.videos.${j}.t`) + pf(`Video ${j + 1}: pie`, `${ST}.videos.grupos.${i}.videos.${j}.d`)).join("") + `</div>`).join("");
+    h += g("Descargar") + pf("Título", `${ST}.descargar.titulo`) + ta("Bajada", `${ST}.descargar.bajada`) + stLineas("Pasos en Windows (uno por línea)", `${ST}.descargar.windows`) + stLineas("Pasos en Android (uno por línea)", `${ST}.descargar.android`);
+    h += g("Preguntas") + `<p class="hint">Sin preguntas, la sección no se muestra.</p>` + pf("Título", `${ST}.preguntas.titulo`) + stLista(`${ST}.preguntas.lista`, "Pregunta", "q", "a", "Pregunta", "Respuesta");
+    h += g("Franja de licencia") + ta("Texto", `${ST}.franja.texto`) + pf("Texto del botón", `${ST}.franja.boton`) + ta("Mensaje de WhatsApp", `${ST}.franja.mensaje`);
+    h += g("Buscadores y redes") + pf("Título de la página", `${ST}.seo.titulo`) + ta("Descripción", `${ST}.seo.descripcion`);
+    return h;
+  }
+
   // Contador de caracteres de título y descripción SEO; si el campo está vacío cuenta el texto por defecto.
   function charCount(spec) {
     const [path, max] = spec.split("|"), out = app.querySelector(`[data-cc="${spec}"]`); if (!out) return;
@@ -494,11 +539,15 @@
     "skills.soft.items": () => ({ n: L("Nueva", "New"), note: L(), show: true }),
     socials: () => ({ type: "linkedin", url: "" }),
     gallery: () => ({ image: "", cap: L(), alt: L() }),
+    "surtinica.equipos.pc": () => ({ t: "", d: "" }),
+    "surtinica.equipos.cel": () => ({ t: "", d: "" }),
+    "surtinica.preguntas.lista": () => ({ q: "", a: "" }),
     services: () => ({ t: "Nuevo servicio", d: "", icon: "web", featured: false, includes: [], price: "", time: "", wa: "" }),
     process: () => ({ t: "Nuevo paso", d: "" })
   };
   function onClick(e) {
     const b = e.target.closest("button"); if (!b) return;
+    if ("animar" in b.dataset) { animar = true; const sh = app.querySelector(".shell"); if (matchMedia("(max-width: 900px)").matches && !sh.classList.contains("show-preview")) app.querySelector("[data-toggle-preview]").click(); else sendPreview(); return; }
     if ("resetTheme" in b.dataset) { if (!confirm("¿Volver a los colores originales?")) return; delete state.theme; changed(); paint(); return; }
     // Listas por idioma (ui.*.services): se aplican a español e inglés a la vez para que no se desalineen.
     const both = k => k.includes(".*.") ? ["es", "en"].map(l => get(k.replace(".*.", "." + l + "."))) : [get(k)];
