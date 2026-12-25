@@ -334,7 +334,7 @@
       h += `<p class="group-title">Conexión con Supabase</p>`
         + pf("URL de Supabase", "metrics.supabaseUrl", "url", "https://xxxxxxxx.supabase.co")
         + pf("Clave pública (publishable/anon) de Supabase", "metrics.supabaseKey", "text", "sb_publishable_…")
-        + `<p class="hint">La clave pública está hecha para verse en el navegador: no pongas nunca la clave secreta (service_role). Para ver las descargas de cada día y los votos, abre en Supabase el Table Editor y elige el esquema «portafolio». El SQL que crea todo está en supabase/migrations.</p>`;
+        + `<p class="hint">La clave pública está hecha para verse en el navegador: no pongas nunca la clave secreta (service_role). Para ver las descargas de cada día, su sistema operativo y dispositivo (descargas_equipo) y los votos, abre en Supabase el Table Editor y elige el esquema «portafolio». El SQL que crea todo está en supabase/migrations.</p>`;
       h += `<p class="group-title">Proyectos con valoración</p>`
         + ((state.projects || []).map(p => `<p class="hint"><strong>${esc((p.title || {}).es || "Proyecto")}</strong>: ${p.key ? `clave «${esc(p.key)}»` : "sin clave"} · estrellas ${p.rate === true ? "activadas" : "desactivadas"}${p.download && p.download.repo ? ` · descargas: ${p.downloadsSource === "contador" ? "contador simple" : p.downloadsSource === "clicks" ? "por clics" : p.downloadsSource === "none" ? "ocultas" : "GitHub"}${+p.downloadsBase ? ` (+${esc(p.downloadsBase)} iniciales)` : ""}` : ""}</p>`).join("") || `<p class="hint">Aún no hay proyectos.</p>`);
     }

@@ -369,6 +369,14 @@
     } catch (e) { mxWarn(e); starFill(box, before); msg.textContent = m.fail; }
     delete box.dataset.busy; stars.removeAttribute("aria-busy");
   };
+  // Sistema y tipo de equipo de quien descarga, para el desglose por día (sin IP ni datos de la persona).
+  // El iPad se presenta como Mac; lo delata la pantalla táctil. Está repetido en js/surtinica.js.
+  const equipo = () => {
+    const ua = navigator.userAgent || "", ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const sistema = /Android/i.test(ua) ? "Android" : ipad || /iPhone|iPod/.test(ua) ? "iPhone/iPad" : /Windows/i.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "Otro" : /Linux|X11/.test(ua) ? "Linux" : "Otro";
+    const dispositivo = ipad || (sistema === "Android" && !/Mobile/i.test(ua)) ? "Tablet" : sistema === "Android" || sistema === "iPhone/iPad" ? "Celular" : sistema === "Otro" && !/CrOS/.test(ua) ? "Otro" : "PC";
+    return { p_sistema: sistema, p_dispositivo: dispositivo };
+  };
   // Una vez por navegador cada 10 minutos, para que tocar el botón varias veces no infle el total.
   const firstClick = (k, box) => {
     const sk = "mx-ctr:" + k; let last = 0; try { last = +localStorage.getItem(sk) || 0; } catch (x) {}
@@ -397,7 +405,7 @@
     if (dlSource(p) !== "clicks" || !backend()) return;
     if (!firstClick(k, box)) return;
     try {
-      rpc("portafolio_sumar_descarga", { p_proyecto: k }, { keepalive: true }).then(n => {
+      rpc("portafolio_sumar_descarga", { p_proyecto: k, ...equipo() }, { keepalive: true }).then(n => {
         const v = Array.isArray(n) ? n[0] : n;
         if (typeof v === "number" && isFinite(v)) { summary[k] = Object.assign(summary[k] || { prom: null, votos: 0 }, { desc: v }); paintMetrics(); }
       }).catch(mxWarn);

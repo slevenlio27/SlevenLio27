@@ -34,6 +34,14 @@
   const contenido = () => window.SITE ? Promise.resolve() : new Promise((ok, mal) => {
     const s = document.createElement("script"); s.src = "contenido.js"; s.onload = ok; s.onerror = mal; document.head.append(s);
   });
+  // Sistema y tipo de equipo de quien descarga, para el desglose por día (sin IP ni datos de la persona).
+  // El iPad se presenta como Mac; lo delata la pantalla táctil. Está repetido en js/app.js.
+  const equipo = () => {
+    const ua = navigator.userAgent || "", ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const sistema = /Android/i.test(ua) ? "Android" : ipad || /iPhone|iPod/.test(ua) ? "iPhone/iPad" : /Windows/i.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "Otro" : /Linux|X11/.test(ua) ? "Linux" : "Otro";
+    const dispositivo = ipad || (sistema === "Android" && !/Mobile/i.test(ua)) ? "Tablet" : sistema === "Android" || sistema === "iPhone/iPad" ? "Celular" : sistema === "Otro" && !/CrOS/.test(ua) ? "Otro" : "PC";
+    return { p_sistema: sistema, p_dispositivo: dispositivo };
+  };
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href*="/sgc-descargas/releases/"]'); if (!a) return;
     const k = "mx-ctr:sgc", ahora = Date.now();
@@ -42,7 +50,7 @@
       const d = window.SITE || {}, m = d.metrics || {}, p = (d.projects || []).find(x => x.key === "sgc");
       if (!p || p.downloadsSource !== "clicks" || m.downloads === false || !m.supabaseUrl || !m.supabaseKey) return;
       return fetch(m.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/portafolio_sumar_descarga", { method: "POST", keepalive: true,
-        headers: { apikey: m.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_proyecto: "sgc" }) });
+        headers: { apikey: m.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_proyecto: "sgc", ...equipo() }) });
     }).catch(() => {});
   });
 })();

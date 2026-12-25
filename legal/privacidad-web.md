@@ -23,7 +23,7 @@ Para mostrar la página, su navegador se conecta a estos servicios. Como en cual
 
 - **GitHub:** guarda la página y las descargas.
 - **Google Fonts:** entrega los tipos de letra.
-- **Supabase** (supabase.co): guarda las estrellas y cuántas descargas hubo por día. Con cada voto se guardan la calificación, la fecha y ese número al azar, sin su nombre ni sus datos de contacto.
+- **Supabase** (supabase.co): guarda las estrellas y cuántas descargas hubo por día, con el sistema operativo (por ejemplo, Windows o Android) y si fue desde una PC, un celular o una tablet, sin saber quién descargó. Con cada voto se guardan la calificación, la fecha y ese número al azar, sin su nombre ni sus datos de contacto.
 
 Estos servicios pueden estar fuera de Nicaragua.
 
