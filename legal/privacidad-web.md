@@ -15,15 +15,15 @@ La página es de **SlevenLio27**. Para preguntas sobre privacidad: **slevenlio27
 
 ## 3. Qué se guarda en su navegador
 
-La página guarda en su propio navegador el idioma y los colores que eligió, y anotaciones para contar descargas sin repetirlas y no volver a pedir los mismos totales. Puede borrarlo cuando quiera desde los ajustes del navegador.
+La página guarda en su propio navegador el idioma y los colores que eligió, y anotaciones para contar descargas sin repetirlas. Si califica un programa con estrellas, guarda también su calificación y un número al azar que evita contar su voto dos veces. Puede borrarlo cuando quiera desde los ajustes del navegador.
 
 ## 4. Servicios de otras empresas
 
 Para mostrar la página, su navegador se conecta a estos servicios. Como en cualquier visita a internet, cada uno puede ver su dirección IP y datos técnicos del navegador, y aplica su propia política de privacidad:
 
-- **GitHub:** guarda la página y las descargas, y nos da el total de descargas de cada programa.
+- **GitHub:** guarda la página y las descargas.
 - **Google Fonts:** entrega los tipos de letra.
-- **Abacus** (abacus.jasoncameron.dev): cuenta las descargas de algunos programas. Solo vemos el total, no quién descargó.
+- **Supabase** (supabase.co): guarda las estrellas y cuántas descargas hubo por día. Con cada voto se guardan la calificación, la fecha y ese número al azar, sin su nombre ni sus datos de contacto.
 
 Estos servicios pueden estar fuera de Nicaragua.
 

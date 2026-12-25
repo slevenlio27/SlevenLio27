@@ -28,4 +28,21 @@
       document.querySelectorAll("[data-windows]").forEach(e => { e.href = a.browser_download_url; });
       document.querySelectorAll("[data-version]").forEach(e => { e.textContent = String(j.tag_name).replace(/^v/, ""); });
     }).catch(() => {});
+
+  // Cuenta las descargas de esta página junto con las de la ficha del proyecto «sgc», con la configuración del panel.
+  // Igual que en js/app.js: una vez por navegador cada 10 minutos y sin frenar la descarga.
+  const contenido = () => window.SITE ? Promise.resolve() : new Promise((ok, mal) => {
+    const s = document.createElement("script"); s.src = "contenido.js"; s.onload = ok; s.onerror = mal; document.head.append(s);
+  });
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="/sgc-descargas/releases/"]'); if (!a) return;
+    const k = "mx-ctr:sgc", ahora = Date.now();
+    try { if (ahora - (+localStorage.getItem(k) || 0) < 6e5) return; localStorage.setItem(k, String(ahora)); } catch (x) {}
+    contenido().then(() => {
+      const d = window.SITE || {}, m = d.metrics || {}, p = (d.projects || []).find(x => x.key === "sgc");
+      if (!p || p.downloadsSource !== "clicks" || m.downloads === false || !m.supabaseUrl || !m.supabaseKey) return;
+      return fetch(m.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/portafolio_sumar_descarga", { method: "POST", keepalive: true,
+        headers: { apikey: m.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_proyecto: "sgc" }) });
+    }).catch(() => {});
+  });
 })();

@@ -236,7 +236,7 @@
   const mxWarn = e => { if (!mxWarned) { mxWarned = true; try { console.warn("[valoraciones] no disponible:", e && e.message ? e.message : e); } catch (x) {} } };
   const rpc = (fn, body, extra) => {
     const b = backend(); if (!b) return Promise.reject(new Error("sin backend"));
-    return fetch(`${b.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: b.key, Authorization: "Bearer " + b.key, "Content-Type": "application/json" }, body: JSON.stringify(body), ...(extra || {}) })
+    return fetch(`${b.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: b.key, ...(b.key.startsWith("eyJ") ? { Authorization: "Bearer " + b.key } : {}), "Content-Type": "application/json" }, body: JSON.stringify(body), ...(extra || {}) })
       .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
   };
   const rowOf = r => { const x = Array.isArray(r) ? r[0] : r; return x && typeof x === "object" && x.proyecto ? { prom: x.promedio == null ? null : +x.promedio, votos: +x.votos || 0, desc: +x.descargas || 0 } : null; };
@@ -369,6 +369,13 @@
     } catch (e) { mxWarn(e); starFill(box, before); msg.textContent = m.fail; }
     delete box.dataset.busy; stars.removeAttribute("aria-busy");
   };
+  // Una vez por navegador cada 10 minutos, para que tocar el botón varias veces no infle el total.
+  const firstClick = (k, box) => {
+    const sk = "mx-ctr:" + k; let last = 0; try { last = +localStorage.getItem(sk) || 0; } catch (x) {}
+    const now = Date.now(); if (now - last < 6e5 || now - (box._mxAt || 0) < 3000) return false;
+    box._mxAt = now; try { localStorage.setItem(sk, String(now)); } catch (x) {}
+    return true;
+  };
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest(".rate .star");
     if (b) { castVote(b.closest(".rate"), +b.dataset.star); return; }
@@ -378,10 +385,7 @@
     const p = state.projects.find(x => pkey(x) === k);
     if (!p || !dlOn(p)) return;
     if (dlSource(p) === "contador") {
-      // Una vez por navegador cada 10 minutos, para que tocar el botón varias veces no infle el total.
-      const sk = "mx-ctr:" + k; let last = 0; try { last = +localStorage.getItem(sk) || 0; } catch (x) {}
-      const now = Date.now(); if (now - last < 6e5 || now - (box._mxAt || 0) < 3000) return; box._mxAt = now;
-      try { localStorage.setItem(sk, String(now)); } catch (x) {}
+      if (!firstClick(k, box)) return;
       try {
         fetch(`${CTR_API}/hit/${CTR_NS}/${ctrKey(k)}`, { keepalive: true, cache: "no-store" })
           .then(r => r.ok ? r.json() : Promise.reject(new Error("contador HTTP " + r.status)))
@@ -391,7 +395,7 @@
       return;
     }
     if (dlSource(p) !== "clicks" || !backend()) return;
-    const now = Date.now(); if (now - (box._mxAt || 0) < 3000) return; box._mxAt = now;
+    if (!firstClick(k, box)) return;
     try {
       rpc("portafolio_sumar_descarga", { p_proyecto: k }, { keepalive: true }).then(n => {
         const v = Array.isArray(n) ? n[0] : n;
