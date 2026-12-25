@@ -80,6 +80,7 @@ Si GitHub cambió algún menú, la guía oficial está en docs.github.com, secci
 ```
 index.html        Sitio público
 admin.html        Panel de administración
+.well-known/assetlinks.json   Declara la app de Android como propia; sin él dejan de servir las llaves de acceso de SurtiNica (no borrar)
 contenido.js      Contenido (lo genera el panel)
 surtinica.html    Página de SurtiNica
 css/  js/         Estilos y lógica

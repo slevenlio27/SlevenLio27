@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ni.sgc.app",
+      "sha256_cert_fingerprints": [
+        "36:2F:F3:54:1D:14:88:97:06:9D:3D:4A:05:CA:3F:D6:DC:0E:F6:D7:0F:94:67:69:96:71:10:B1:E7:F4:F0:26"
+      ]
+    }
+  }
+]
