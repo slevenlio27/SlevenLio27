@@ -124,6 +124,21 @@ for (const pg of PAGES) {
   fs.writeFileSync(fp, html);
   console.log("ok", pg.file, inner.length);
 }
+// /surtinica está escrita a mano: solo se le ponen los textos del panel. Se interpreta sin ejecutar sus scripts
+// y se reescribe únicamente si algo cambió.
+if (siteData.surtinica) {
+  const fp = path.join(ROOT, "surtinica.html");
+  const p = await ctx.newPage();
+  await p.addScriptTag({ path: path.join(ROOT, "js/surtinica-contenido.js") });
+  const nuevo = await p.evaluate(([html, datos]) => {
+    const doc = new DOMParser().parseFromString(html, "text/html"), antes = doc.documentElement.outerHTML;
+    window.aplicarSurtinica(doc, datos);
+    return doc.documentElement.outerHTML === antes ? null : doc.documentElement.outerHTML;
+  }, [fs.readFileSync(fp, "utf8"), siteData.surtinica]);
+  await p.close();
+  if (nuevo) fs.writeFileSync(fp, "<!DOCTYPE html>\n" + nuevo.replace(/^(<html[^>]*>)\s*<head>/, "$1\n<head>").replace(/<\/head>\s*<body>/, "</head>\n<body>").replace(/\s*<\/body>\s*<\/html>\s*$/, "\n</body>\n</html>\n"));
+  console.log("ok surtinica.html", nuevo ? "actualizada" : "sin cambios");
+}
 // sitemap.xml: lastmod con la fecha del último cambio de contenido.js (o la de hoy si no hay git).
 let last = new Date().toISOString().slice(0, 10);
 try { last = execSync("git log -1 --format=%cs -- contenido.js", { cwd: ROOT }).toString().trim() || last; } catch (e) {}

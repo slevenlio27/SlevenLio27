@@ -59,9 +59,13 @@ Lo marcado como privado en esos documentos no se publica; el generador se detien
 
 ## Página de SurtiNica
 
-`surtinica.html` (en `/surtinica`) es una página propia, escrita a mano: no sale de `contenido.js` ni del panel. Usa `css/surtinica.css`, `js/surtinica.js`, `img/surtinica/` y `videos/surtinica/`. Se enlaza desde la ficha del proyecto con el campo `page` de `contenido.js`.
+`surtinica.html` (en `/surtinica`) es una página propia. Usa `css/surtinica.css`, `js/surtinica.js`, `img/surtinica/` y `videos/surtinica/`. Se enlaza desde la ficha del proyecto con el campo `page` de `contenido.js`.
 
-Los botones apuntan solos a la última versión publicada en `sgc-descargas`. En cada versión nueva conviene cambiar el número de respaldo en `surtinica.html` y en `download.version` de `contenido.js`. Cuando la app salga en Google Play, busca «Próximamente en Google Play» en `surtinica.html` y pon el enlace.
+Sus textos y animaciones se editan en la pestaña **SurtiNica** del panel (clave `surtinica` de `contenido.js`, solo en español). Al publicar, el flujo *Prerender* los escribe dentro de `surtinica.html` con `js/surtinica-contenido.js`; la visita normal no carga `contenido.js`, así que el cambio se ve cuando termina ese flujo. El diseño, las capturas y los videos se cambian en los archivos.
+
+Tiene la animación de entrada y de cierre de la app (ajustes: activar, repetir en cada visita y ritmo), un visor para las capturas y videos, y menú lateral en el celular. Con «reducir movimiento» no hay animaciones.
+
+Los botones apuntan solos a la última versión publicada en `sgc-descargas`. En cada versión nueva conviene cambiar el número de respaldo en `surtinica.html` y en `download.version` de `contenido.js`. Cuando la app salga en Google Play, busca «Próximamente en Google Play» en `surtinica.html` y en la pestaña SurtiNica, y pon el enlace.
 
 ## Dominio propio (opcional)
 
@@ -77,6 +81,7 @@ Si GitHub cambió algún menú, la guía oficial está en docs.github.com, secci
 index.html        Sitio público
 admin.html        Panel de administración
 contenido.js      Contenido (lo genera el panel)
+surtinica.html    Página de SurtiNica
 css/  js/         Estilos y lógica
 img/subidas/      Fotos subidas desde el panel
 archivos/         PDF subidos desde el panel (CV)

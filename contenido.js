@@ -1284,5 +1284,155 @@ window.SITE = {
         "en": "Tell me what your business needs and we'll build it. Write to me on WhatsApp at +505 8616 7163 or by email to get a quote in Nicaragua."
       }
     }
+  },
+  "surtinica": {
+    "anim": {
+      "entrada": true,
+      "siempre": false,
+      "cierre": true,
+      "ritmo": "normal"
+    },
+    "portada": {
+      "titulo": "Tu negocio en la PC y en tu celular",
+      "entrada": "Pedidos, ventas, fiado, cobros y caja de tu distribuidora o pulpería. Con o sin internet.",
+      "destacado": "Próximamente en Google Play.",
+      "resto": "15 días de prueba gratis en los dos."
+    },
+    "equipos": {
+      "titulo": "El mismo sistema en los dos",
+      "bajada": "Pedidos, entregas, ventas, fiado, cobros, inventario y reportes están en la PC y en el celular. Además, cada uno tiene lo suyo.",
+      "pcTitulo": "En la PC",
+      "celTitulo": "En el celular",
+      "pc": [
+        {
+          "t": "Varias computadoras",
+          "d": "En una distribuidora, todas trabajan con los mismos datos por la red del local."
+        },
+        {
+          "t": "Reportes a Excel",
+          "d": "Ventas, cobros y ganancias, listos para guardar o imprimir."
+        },
+        {
+          "t": "Respaldos",
+          "d": "Una copia automática cada día y otra en tu Google Drive cuando la confirmas."
+        },
+        {
+          "t": "Trabajo en grande",
+          "d": "Importa tus productos desde Excel y cambia muchos precios de una vez."
+        }
+      ],
+      "cel": [
+        {
+          "t": "Cámara para códigos de barras",
+          "d": "Apunta al producto y se agrega a la venta."
+        },
+        {
+          "t": "Búsqueda por voz",
+          "d": "Di el nombre del producto o del cliente."
+        },
+        {
+          "t": "Recibos por WhatsApp",
+          "d": "Mándale al cliente su recibo en PDF."
+        },
+        {
+          "t": "Sin internet",
+          "d": "Toma pedidos, entrega y cobra en la ruta aunque no haya señal."
+        }
+      ]
+    },
+    "conexion": {
+      "titulo": "Usa uno solo o conecta los dos",
+      "modos": [
+        {
+          "t": "Solo la PC",
+          "d": "Para el mostrador o la oficina."
+        },
+        {
+          "t": "Solo el celular",
+          "d": "Para llevar el negocio sin computadora."
+        },
+        {
+          "t": "Los dos conectados",
+          "d": "Trabajas en la calle sin conexión. Al volver al Wi-Fi del negocio, con SurtiNica abierta en los dos, lo que hiciste pasa a la PC y el celular recibe sus cambios."
+        }
+      ]
+    },
+    "licencia": {
+      "titulo": "Licencia para conectarlos:",
+      "texto": "en una distribuidora ya incluye un segundo equipo, que puede ser el celular. En una pulpería, el celular conectado necesita una licencia adicional."
+    },
+    "videos": {
+      "titulo": "Míralo en menos de medio minuto",
+      "grupos": [
+        {
+          "titulo": "Para pulperías",
+          "videos": [
+            {
+              "t": "Se acabó el café",
+              "d": "Te avisa antes de quedarte sin producto."
+            },
+            {
+              "t": "El cuaderno mojado",
+              "d": "Tus cuentas, con respaldo cada día."
+            }
+          ]
+        },
+        {
+          "titulo": "Para distribuidoras",
+          "videos": [
+            {
+              "t": "Qué sube al camión",
+              "d": "La hoja de carga, producto por producto."
+            },
+            {
+              "t": "¿Y el recibo?",
+              "d": "Cada abono queda con su recibo."
+            }
+          ]
+        }
+      ]
+    },
+    "descargar": {
+      "titulo": "Pruébalo 15 días gratis",
+      "bajada": "Con tus propios datos o con la demo, que ya trae datos de ejemplo. Después sigues con una licencia.",
+      "windows": [
+        "Abre el archivo descargado.",
+        "Si sale «Windows protegió su PC», toca «Más información» y «Ejecutar de todas formas»."
+      ],
+      "android": [
+        "Abre el archivo descargado.",
+        "Si Android pide permiso para instalar desde el navegador, actívalo y toca «Instalar»."
+      ]
+    },
+    "preguntas": {
+      "titulo": "Preguntas antes de instalar",
+      "lista": [
+        {
+          "q": "¿Necesito internet para usarlo?",
+          "a": "No para trabajar. Vendes, cobras y tomas pedidos sin conexión. El respaldo en Google Drive sí necesita internet."
+        },
+        {
+          "q": "¿Puedo probarlo sin meter mis datos?",
+          "a": "Sí. En la pantalla de entrada toca «Ver la demo con datos de ejemplo»."
+        },
+        {
+          "q": "¿Tengo que tener computadora?",
+          "a": "No. La app para Android trabaja sola. Si también tienes PC, puedes conectar los dos."
+        },
+        {
+          "q": "¿Cómo lo actualizo en el celular sin perder mis datos?",
+          "a": "Instala la versión nueva encima, sin desinstalar la anterior."
+        }
+      ]
+    },
+    "franja": {
+      "texto": "¿Ya lo probaste y quieres seguir? Pide tu licencia y te respondo por WhatsApp.",
+      "boton": "Pedir licencia por WhatsApp",
+      "mensaje": "Hola Emilio, quiero una licencia de SurtiNica."
+    },
+    "seo": {
+      "titulo": "SurtiNica · Tu negocio en la PC y en tu celular",
+      "descripcion": "SurtiNica lleva pedidos, ventas, fiado, cobros y caja de distribuidoras y pulperías, en la PC con Windows y en celulares Android, con o sin internet."
+    }
   }
 };
