@@ -221,8 +221,8 @@ window.SITE = {
       },
       "downloadsSource": "clicks",
       "desc": {
-        "es": "Antes se llamaba SGC. Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldo automático cada día en el equipo y otra copia en Google Drive cuando la confirmas, varias PC conectadas a la misma base y licencias por PC.",
-        "en": "Formerly called SGC. Software for wholesale distributors and corner stores that runs on the business's own PCs and on Android phones and tablets, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. The Android app works on its own, with no computer, or synced with the PC: it scans barcodes with the camera, searches by voice, prints on Bluetooth thermal printers and sends receipts and account statements over WhatsApp. Reports export to Excel, a backup is saved on the device automatically every day and another copy goes to Google Drive when you confirm it, several PCs share the same database and licenses are per PC."
+        "es": "Antes se llamaba SGC. Sistema para distribuidoras y pulperías que funciona en las PC del negocio y en celulares y tablets Android, con o sin internet. La distribuidora toma pedidos, arma la hoja de carga del camión y marca las entregas; lleva el crédito de cada pulpería, los cobros en efectivo o por transferencia y el cierre de caja de cada repartidor. La pulpería vende en mostrador con código de barras, anota el fiado de sus clientes y recibe avisos de productos por agotarse o por vencer. La app para Android trabaja sola, sin computadora, o sincronizada con la PC: escanea códigos de barras con la cámara, busca por voz, imprime en térmicas Bluetooth y envía tickets y estados de cuenta por WhatsApp. Reportes que se exportan a Excel, respaldo automático cada día en el equipo y, si conectas tu cuenta de Google, también en tu Drive, avisos de lo que toca atender hoy, entrada con huella en el celular, varias PC conectadas a la misma base y licencias por PC.",
+        "en": "Formerly called SGC. Software for wholesale distributors and corner stores that runs on the business's own PCs and on Android phones and tablets, with or without internet. Distributors take orders, build the truck's load sheet and check off deliveries; they track each store's credit, cash or bank-transfer payments and each driver's end-of-day cash count. Corner stores sell at the counter with a barcode scanner, keep their customers' tabs and get alerts for products running low or about to expire. The Android app works on its own, with no computer, or synced with the PC: it scans barcodes with the camera, searches by voice, prints on Bluetooth thermal printers and sends receipts and account statements over WhatsApp. Reports export to Excel, a backup is saved on the device automatically every day and also to your Google Drive if you connect your account, reminders show what needs attention today, phones can unlock with a fingerprint, several PCs share the same database and licenses are per PC."
       },
       "stack": "Tauri, React, TypeScript, Rust, PostgreSQL, Android",
       "icon": "img/subidas/surtinica-icono.png",
@@ -277,7 +277,7 @@ window.SITE = {
       ],
       "download": {
         "repo": "slevenlio27/sgc-descargas",
-        "version": "0.4.7",
+        "version": "0.4.11",
         "file": "SGC_{v}_instalador.exe",
         "label": {
           "es": "Descargar demo y prueba gratis",
@@ -288,8 +288,8 @@ window.SITE = {
           "en": "One installer includes both: the demo with sample data (on the sign-in screen, tap “Ver la demo con datos de ejemplo”) and a 15-day free trial with your own data. After that it keeps working with a license. If Windows shows “Windows protected your PC”, click “More info” and “Run anyway”."
         },
         "meta": {
-          "es": "Windows: 37 MB · en español",
-          "en": "Windows: 37 MB · Spanish only"
+          "es": "Windows: 39 MB · en español",
+          "en": "Windows: 39 MB · Spanish only"
         },
         "android": {
           "file": "SGC_android.apk",
@@ -299,8 +299,8 @@ window.SITE = {
             "en": "Download for Android"
           },
           "sub": {
-            "es": "Celular y tablet · archivo .apk · unos 64 MB",
-            "en": "Phone and tablet · .apk file · about 64 MB"
+            "es": "Celular y tablet · archivo .apk · unos 74 MB",
+            "en": "Phone and tablet · .apk file · about 74 MB"
           },
           "note": {
             "es": "En Android también trae la demo y 15 días de prueba gratis. Al abrir el archivo, Android pide permiso para instalar apps desde el navegador: actívalo y toca «Instalar». Para actualizar, instala la versión nueva encima, sin desinstalar la anterior, para no perder tus datos.",
@@ -318,8 +318,8 @@ window.SITE = {
             "en": "Download the user manual"
           },
           "sub": {
-            "es": "PDF · 14.1 MB",
-            "en": "PDF · 14.1 MB · Spanish"
+            "es": "PDF · 16.5 MB",
+            "en": "PDF · 16.5 MB · Spanish"
           }
         }
       },
@@ -1314,7 +1314,7 @@ window.SITE = {
         },
         {
           "t": "Respaldos",
-          "d": "Una copia automática cada día y otra en tu Google Drive cuando la confirmas."
+          "d": "Una copia automática cada día. Si conectas tu cuenta de Google, también se guarda sola en tu Drive."
         },
         {
           "t": "Trabajo en grande",
@@ -1337,6 +1337,14 @@ window.SITE = {
         {
           "t": "Sin internet",
           "d": "Toma pedidos, entrega y cobra en la ruta aunque no haya señal."
+        },
+        {
+          "t": "Entra con tu huella",
+          "d": "Sin escribir el PIN. También puedes entrar con tu cuenta de Google."
+        },
+        {
+          "t": "Avisos de lo que toca hoy",
+          "d": "Pedidos, rutas, cobros y productos por acabarse, a la hora que escojas."
         }
       ]
     },
@@ -1421,7 +1429,15 @@ window.SITE = {
         },
         {
           "q": "¿Cómo lo actualizo en el celular sin perder mis datos?",
-          "a": "Instala la versión nueva encima, sin desinstalar la anterior."
+          "a": "Instala la versión nueva encima, sin desinstalar la anterior. Si lo tienes conectado a una PC, actualiza primero la PC: los dos necesitan la misma versión."
+        },
+        {
+          "q": "¿Y si olvido mi PIN?",
+          "a": "Si vinculaste tu cuenta de Google, pones uno nuevo al instante. Si vinculaste tu teléfono, me escribes por WhatsApp y te mando un código."
+        },
+        {
+          "q": "¿Y si se daña o se pierde mi equipo?",
+          "a": "Si tenías conectada tu cuenta de Google, instala SurtiNica en otro y recupera tu negocio desde tu Drive. La licencia de ese equipo se pide aparte."
         }
       ]
     },
