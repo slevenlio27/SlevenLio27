@@ -5,8 +5,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { actualizarSitemap } from "./sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://www.slevenlio27.com";
@@ -139,9 +139,6 @@ if (siteData.surtinica) {
   if (nuevo) fs.writeFileSync(fp, "<!DOCTYPE html>\n" + nuevo.replace(/^(<html[^>]*>)\s*<head>/, "$1\n<head>").replace(/<\/head>\s*<body>/, "</head>\n<body>").replace(/\s*<\/body>\s*<\/html>\s*$/, "\n</body>\n</html>\n"));
   console.log("ok surtinica.html", nuevo ? "actualizada" : "sin cambios");
 }
-// sitemap.xml: lastmod con la fecha del último cambio de contenido.js (o la de hoy si no hay git).
-let last = new Date().toISOString().slice(0, 10);
-try { last = execSync("git log -1 --format=%cs -- contenido.js", { cwd: ROOT }).toString().trim() || last; } catch (e) {}
-const sm = path.join(ROOT, "sitemap.xml");
-fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${last}</lastmod>`));
+// sitemap.xml: lastmod de cada página según el último cambio de su archivo.
+actualizarSitemap();
 await browser.close(); server.close();

@@ -3,7 +3,7 @@ name: Prerender
 on:
   push:
     branches: [main]
-    paths: ["contenido.js", "js/app.js", "js/defaults.js", "css/estilos.css", "tools/prerender.mjs", "js/surtinica-contenido.js", "surtinica.html"]
+    paths: ["contenido.js", "js/app.js", "js/defaults.js", "css/estilos.css", "tools/prerender.mjs", "js/surtinica-contenido.js", "surtinica.html", "privacidad.html", "sgc/**", "descargas/*.pdf", "tools/sitemap.mjs", "sitemap.xml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # tools/sitemap.mjs lee la fecha de cada página en el historial
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
